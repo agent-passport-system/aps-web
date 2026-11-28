@@ -6,7 +6,7 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
 | [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 9.0.4 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@9.0.4` |
-| [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 4.3.0 | Python 3.10 or later | `pip install agent-passport-system==4.3.0` |
+| [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.0 | Python 3.10 or later | `pip install agent-passport-system==5.0.0` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.0 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.0` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
 | [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.1 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.1` |
@@ -48,7 +48,7 @@ See the [CLI reference](/docs/cli/).
 ## Python
 
 ```bash
-pip install agent-passport-system==4.3.0
+pip install agent-passport-system==5.0.0
 ```
 
 The distribution is `agent-passport-system` and the import is `agent_passport`. Smoke check:
@@ -60,13 +60,16 @@ print(importlib.metadata.version("agent-passport-system"), callable(issue_author
 ```
 
 ```text
-4.3.0 True
+5.0.0 True
 ```
 
-Key pairs from `generate_key_pair()` use the keys `publicKey` and `privateKey`. The current authority record lives in `agent_passport.v2.authority_delegation`. The older `create_delegation` and `verify_delegation` produce the pre-draft compatibility format. This recipe issues a grant, verifies it with an explicit clock, key resolver, root trust policy and revocation resolver, then revokes it:
+Key pairs from `generate_key_pair()` use the keys `publicKey` and `privateKey`. The current authority record lives in `agent_passport.v2.authority_delegation`. The older `create_delegation` and `verify_delegation` produce the pre-draft compatibility format. This recipe issues a grant, verifies it with an explicit clock, key resolver, root trust policy and revocation resolver, reserves spend through a verifier bound to the budget ledger, then revokes the grant. After the revocation the verifier issues no handle, so nothing can be reserved:
 
 ```python
-from agent_passport import generate_key_pair
+from agent_passport import (
+    AuthorityVerifierConfig, InMemoryAuthorityBudgetLedger, create_authority_chain_verifier,
+    generate_key_pair, verify_authority_chain_for_budget,
+)
 from agent_passport.v2.authority_delegation import issue_authority_delegation, verify_authority_delegation
 from agent_passport.v2.authority_revocation import (
     InMemoryAuthorityRevocationStore, create_authority_revocation_resolver,
@@ -107,24 +110,41 @@ def check(now):
 
 print("check at 10:00", check("2026-10-28T10:00:00.000Z"))
 print("check at 18:00", check("2026-10-28T18:00:00.000Z"))
+# Budget reservations take a handle from the ledger's own verifier.
+def reserve(now, action_ref):
+    verifier = create_authority_chain_verifier(AuthorityVerifierConfig(
+        "example-policy", "in-memory", lambda: now, resolve_key,
+        lambda root: root["issuer"] == PRINCIPAL, resolve_revocation))
+    checked = verify_authority_chain_for_budget([grant], verifier)
+    if not checked.ok:
+        return "no handle", [f.code for f in checked.result.failures]
+    ledger = InMemoryAuthorityBudgetLedger(verifier, now=lambda: now)
+    return ledger.reserve(checked.chain, action_ref, "example:credit", "5").code
+
+print("reserve at 10:00", reserve("2026-10-28T10:00:00.000Z", "a" * 64))
 revocation = issue_authority_revocation(grant, now="2026-10-28T10:05:00.000Z", revoker=PRINCIPAL,
     verification_method=PRINCIPAL_VM, reason_code="task_complete",
     nonce="000000000000000000000000000000aa", private_key=principal["privateKey"])
 recorded = record_authority_revocation(store, grant, revocation, resolve_verification_key=resolve_key)
 print("revocation recorded", recorded.recorded, recorded.verification.state)
 print("check at 10:10", check("2026-10-28T10:10:00.000Z"))
+print("reserve at 10:10", reserve("2026-10-28T10:10:00.000Z", "b" * 64))
 ```
 
 ```text
 check at 10:00 ('valid', [])
 check at 18:00 ('invalid', ['EXPIRED'])
+reserve at 10:00 RESERVED
 revocation recorded True valid
 check at 10:10 ('invalid', ['REVOKED'])
+reserve at 10:10 ('no handle', ['REVOKED'])
 ```
 
 The revocation store here lives in process memory. A store that has never tracked a delegation answers unknown, and the verifier then returns `indeterminate`, never `valid`.
 
-More modules are described in the [Python SDK README](https://github.com/agent-passport-system/agent-passport-python/blob/main/README.md). If its quick start still calls `create_passport(agent_id=..., public_key=...)`, that example predates 4.3.0 and fails on it with `KeyError: 'public_key'`. Use the recipe above.
+A verified handle records one verification. A handle obtained before a revocation still reserves until its validity window ends, unless the ledger is given `max_verification_age_ms`, so verify current authority again before dispatch. [Languages and artifacts](/docs/languages/) shows the run.
+
+More modules are described in the [Python SDK README](https://github.com/agent-passport-system/agent-passport-python/blob/main/README.md). If its quick start still calls `create_passport(agent_id=..., public_key=...)`, that example fails on 5.0.0 with `KeyError: 'public_key'`. Use the recipe above.
 
 ## Rust
 

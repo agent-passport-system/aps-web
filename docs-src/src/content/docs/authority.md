@@ -3,7 +3,7 @@ title: Authority and revocation
 description: The AuthorityDelegationV1 wire record, its seven facets and how a child narrows them, chain verification and its four results, cumulative spend, and AuthorityRevocationV1.
 ---
 
-This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-04` section 4 and as implemented by `agent-passport-system` 9.0.4 and the Python SDK 4.3.0. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
+This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-04` section 4 and as implemented by `agent-passport-system` 9.0.4 and the Python SDK 5.0.0. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
 
 ## The wire record
 
@@ -44,7 +44,7 @@ The bare legacy scope rule is different: in the compatibility `Delegation` forma
 - `issueAuthorityDelegation(body, privateKey)` signs a root. It refuses a body whose `parent_delegation_id` is not `null`, or that already carries `delegation_id` or `signature`.
 - `issueSubAuthorityDelegation(parent, body, privateKey, { now, resolveVerificationKey, resolveRevocation })` signs a child. Before signing it checks the parent's shape and content address, resolves the parent issuer's key and verifies its signature, checks the parent is valid at `now` and that its revocation status is exactly `active`, then checks parent link, issuer continuity, issuance time and all seven facet comparisons. It throws on the first failure, with the failure code in the message.
 
-Python 4.3.0 has the same two functions in `agent_passport.v2.authority_delegation` as `issue_authority_delegation` and `issue_sub_authority_delegation`. Its issuer fills in a missing `nonce` with 16 random bytes, where the TypeScript issuer requires one.
+Python 5.0.0 has the same two functions in `agent_passport.v2.authority_delegation` as `issue_authority_delegation` and `issue_sub_authority_delegation`. Its issuer fills in a missing `nonce` with 16 random bytes, where the TypeScript issuer requires one.
 
 ## Verifying a chain
 
