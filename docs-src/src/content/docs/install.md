@@ -7,9 +7,9 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 | --- | --- | --- | --- |
 | [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 9.0.4 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@9.0.4` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.0 | Python 3.10 or later | `pip install agent-passport-system==5.0.0` |
-| [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.0 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.0` |
+| [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
-| [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.1 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.1` |
+| [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.3 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.3` |
 
 The four SDKs do different jobs. TypeScript and Python issue and verify the current `AuthorityDelegationV1` record and its revocation record. The Rust crate only verifies, it creates no artifacts. The Go module signs and verifies its own chain shape. Check that the SDK you pick can produce or verify the artifact your peer sends before you build on it. [Languages and artifacts](/docs/languages/) has the table by artifact and operation.
 
@@ -149,10 +149,10 @@ More modules are described in the [Python SDK README](https://github.com/agent-p
 ## Rust
 
 ```bash
-cargo add agent-passport-system@0.3.0
+cargo add agent-passport-system@0.3.2
 ```
 
-The library crate is `agent_passport`. It verifies artifacts and creates none. This command was not run for this page.
+The library crate is `agent_passport`. It verifies artifacts and creates none. For this page the command was run in a new binary crate, which then built and called into `agent_passport::delegation` on rustc 1.100.1.
 
 ## Go
 
@@ -169,11 +169,11 @@ This command was not run for this page.
 The local server runs over stdio on your machine:
 
 ```bash
-npm install agent-passport-system-mcp@8.1.1
+npm install agent-passport-system-mcp@8.1.3
 npx agent-passport-system-mcp setup
 ```
 
-`setup` writes an `agent-passport` entry into the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards. See [MCP server](/docs/mcp-server/) for manual configuration and for what the server reads, writes and contacts.
+For this page 8.1.3 was installed on Node.js 24.11.1 and started over stdio with a temporary home directory. It answered `initialize` as `agent-passport-mcp` 8.1.3 and listed 154 tools. `setup` itself was not run. `setup` writes an `agent-passport` entry into the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards. See [MCP server](/docs/mcp-server/) for manual configuration and for what the server reads, writes and contacts.
 
 ### Hosted endpoint
 

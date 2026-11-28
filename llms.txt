@@ -19,7 +19,7 @@ The SDK has two entry points. `agent-passport-system/core` is a curated set of 2
 - [Documentation](https://agent-passport.org/docs/): install, quickstart, receipts, gateway, MCP server, CLI and API reference, specifications, with samples tested against agent-passport-system 8.0.1
 - [Source on GitHub](https://github.com/agent-passport-system/agent-passport-system): the main repository, with related repositories under [@agent-passport-system](https://github.com/agent-passport-system) and [@aeoess](https://github.com/aeoess)
 
-MCP server (agent-passport-system-mcp 8.1.2): 154 tools over stdio. It supports MCP 2026-07-28 and 2025-era clients through era negotiation. The remote server README at commit b0cfb7f says the hosted endpoint at mcp.aeoess.com is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
+MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports MCP 2026-07-28 and 2025-era clients through era negotiation. The remote server README at commit b0cfb7f says the hosted endpoint at mcp.aeoess.com is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
 
 ## Documentation
 
