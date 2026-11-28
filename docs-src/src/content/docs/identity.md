@@ -9,7 +9,7 @@ An agent's key shows that whoever signed holds that key. It does not show who th
 
 `draft-pidlisnyi-aps-04` section 3 specifies `PassportV2` (`record_type` `aps.agent-passport`, version `2.0`) and `PrincipalBindingV1` (`record_type` `aps.principal-binding`, version `1.0`). The SDK source at commit [`f95c916`](https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/src/v2/identity-binding) implements issuing and verifying both, in `src/v2/identity-binding/`.
 
-The published package does not reach that code. In `agent-passport-system` 8.1.1 the root import exports none of `issuePassportV2`, `verifyPassportV2`, `issuePrincipalBindingV1` or `verifyPrincipalBindingV1`, only the type `HistoricalKeyResolver`. A deep import of the compiled module fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. The Python SDK 4.3.0 has no module for these records either.
+The published package does not reach that code. In `agent-passport-system` 8.1.1 the root import exports none of `issuePassportV2`, `verifyPassportV2`, `issuePrincipalBindingV1` or `verifyPrincipalBindingV1`, only the type `HistoricalKeyResolver`. A deep import of the compiled module fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. The Python SDK 5.0.0 has no module for these records either.
 
 What 8.1.1 does export for identity:
 

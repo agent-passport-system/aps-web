@@ -8,7 +8,7 @@ The four SDKs do not share one feature set. Pick the SDK by the artifact you hav
 | SDK | Release | Source revision checked |
 | --- | --- | --- |
 | TypeScript | npm `agent-passport-system` 8.0.1 | `f95c916` |
-| Python | PyPI `agent-passport-system` 4.3.0 | `ae274f1` |
+| Python | PyPI `agent-passport-system` 5.0.0 | `78895f8` |
 | Go | `github.com/aeoess/agent-passport-go` v0.7.0 | `d3722ca` |
 | Rust | crates.io `agent-passport-system` 0.3.0, library `agent_passport` | `7e0eb82` |
 
@@ -16,7 +16,7 @@ The Go module path is `github.com/aeoess/agent-passport-go`, as `go.mod` declare
 
 ## Artifact support
 
-| Artifact | TypeScript 8.0.1 | Python 4.3.0 | Go v0.7.0 | Rust 0.3.0 |
+| Artifact | TypeScript 8.0.1 | Python 5.0.0 | Go v0.7.0 | Rust 0.3.0 |
 | --- | --- | --- | --- | --- |
 | `AuthorityDelegationV1` | Issue, sub-issue, parse, verify a chain with explicit `now`, key resolver, root trust and revocation resolver, budget ledger | The same set | None | None |
 | `AuthorityRevocationV1` | Issue, verify, record, resolver | The same set | None | None |
@@ -32,7 +32,7 @@ Go also has a separate composition chain format (links with `delegator`, `delega
 How each cell was established:
 
 - TypeScript, from the published 8.0.1 declarations, with each named function checked as a root export. The [Quickstart](/docs/quickstart/) program issues and verifies `AuthorityDelegationV1`, `AuthorityRevocationV1` and `ReceiptV1` records.
-- Python `AuthorityDelegationV1` and `AuthorityRevocationV1`, from a program run against the 4.3.0 wheel that issued a two link chain, verified it at three times, revoked it and reserved spend. The [Install](/docs/install/#python) page has a tested recipe. Python `ReceiptV1` and legacy `ActionReceipt` support rests on the exported functions only. No Python receipt was created for this page.
+- Python `AuthorityDelegationV1` and `AuthorityRevocationV1`, from a program run against the published 5.0.0 wheel in a clean environment that issued a two link chain, verified it at three times, reserved spend through a verifier bound to the ledger, revoked the root and tried to reserve again. 5.0.0 removes no public name that 4.3.0 exported from the package root, `receipt_core`, `v2.authority_delegation` or `v2.authority_revocation`. The [Install](/docs/install/#python) page has a tested recipe. Python `ReceiptV1` and legacy `ActionReceipt` support rests on the exported functions only. No Python receipt was created for this page.
 - Go and Rust, from reading the exported API at the source revision. Both libraries' own test suites passed at that revision when built offline (`go build`, `go vet`, `go test`, and `cargo test` with 151 tests passing). No program written for this page exercised each Go or Rust cell.
 
 Shared names across languages do not prove the same bytes or the same results. No cross-language parity run was made for this page.
@@ -42,8 +42,8 @@ Shared names across languages do not prove the same bytes or the same results. N
 - Go signs legacy passports and delegations over JCS. TypeScript signs them over the legacy canonicalizer, which drops object members whose value is `null`. The two produce the same bytes only for a record with no `null` members. This comes from the source and was not tested.
 - Rust `verify_chain_authorization` never authorizes. Without a revocation resolver it ends in `RevocationIndeterminate`. Use `verify_chain_authorization_with_revocation`. Go `VerifyChainAuthorization` with no resolver returns `REVOCATION_INDETERMINATE`.
 - Go treats an empty `Now` differently by artifact. A composition chain falls back to the system clock, and a passport skips its expiry check.
-- The TypeScript and Python budget ledgers take a chain the caller has already verified. They do not check revocation or time. In the Python run, a reservation on a chain whose root had been revoked succeeded. Verify the chain first.
-- The revocation resolvers answer from what the store holds, not from the verification time. In the Python run, a chain checked at 22:10 against a revocation with `revoked_at` 22:20 returned `REVOKED`.
+- Budget ledgers. TypeScript 8.0.1, the release in this table, reserves against a chain the caller has already verified and does not check revocation or time. From TypeScript 9.0.0 and Python 5.0.0 the ledger reserves only against a handle issued by its own configured verifier, which checks the chain, including revocation, when it verifies, and checks time again when it reserves. In the Python 5.0.0 run, a chain whose root had been revoked got no handle (`REVOKED`), and a raw record list was refused with `AUTHORITY_UNVERIFIED`. A handle verified before the revocation still reserved, because a handle records one verification. With `max_verification_age_ms` set to 60 seconds, the same handle reserved 30 seconds after verification and was refused with `AUTHORITY_STALE` 25 minutes after. Verify current authority again before dispatch.
+- The revocation resolvers answer from what the store holds, not from the verification time. In the Python run, a chain checked at 10:10 against a revocation with `revoked_at` 10:20 returned `REVOKED`.
 
 ## Runtime requirements
 
@@ -60,9 +60,9 @@ The Rust crate declares no minimum compiler version, so none is given here. The 
 
 Some README statements differ from these releases:
 
-- The Rust README says the seven facet record does not exist in any language yet. Python 4.3.0 and TypeScript 8.0.1 both issue and verify it.
+- The Rust README says the seven facet record does not exist in any language yet. Python 5.0.0 and TypeScript 8.0.1 both issue and verify it.
 - The Rust README says it is the matching verifier for TypeScript, Python and Go output. It does not verify `AuthorityDelegationV1`, `AuthorityRevocationV1`, `aps-mcp-1` authorizations or the camelCase `ActionReceipt`.
 - The Rust README says low-order Ed25519 keys are accepted. The crate verifies with `verify_strict`, and its admissibility tests reject small-order keys and `R` values. Go rejects them in `VerifyEd25519`.
-- The Python README cites TypeScript 2.6.0-alpha.0 fixtures, and its module table leaves out `v2.authority_revocation` and `receipt_core`, both of which ship in 4.3.0.
+- The Python README cites TypeScript 2.6.0-alpha.0 fixtures, and its module table leaves out `v2.authority_revocation` and `receipt_core`, both of which ship in 5.0.0.
 
 Where a README and this page disagree, the source at the revision above decides.
