@@ -16,10 +16,10 @@
   "sdk": {
     "npm": "agent-passport-system",
     "pypi": "agent-passport-system",
-    "version": "9.0.3",
+    "version": "9.0.4",
     "modules": 107,
     "tests": 6289,
-    "python_version": "4.3.2",
+    "python_version": "5.0.0",
     "rust": "agent-passport-system",
     "rust_version": "0.3.2",
     "go": "github.com/aeoess/agent-passport-go",
