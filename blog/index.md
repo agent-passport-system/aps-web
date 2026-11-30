@@ -2,6 +2,9 @@
 
 Every post by Tymofii Pidlisnyi, newest first. Day posts are named by day and record what changed. Stories tell what happened around the work. Each link is the post as Markdown.
 
+- 2026-11-29 [Day 286: an OWASP maintainer answered, and a delegation's own expiry became a test](https://agent-passport.org/blog/day-286-a-maintainer-answered-and-expiry-became-a-test.md) (devlog)
+- 2026-11-28 [Day 285: I shipped the fix, and half an hour later it needed its own fix](https://agent-passport.org/blog/day-285-the-fix-needed-its-own-fix.md) (devlog)
+- 2026-11-27 [Day 284: two verifiers disagreed, and neither reading was wrong](https://agent-passport.org/blog/day-284-two-verifiers-disagreed-and-neither-was-wrong.md) (devlog)
 - 2026-11-26 [Day 283: Thanksgiving, and a test bundle that would have failed for the wrong reason](https://agent-passport.org/blog/day-283-thanksgiving-and-a-bundle-that-would-have-failed.md) (devlog)
 - 2026-11-25 [Day 282: a change to our own deploy hid every .well-known file, and someone else noticed first](https://agent-passport.org/blog/day-282-our-own-deploy-hid-the-public-keys.md) (devlog)
 - 2026-11-24 [Day 281: I asked three issuers for one signed example, and one answer was that none exists](https://agent-passport.org/blog/day-281-one-answer-was-that-none-exists.md) (devlog)
