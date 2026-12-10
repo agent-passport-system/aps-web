@@ -49,7 +49,7 @@ MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports 
 - [VeritasActa cross-verify](https://github.com/VeritasActa/verify/pull/7): APS DecisionLineageReceipt drops into VeritasActa Knowledge Unit bundles
 - [A2A composition contract](https://github.com/a2aproject/A2A/issues/1742): co-drafted key rotation and per-request signature verification
 - [Agent governance vocabulary](https://github.com/aeoess/agent-governance-vocabulary): shared term definitions across the agent-governance ecosystem
-- [Individual Internet-Draft](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/): draft-pidlisnyi-aps-04, submitted as an individual Internet-Draft
+- [Individual Internet-Draft](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/): draft-pidlisnyi-aps-05, submitted as an individual Internet-Draft
 
 ## Ecosystem services
 

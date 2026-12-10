@@ -220,7 +220,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       </div>
     </div>
     <p class="pr-note">The gateway decides before the payment runs, so a refused payment never starts. The $150 goes through only if the other checks pass too, such as the Friday deadline. Both answers are signed, so anyone with the record can check what was decided. A signed "allowed" shows the decision, not that the payment settled.</p>
-    <p class="lt-cta"><a href="/verify.html">Verify a receipt</a><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04">Read the specification</a></p>
+    <p class="lt-cta"><a href="/verify.html">Verify a receipt</a><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05">Read the specification</a></p>
   </section>
 
   <section class="pr-sec-block" aria-labelledby="pr-pass">
@@ -253,14 +253,14 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       <li><strong>Go SDK</strong><span>v0.7.0</span><a href="https://github.com/agent-passport-system/agent-passport-go">GitHub</a></li>
       <li><strong>MCP server</strong><span>8.1.3</span><a href="https://www.npmjs.com/package/agent-passport-system-mcp">npm</a></li>
     </ul>
-    <p class="pr-lead">The full rules are in an <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04">individual IETF Internet-Draft</a>, which is a published proposal, not an IETF standard. Shared tests live in the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a>. Speed and outside test results are on the <a href="/benchmarks.html">benchmarks page</a>.</p>
+    <p class="pr-lead">The full rules are in an <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05">individual IETF Internet-Draft</a>, which is a published proposal, not an IETF standard. Shared tests live in the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a>. Speed and outside test results are on the <a href="/benchmarks.html">benchmarks page</a>.</p>
   </section>
 
   <section class="pr-sec-block" aria-labelledby="pr-deep">
     <div class="pr-head"><h2 id="pr-deep">Technical reference</h2><span class="pr-hint">For implementers, closed by default</span></div>
     <div class="pr-dd-list">
 
-    <details class="pr-dd"><summary>The seven limits on every permission <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-4.1">§4.1</a></summary>
+    <details class="pr-dd"><summary>The seven limits on every permission <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-4.1">§4.1</a></summary>
       <p class="pr-lead">Every permission record carries exactly seven limits. A missing limit makes the record invalid, it never means unlimited. A handoff is valid only when every limit is no wider than its parent's.</p>
       <ul class="pr-facets">
       <li class="pr-facet"><span class="pr-fn">1</span><strong>Scope</strong><span class="pr-fwhat">what the agent may do</span><p>Every grant in the child must be covered by a grant in the parent.</p></li>
@@ -301,7 +301,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       </details>
     </details>
 
-    <details class="pr-dd"><summary>A full purchase from the draft <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-9.11.1">§9.11.1</a></summary>
+    <details class="pr-dd"><summary>A full purchase from the draft <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-9.12.1">§9.12.1</a></summary>
       <p class="pr-lead">A principal gives a procurement agent authority to buy. The procurement agent hands one supplier to a subagent, and each limit in the subagent's copy is the same or narrower.</p>
       <div class="pr-tablewrap"><table class="pr-table pr-chain">
         <thead><tr><th>Limit</th><th>Principal to procurement agent</th><th>Procurement agent to subagent</th></tr></thead>
@@ -321,16 +321,16 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       </ol>
     </details>
 
-    <details class="pr-dd"><summary>The three signed records <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-5">§5</a></summary>
+    <details class="pr-dd"><summary>The three signed records <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-5">§5</a></summary>
       <ol class="pr-three">
         <li><span class="pr-who">signed by the agent</span><strong>Action intent</strong><p>What the agent wants to do, under which delegation, committed by digest.</p></li>
         <li><span class="pr-who">issued by the boundary</span><strong>Policy decision</strong><p>Permit, deny or narrow. A narrow carries the reduced authority and the constraints applied.</p></li>
         <li><span class="pr-who">issued by the boundary</span><strong>Action result</strong><p>The execution result the boundary observed, when the action was dispatched.</p></li>
       </ol>
-      <p>The decision and the dispatch are two steps. A permit is checked again and consumed when it admits the action, so it cannot be replayed or used after its authority has ended. A valid signature or chain is not proof that an outside event happened <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-2.2">§2.2</a>, and APS does not establish that no other credential reached the target outside the governed path <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-2.5">§2.5</a>.</p>
+      <p>The decision and the dispatch are two steps. A permit is checked again and consumed when it admits the action, so it cannot be replayed or used after its authority has ended. A valid signature or chain is not proof that an outside event happened <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-2.2">§2.2</a>, and APS does not establish that no other credential reached the target outside the governed path <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-2.5">§2.5</a>.</p>
     </details>
 
-    <details class="pr-dd"><summary>Six verdicts and eight invariants <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-2.3">§2.3</a> <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-4.6">§4.6</a></summary>
+    <details class="pr-dd"><summary>Six verdicts and eight invariants <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-2.3">§2.3</a> <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-4.6">§4.6</a></summary>
       <div class="pr-two">
         <div>
           <p>A verifier reports one of six verdicts about a permission record, each with a reason code. It describes what the verifier can conclude from what it holds, not what happened in the world.</p>
@@ -363,13 +363,13 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       <div class="pr-tablewrap"><table class="pr-table">
         <thead><tr><th>Record</th><th>What it is</th><th>Draft</th></tr></thead>
         <tbody>
-        <tr><td><code>Agent passport</code></td><td>The agent's own signed identity. It does not name who the agent acts for.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-3.1">§3.1</a></td></tr>
-        <tr><td><code>PrincipalBindingV1</code></td><td>A separate record, signed by the principal, that ties an agent to the person or organization it acts for.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-3.3">§3.3</a></td></tr>
-        <tr><td><code>AuthorityDelegationV1</code></td><td>The signed authority record with its seven facets.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-4.1">§4.1</a></td></tr>
-        <tr><td><code>Revocation record</code></td><td>Ends a delegation, and through it everything issued under it.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-4.5.2">§4.5.2</a></td></tr>
-        <tr><td><code>action_ref</code></td><td>A digest that commits to the exact action input.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-5.1">§5.1</a></td></tr>
-        <tr><td><code>ReceiptV1</code></td><td>The envelope for action intent, policy decision and action result records.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-7.1">§7.1</a></td></tr>
-        <tr><td><code>DecisionRefV1</code></td><td>Commits a policy decision to the action, the authority state, the policy input and the output by digest, without embedding them.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04#section-7.4">§7.4</a></td></tr>
+        <tr><td><code>Agent passport</code></td><td>The agent's own signed identity. It does not name who the agent acts for.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-3.1">§3.1</a></td></tr>
+        <tr><td><code>PrincipalBindingV1</code></td><td>A separate record, signed by the principal, that ties an agent to the person or organization it acts for.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-3.3">§3.3</a></td></tr>
+        <tr><td><code>AuthorityDelegationV1</code></td><td>The signed authority record with its seven facets.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-4.1">§4.1</a></td></tr>
+        <tr><td><code>Revocation record</code></td><td>Ends a delegation, and through it everything issued under it.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-4.5.2">§4.5.2</a></td></tr>
+        <tr><td><code>action_ref</code></td><td>A digest that commits to the exact action input.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-5.1">§5.1</a></td></tr>
+        <tr><td><code>ReceiptV1</code></td><td>The envelope for action intent, policy decision and action result records.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-7.1">§7.1</a></td></tr>
+        <tr><td><code>DecisionRefV1</code></td><td>Commits a policy decision to the action, the authority state, the policy input and the output by digest, without embedding them.</td><td><a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05#section-7.4">§7.4</a></td></tr>
         </tbody>
       </table></div>
       <p>Records are canonical JSON signed with Ed25519.</p>
@@ -395,7 +395,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
   <section class="pr-sec-block pr-refs" aria-labelledby="pr-refs">
     <div class="pr-head"><h2 id="pr-refs">Read further</h2></div>
     <ul>
-      <li><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04">draft-pidlisnyi-aps-04</a>, the individual Internet-Draft</li>
+      <li><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-05">draft-pidlisnyi-aps-05</a>, the individual Internet-Draft</li>
       <li><a href="/docs/">Developer documentation</a> · <a href="/verify.html">Verify a receipt in your browser</a> · <a href="/research.html">Research</a></li>
       <li>For AI agents: <a href="/llms-full.txt">llms-full.txt</a> · <a href="/.well-known/mcp.json">MCP descriptor</a></li>
     </ul>
