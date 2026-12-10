@@ -5,7 +5,21 @@
   <atom:link href="https://agent-passport.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Day-by-day record of building the Agent Passport System, by Tymofii Pidlisnyi.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Day 295: a signed decision and the evidence behind it</title>
+    <link>https://agent-passport.org/blog.html#day-295-a-signed-decision-and-the-evidence-behind-it</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-295-a-signed-decision-and-the-evidence-behind-it</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+    <description>The discussion about common agent authority records became particularly interesting today.</description>
+  </item>
+  <item>
+    <title>Day 294: checking our proofs and learning from other implementations</title>
+    <link>https://agent-passport.org/blog.html#day-294-checking-our-proofs-and-learning-from-other-implementations</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-294-checking-our-proofs-and-learning-from-other-implementations</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+    <description>With version 05 of the APS Internet-Draft published, we turned our attention back to the evidence supporting it.</description>
+  </item>
   <item>
     <title>Day 293: I published Common Agent Authority Records, and the next step is someone else's verifier</title>
     <link>https://agent-passport.org/blog.html#day-293-common-agent-authority-records</link>
@@ -131,19 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-274-an-outside-reader-found-our-mistake</guid>
     <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
     <description>On the morning of Day 274 the conformance lab had two pull requests from someone we had never worked with. Andrii (andreysparish) had written his own readers for two of our cases and run them without our code. The lab is a shared set of executable test cases for agent authority, so this is the kind of contribution it exists for. It was also the first time an outside reader had gone through one...</description>
-  </item>
-  <item>
-    <title>Day 273: my fix put a new claim in every ID token, and the maintainer asked for a smaller one</title>
-    <link>https://agent-passport.org/blog.html#day-273-a-claim-in-every-id-token</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-273-a-claim-in-every-id-token</guid>
-    <pubDate>Mon, 16 Nov 2026 12:00:00 GMT</pubDate>
-    <description>In the morning I opened an issue on Dex (#5177). Dex is an open source identity provider, a CNCF project that many teams run to sign their users in. Its main branch has a new grant called ID-JAG. An app hands Dex a user's ID token and gets back a short signed assertion it can show to another service. The draft that defines it, in section 4.3.3, asks the identity provider to make sure the token...</description>
-  </item>
-  <item>
-    <title>Day 272: our Agent Cards signed one field too many, and 8.1.0 never reached npm</title>
-    <link>https://agent-passport.org/blog.html#day-272-a-version-that-never-shipped</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-272-a-version-that-never-shipped</guid>
-    <pubDate>Sun, 15 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On agent-did #266, Edison and I have been checking that his Agent-DID SDKs and APS read each other's signed A2A Agent Cards the same way. An Agent Card is the document an agent publishes to say who it is and what it can do. A2A 1.0 says how to sign one. In section 8.4.1, a field that only holds its default value is removed before the card is turned into bytes and signed, so two signers produce...</description>
   </item>
 </channel></rss>
