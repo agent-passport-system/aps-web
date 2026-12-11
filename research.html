@@ -504,6 +504,12 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
     <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>NCCoE</strong><p>Concept paper submitted to the National Cybersecurity Center of Excellence.</p></li>
   </ul>
 </section>
+<section class="rg rg-fed" aria-labelledby="rg-formal">
+  <div class="rg-head"><h2 id="rg-formal">Formal model</h2><span class="rg-hint">Properties of a model, not of an implementation.</span></div>
+  <ul class="rg-fedgrid">
+    <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>Lean 4 model of the core rules</strong><p>A model of the narrowing, revocation, spend and admission rules of sections 4.2 to 4.5 and 5.3, in Lean 4.14.0, with 26 theorems checked locally from a clean checkout. It assumes a fixed registry, one sequential ledger and one order for revocation and admission, and it leaves out signatures, overflow, approval consumption and the discrepancy accounting of section 4.4.1. <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#appendix-E" target="_blank" rel="noopener">Appendix E of the draft</a> lists every result, assumption and limit, and the <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean" target="_blank" rel="noopener">model itself</a> is pinned at commit d182475.</p></li>
+  </ul>
+</section>
 </div>
   <article class="prose rg-facts">
     <h2>Facts</h2>

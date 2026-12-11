@@ -3,7 +3,9 @@ title: Authority and revocation
 description: The AuthorityDelegationV1 wire record, its seven facets and how a child narrows them, chain verification and its four results, cumulative spend, and AuthorityRevocationV1.
 ---
 
-This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-04` section 4 and as implemented by `agent-passport-system` 9.0.4 and the Python SDK 5.0.0. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
+This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-06` section 4 and as implemented by `agent-passport-system` 9.0.4 and the Python SDK 5.0.0. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
+
+Where the draft and the released packages can differ, the page keeps three things apart. Specification is what the draft requires. Implementation status is what the released packages do. Verification evidence is the program, version or source reading that shows it, and who ran it.
 
 ## The wire record
 
@@ -67,6 +69,21 @@ The checks run phase by phase over the whole chain, in this order: closed schema
 A caller must not treat `indeterminate` or `unsupported` as `valid`. The draft defines the four results. For key resolution it also names five failure outcomes, `KEY_NOT_FOUND`, `KEY_AMBIGUOUS`, `KEY_MATERIAL_MALFORMED`, `KEY_UNREACHABLE` and `KEY_SCHEME_UNSUPPORTED` (section 3.5), and the SDK uses those names. The other codes in the table are this SDK's own. `ROOT_UNTRUSTED` appears twice because a policy that returns `false` gives `invalid`, while a policy that is missing, throws or returns a non-boolean gives `indeterminate`.
 
 A `valid` chain is admissible authority at `now`. The verifier does not check that the chain covers a particular action, and it reserves no spend. The [Quickstart](/docs/quickstart/) shows the boundary steps that do.
+
+### Rules fixed in draft -05
+
+Draft -05 fixed results that -04 left open, and -06 changes none of them. The table above is what 9.0.4 returns. These inputs were run against 9.0.4 to see whether it gives the draft's result:
+
+| Rule | Draft | 9.0.4 |
+| --- | --- | --- |
+| A scope grant is `*`, or non-empty ASCII segments without `:` or `*` joined by `:`, optionally ending in `:*`. `a::b`, `a:` and `:a` are invalid | Section 4.2 | The issuer refuses each one, and the verifier reports a signed record carrying one `invalid` with `NONCANONICAL_VALUE` |
+| Agent and issuer identifiers compare by their UTF-8 bytes, so `did:example:AGENT` is not `did:example:agent` | Section 4.3 | `invalid` with `CHAIN_CONTINUITY` at the child |
+| `values.required` is sorted by UTF-16 code units, so U+1F600 sorts before U+FF5E | Section 4.2 | That order is `valid`. The UTF-8 byte order is `invalid` with `NONCANONICAL_VALUE` |
+| A child's `issued_at` is compared with the parent's validity window only, and a revoked parent is reported in the revocation phase | Section 4.2 | A child signed after its parent was revoked gives `REVOKED` at the parent, or `REVOCATION_UNKNOWN` and `indeterminate` when the parent's status is unknown. A child signed before the parent's window opens gives `ISSUED_AT_OUTSIDE_PARENT` |
+
+Three other rules of draft -05 were not run for this page. A record with a repeated member name is invalid before its version is recognized (section 4.1), which needs a parser test on raw bytes, while this verifier takes parsed objects. A key that the signer's identifier is established not to authorize makes the chain invalid (section 3.5), and the resolver outcomes listed above include none for that case. A verifier that stops at a chain-length limit reports `indeterminate` naming the limit, never `invalid` (section 4.3).
+
+The program is `draft-rules.mjs` in `docs-src/examples/governed-action/`, and its output is `expected-draft-rules.txt`. It signs the records the issuer refuses directly, with `computeAuthorityDelegationId` and `signAuthorityDelegation`, so that the verifier sees them. The run is the author's own.
 
 ### Example
 
@@ -162,9 +179,31 @@ Each action is checked against one selected root to leaf chain. A verifier must 
 
 ## Cumulative spend
 
-The signed `cumulative` value is a ceiling for the whole subtree under that delegation, not an amount reserved for each child. Before dispatching an action of amount q, the boundary checks, in one atomic step over every bounded delegation in the chain, that the unit matches, that q is within each `per_action`, and that committed plus reserved plus q is within each `cumulative`. It reserves q against all of them or none.
+### Specification
 
-`InMemoryAuthorityBudgetLedger` does this in one JavaScript process. Create one configured verifier and pass that same object to the ledger. This excerpt from `governed-action.mjs` uses the example's fixed clock:
+Draft -06 section 4.4 makes the signed `cumulative` value a ceiling for the whole subtree under a delegation, not an amount set aside for each child. At approval the enforcement boundary reserves the action's amount q in one atomic step over every bounded delegation in the selected chain, or against none. It checks the unit, each `per_action` limit, and that composed used plus q stays within each `cumulative` limit. Composed used is the reserved and committed amount at a delegation plus any exceptional commitment that section 4.4.1 records there.
+
+The reservation is keyed by `action_ref`. Its footprint is the `action_ref`, the unit, the amount and the set of bounded delegations in the chain. A request with the same footprint while the reservation is still open is an idempotent retry and reserves nothing. A different footprint under the same `action_ref` is conflicting reuse and is rejected. After the reservation has been settled, or released in full after admission, a request under that `action_ref` is conflicting reuse even when its footprint matches, and the boundary must not answer it as a retry. Only a reservation cancelled before admission lets a later request reserve the same footprint again, and that request is a new reservation that has to pass every check at that moment.
+
+Section 5.3 joins the approval and the reservation in one admission step. The boundary consumes the approval, checks that every delegation of the chain the decision evaluated is unrevoked under the revocation state it has accepted at that point and inside its validity interval, checks that this chain is the chain the reservation charged, and moves the reservation from reserved to admitted, all as one step. The approval must be eligible, which means unexpired and not already consumed. The step also refuses unless the boundary can establish a trusted reading of its clock for the step's effective time, and it enforces the decision's constraints inside the step. Where spend applies, an approval completes only the reservation instance placed when that approval was issued. The boundary binds an approval's `receipt_id` to at most one admission instance, and a reservation placed again after cancellation is admitted only under a new approval issued for it, with a different `receipt_id`. A refused step consumes no approval and changes no reservation. The boundary admits an `action_ref` at most once, makes the admitted state durable before it creates any instruction that can cause the effect, and runs the values, reversibility and reputation checks of section 5 inside the step. The admitted state records that the action may have been exposed. It is not evidence that an instruction was sent or that any effect occurred.
+
+Each transition that returns capacity has its own condition.
+
+- **Cancellation** applies only to a reservation the boundary has established was never admitted. The boundary's own durable record establishes that, because the boundary performs every admission itself. Section 4.4.1 restricts it further. Once competent charge evidence is accepted for an instance that was never admitted, its reserved amount stays held, the instance cannot be cancelled except through a covered replacement, and the boundary refuses any new reservation or admission under that `action_ref`, permanently, because the action it names may already have taken effect.
+- **Release** applies after admission. The boundary returns an amount only where competent evidence establishes two propositions about it. The amount covers no chargeable contribution that occurred, and no later contribution under the same instance, `action_ref` and unit can consume it. An assertion by the acting agent, an action-result record whatever its status says, and the absence of an observation at the boundary, a timeout included, establish neither proposition, alone or together. Evidence that dispatch did not occur establishes them only where it also establishes that no instruction for the instance can still produce a charge. The absence of charge evidence is therefore not a reason to release.
+- **Settlement** applies where competent evidence establishes the complete final charge d of an admitted instance. In one atomic step over every bounded delegation, the boundary commits the smaller of the amount still reserved and d less any exceptional commitment already attributed to that binding, and releases the rest. Which sources are competent for each proposition is profile content, and the draft names none.
+
+A charge the ledger does not represent, such as a charge for an instance that was never admitted or a charge above the reserved amount, is recorded as a discrepancy under section 4.4.1. From then on the boundary refuses a new reservation or admission at an affected delegation where the known amount plus that step's amount would exceed the limit. Only an actor with reconciliation authority for the accounting domain, which is distinct from execution authority, reconciles a discrepancy, except for the steps that a policy authorized by a declared profile may perform. Resolving a discrepancy returns no capacity and does not lift the `action_ref` restriction.
+
+Revocation, expiry or suspension of a delegation in the chain does not by itself release or reduce capacity already counted. The boundary does not refuse settlement, an eligible release or an eligible cancellation because the chain is no longer valid, and none of those transitions grants authority. A deployment with several processes needs one linearizable ledger for the authority tree. Without one, the current spend total is not established, because signatures fix the limits and not the running total.
+
+The cumulative limit bounds what the boundary counts under delegated authority. It does not bound what an external system charges.
+
+### Implementation status
+
+`InMemoryAuthorityBudgetLedger` in 9.0.4 and the ledger in the Python SDK 5.0.0 follow the accounting of draft -04. The draft's Appendix A reports, from the source it read at the commits it names, that no released package performs the admission step of section 5.3, applies the section 5 checks at admission, or implements the accounting rules new in draft -05 or the discrepancy accounting of section 4.4.1. The ledger is a primitive a boundary can build on. It is not the boundary.
+
+The ledger runs in one JavaScript process. Create one configured verifier and pass that same object to the ledger. This excerpt from `governed-action.mjs` uses the example's fixed clock:
 
 ```js
 const verifier = createAuthorityChainVerifier({
@@ -180,11 +219,39 @@ const ledger = new InMemoryAuthorityBudgetLedger(verifier, { now: () => clock.no
 
 Call `verifyAuthorityChainForBudget(rawChain, verifier)`. On success, check the action's scope on `checked.chain.records` and call `ledger.reserve(checked.chain, actionRef, unit, amountString)`. The records are a frozen snapshot. The result-only `verifyAuthorityDelegationChain` does not produce a handle for the ledger. The [Quickstart](/docs/quickstart/#the-boundary) shows scope checking and reservation together.
 
-The ledger's `reserve(verifiedChain, actionRef, unit, amountString)` is keyed by `action_ref`: an identical retry returns `IDEMPOTENT`, and the same `action_ref` with a different unit, amount or set of bounded delegations to charge returns `CONFLICT`. Unbounded members are not part of that set, so two chains that differ only in unbounded members give an identical retry. `markDispatched`, `commit` and `cancel` move a reservation on, and `cancel` works only before dispatch. Before any idempotent success or state change in `reserve`, the ledger checks the handle, verifier identity and consumer clock. It returns `AUTHORITY_UNVERIFIED`, `AUTHORITY_CONTEXT_MISMATCH` or `AUTHORITY_STALE` when those checks fail. The optional constructor setting `maxVerificationAgeMs` limits handle age. `markDispatched` does not verify the chain. Before dispatch, verify the records again to check current authority and revocation. Cancel the reservation if admission fails. A deployment with several processes needs one linearizable ledger. Without one, the current spend total is not established.
+- `reserve(verifiedChain, actionRef, unit, amountString)` is keyed by `action_ref`, given as 64 lowercase hex characters. An identical retry returns `IDEMPOTENT`, and the same `action_ref` with a different unit, amount or set of bounded delegations returns `CONFLICT`. Unbounded members are not part of that set. Before any idempotent success or state change, the ledger checks the handle, the verifier identity and the consumer clock, and returns `AUTHORITY_UNVERIFIED`, `AUTHORITY_CONTEXT_MISMATCH` or `AUTHORITY_STALE` when those checks fail. The optional constructor setting `maxVerificationAgeMs` limits handle age.
+- `markDispatched(actionRef)` takes no approval identifier and does not verify the chain, so it is a ledger mark and not the admission step.
+- `commit(actionRef)` takes no amount and commits the whole reserved amount. There is no release on evidence and no settlement below the reserved amount.
+- `cancel(actionRef)` acts only on a reservation in the reserved state.
+
+Two answers differ from rules of draft -05 and -06. Appendix A.4 records both for the TypeScript and the Python ledger.
+
+- A second `markDispatched` for the same `action_ref` returns `ok` with `IDEMPOTENT`. Under the draft a second admission admits nothing, and returning the earlier outcome is not itself prohibited, but this call cannot tie its answer to a presented approval.
+- `reserve` with the same footprint after `commit` returns `ok` with `IDEMPOTENT`. The draft makes that conflicting reuse and forbids answering it as a retry.
+
+The released ledger provides accounting primitives rather than a conforming enforcement boundary. An implementation claiming the enforcement boundary class must also satisfy the admission, accounting, recovery and evidence requirements of the current draft.
+
+### Verification evidence
+
+`ledger-rules.mjs` in `docs-src/examples/governed-action/` makes these calls against 9.0.4 with Node.js. Its output, which is also `expected-ledger-rules.txt`:
+
+```text
+reserve 3: {"ok":true,"code":"RESERVED","state":"reserved"}
+markDispatched: {"ok":true,"code":"DISPATCHED","state":"dispatched"}
+markDispatched again: {"ok":true,"code":"IDEMPOTENT","state":"dispatched"}
+commit: {"ok":true,"code":"COMMITTED","state":"committed"}
+reserve the same footprint after commit: {"ok":true,"code":"IDEMPOTENT","state":"committed"}
+counter: {"reserved":"0","committed":"3"}
+reserve 4 under a second action_ref: {"ok":true,"code":"RESERVED","state":"reserved"}
+markDispatched: {"ok":true,"code":"DISPATCHED","state":"dispatched"}
+cancel after markDispatched: {"ok":false,"code":"INVALID_STATE","state":"dispatched"}
+```
+
+The statements about the admission step and the newer accounting rules come from Appendix A of the draft, which read the TypeScript source at commit `d182475` (package version 9.0.4) and the Python source at commit `9f4330c` (version 5.0.0). Those readings and this run are the author's own, not independent reproduction.
 
 ## Revocation
 
-Only the issuer of a delegation may revoke it, and revocation is irreversible. The SDK's revocation record is `AuthorityRevocationV1`, the format of draft section 4.5.2. In draft -04 that format is a Candidate feature: the draft requires revocation behavior of every verifier, and this particular record format only of an implementation that claims it.
+Only the issuer of a delegation may revoke it, and revocation is irreversible. The SDK's revocation record is `AuthorityRevocationV1`, the format of draft section 4.5.2. In draft -06 that format is a Candidate feature. The draft requires revocation behavior of every verifier, and this particular record format only of an implementation that claims it.
 
 | Member | Rule |
 | --- | --- |
@@ -204,10 +271,10 @@ Only the issuer of a delegation may revoke it, and revocation is irreversible. T
 - `createAuthorityRevocationResolver(store, { resolveVerificationKey })` returns the `resolveRevocation` function the chain verifier needs. It answers `revoked` only for a stored record that verifies against the delegation, `active` only when the store tracks the delegation and holds no revocation for it, and `unknown` for everything else, including a store that has never seen the delegation.
 - `InMemoryAuthorityRevocationStore` keeps both the tracked set and the records in process memory. Its `track(delegationId)` brings a delegation into its view. A durable store must make the first write one atomic conditional insert keyed by `delegation_id`.
 
-A revocation takes effect for a verifier once that verifier's revocation source has it. Nothing makes it take effect for every verifier at the same moment. Until then, a verifier whose source cannot answer reports `indeterminate`. The draft also requires the enforcement boundary to recheck revocation when it consumes an approval to dispatch, not only when the decision was issued.
+A revocation takes effect for a verifier once that verifier's revocation source has it. Nothing makes it take effect for every verifier at the same moment. Until then, a verifier whose source cannot answer reports `indeterminate`. Draft section 5.3 also requires the enforcement boundary to recheck revocation inside the admission step, against the revocation state it has accepted at that point in its order, and not only when the decision was issued. No released package performs that step, as [Cumulative spend](#implementation-status) says.
 
 A revoked grant, an expired grant and a rotated key are different states. Key rotation does not revoke a delegation, and expiry does not create a revocation record.
 
 ## What this does not cover
 
-Activation conditions, suspension, purpose bounds, authority epochs and succession are in draft sections 8 and 9. Several of them are Candidate features that an implementation only has to support when it claims them. See [Status and conformance](/docs/status/).
+Activation conditions, suspension, purpose bounds, authority epochs and succession are in draft section 8. Each lifecycle mechanism there is a Candidate feature that an implementation only has to support when it claims it. Section 9 covers the relation between a decision and its effect. See [Status and conformance](/docs/status/).

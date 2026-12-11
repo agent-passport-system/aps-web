@@ -2,11 +2,11 @@
 
 > Enforcement and accountability layer for AI agents. Bring your own identity. We govern what it can do.
 
-Updated 2026-11-28 · SDK 9.0.4 · MCP 8.1.3 (154 tools) · Python 5.0.0 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 6,307 passing tests · 9 papers · © 2026 Tymofii Pidlisnyi
+Updated 2026-12-11 · SDK 9.0.4 · MCP 8.1.3 (154 tools) · Python 5.0.0 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 9 papers · © 2026 Tymofii Pidlisnyi
 
 APS adds signed authority and evidence on top of whatever identity an agent already has. Accepts did:key, did:web, SPIFFE SVID, OAuth, and native did:aps. A decision is enforced only where the code that obeys it is the only path to the resource. Authority can only decrease at each transfer point.
 
-The SDK has two entry points. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format, and three of them (commercePreflight, revokeDelegation, cascadeRevoke) throw a migration error in 8.0.1. The root import `agent-passport-system` carries the full surface, including the current AuthorityDelegationV1, AuthorityRevocationV1 and ReceiptV1 functions. New integrations import from the root.
+The SDK has two entry points. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format, and three of them (commercePreflight, revokeDelegation, cascadeRevoke) throw a migration error in 9.0.4. The root import `agent-passport-system` carries the full released surface, including the released AuthorityDelegationV1, AuthorityRevocationV1 and ReceiptV1 functions. New integrations import from the root.
 
 ## Quick start
 
@@ -16,7 +16,7 @@ The SDK has two entry points. `agent-passport-system/core` is a curated set of 2
 - [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system): `cargo add agent-passport-system`
 - [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go): `go get github.com/aeoess/agent-passport-go@v0.7.0`
 - [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp): `npx agent-passport-system-mcp setup`
-- [Documentation](https://agent-passport.org/docs/): install, quickstart, receipts, gateway, MCP server, CLI and API reference, specifications, with samples tested against agent-passport-system 8.0.1
+- [Documentation](https://agent-passport.org/docs/): install, quickstart, receipts, gateway, MCP server, CLI and API reference, specifications, with samples tested against the agent-passport-system version each page names
 - [Source on GitHub](https://github.com/agent-passport-system/agent-passport-system): the main repository, with related repositories under [@agent-passport-system](https://github.com/agent-passport-system) and [@aeoess](https://github.com/aeoess)
 
 MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports MCP 2026-07-28 and 2025-era clients through era negotiation. The remote server README at commit b0cfb7f says the hosted endpoint at mcp.aeoess.com is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
@@ -45,11 +45,11 @@ MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports 
 - [AMCS, AI-Native Media Credentialing](https://agent-passport.org/amcs.html): open spec for credentialing AI-native publications
 - [AMCS full spec](https://github.com/agent-passport-system/agent-passport-system/blob/main/docs/AMCS-SPEC.md): machine-readable specification
 - [Cross-Engine Signed Execution Envelope (RFC)](https://github.com/agent-passport-system/agent-passport-system/blob/main/docs/RFC-SIGNED-EXECUTION-ENVELOPE.md): minimal cross-engine governance interop envelope
-- [Agent-DID composition crosswalk](https://github.com/aeoess/agent-governance-vocabulary/blob/main/crosswalk/agent-did.yaml): APS to Edison Munoz Duran's Agent-DID identity layer
+- [Agent-DID composition crosswalk](https://github.com/NOSAI-Federation/agent-governance-vocabulary/blob/main/crosswalk/agent-did.yaml): APS to Edison Munoz Duran's Agent-DID identity layer
 - [VeritasActa cross-verify](https://github.com/VeritasActa/verify/pull/7): APS DecisionLineageReceipt drops into VeritasActa Knowledge Unit bundles
 - [A2A composition contract](https://github.com/a2aproject/A2A/issues/1742): co-drafted key rotation and per-request signature verification
-- [Agent governance vocabulary](https://github.com/aeoess/agent-governance-vocabulary): shared term definitions across the agent-governance ecosystem
-- [Individual Internet-Draft](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/): draft-pidlisnyi-aps-05, submitted as an individual Internet-Draft
+- [Agent governance vocabulary](https://github.com/NOSAI-Federation/agent-governance-vocabulary): shared term definitions across the agent-governance ecosystem
+- [Individual Internet-Draft](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/): draft-pidlisnyi-aps-06, submitted as an individual Internet-Draft
 
 ## Ecosystem services
 

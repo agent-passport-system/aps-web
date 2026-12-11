@@ -30,7 +30,20 @@ Send each artifact to the verifier for its own family. A verifier for one family
 
 `decision_ref` is computed by `buildDecisionRefV1` from the `action_ref` and four inputs: the authority state, the policy input, the decision context and the decision output. Each is digested under its own tag and the five are combined. See [Signed bytes](/docs/signed-bytes/#per-artifact).
 
-## Verification axes
+## What the draft requires
+
+Draft -06 section 7.6 orders a verifier's checks: parse and closed schema, recompute `receipt_id`, resolve signer authority at `issued_at` and compare the issuer with the expected boundary where one is supplied, verify the required signatures, recompute `action_ref` from an independently supplied action input, check `delegation_ref` against the selected chain and verify that chain, recompute `decision_ref`, validate `prev` and the stage transition, report the approval's consumption and eligibility, and resolve the evidence the verifier's policy requires. The rules below are the ones that most often decide a result.
+
+- **Action binding.** It is established only against an independently supplied action input. Without one, the axis is not established, which is indeterminate. With one, the input's `agent_id` must equal the record's `subject_agent`, and a mismatch is invalid.
+- **Delegation.** Where a chain is supplied, `delegation_ref` must equal the selected leaf's `delegation_id` byte for byte, and a mismatch is invalid. Without a chain, only its form is checked and the axis is never reported valid.
+- **Actor relation**, new in draft -05. Where `subject_agent` differs from the subject of the selected leaf, only a feature the verifier claims that decides the relation can establish it, such as the binding modes of section 8.3.7. If that feature establishes that the actor holds the authority, the delegation axis takes the chain's result. If it establishes that the actor is excluded, the axis is invalid with `ACTOR_RELATION_EXCLUDED`. If it can establish neither, or no claimed feature decides the relation, the axis is not established with `ACTOR_RELATION_NOT_ESTABLISHED`, which is indeterminate and never valid. Binding terms of a form the feature does not cover make the axis unsupported. None of these findings changes the chain result itself, and an enforcement boundary refuses admission under a record whose actor relation axis is not valid.
+- **Stage continuity**, new in draft -05. It applies to an action-result record and to a policy-decision record. An action-intent record has no predecessor. Where the verifier holds the record `prev` names, it recomputes that record's `receipt_id`, checks that it is the required stage, a policy-decision for an action-result and an action-intent for a policy-decision, and checks that `subject_agent`, `action_ref` and `delegation_ref` equal the predecessor's. For an action-result it also checks that `decision_ref` equals the predecessor's. An action-result whose predecessor is a deny is invalid, because a deny is terminal and is never the consumed decision. Any difference is invalid, with a reason naming the member or stage that differs. A predecessor the verifier cannot obtain makes the axis not established, which is indeterminate and never invalid, because a missing record is a gap in the verifier's evidence and not a defect in the receipt.
+- **Approval state.** Only a permit or narrow policy-decision is an approval. A deny is terminal and is not an approval, so the approval state finding applies to a permit or narrow record and to the approval that an action-result's predecessor names. Whether an approval was consumed is enforcement boundary state keyed by its `receipt_id`, not content of the record. A verifier without that state reports consumption as not established, and still reports the approval not eligible for a new admission where its expiry is established from the record. Not eligible is reported on its own axis and does not make the record invalid.
+- **Principal association.** A verifier must not report an action as taken for a principal unless the principal's association with the accepted authority lineage is established under a profile or trust policy it applies. When it cannot, it keeps three cases apart: the evidence is unavailable, competent sources conflict, or a competent source establishes a different authority context.
+
+The result keeps artifact integrity, signer authority, action binding, delegation validity, decision binding, stage continuity, boundary identity, approval state and evidence resolution as separate axes. An invalid cryptographic or structural check is invalid. Missing live state is indeterminate. An unknown required profile is unsupported. A limit the verifier itself reaches, such as a nesting depth, a wire size or a chain length, is indeterminate with a reason naming the limit, never invalid, because a verifier with a higher limit can continue evaluating the same bytes. A caller must not collapse indeterminate or unsupported into valid.
+
+## Verification axes in the SDK
 
 `verifyReceiptWithDecisionV1(receipt, decision, resolveKey, options)` reports each check on its own axis. These are the axes for the [Quickstart](/docs/quickstart/) allowed action, under five sets of options. The program is `receipt-axes.mjs` in `docs-src/examples/governed-action/`:
 
@@ -82,17 +95,29 @@ What the states mean:
 
 Collapsing these into one boolean loses the difference between a check that failed, one that was not made, and one that did not apply.
 
+### Where 9.0.4 differs from the draft
+
+The axes above are what `verifyReceiptWithDecisionV1` in 9.0.4 reports. They do not map one for one onto the axes of section 7.6.
+
+- The predecessor check is opt-in and off by default. `predecessor_bound` is `not_checked` unless `options` has a `predecessor` property. Under the draft, a verifier that holds the predecessor checks stage continuity.
+- The released SDK provides an optional predecessor check with narrower coverage than section 7.6. A successful result does not establish full stage continuity under the current specification or independently establish the validity of the predecessor record, so run the verifier over the predecessor as well.
+- The composite takes no action input object, so it does not recompute `action_ref` or compare `agent_id` with `subject_agent`. It takes no chain, so `delegation_ref` is checked for form only.
+- The package contains no `ACTOR_RELATION_` reason code, and the composite reports no actor relation axis.
+- It does not consume a `receipt_id` and does not report approval consumption.
+
+These statements come from the 9.0.4 source and from the draft's Appendix A, Table 7, which records the opt-in check and that no source was read for the actor relation codes.
+
 ## What a valid result does not do
 
-A `valid` composite result says the receipt is intact, its signer key resolved, its stage rules hold, and it is bound to the decision evidence and, when asked, to its predecessor. The verifier does not:
+A `valid` composite result means the checks performed by the released verifier succeeded. It does not establish that every verification requirement of section 7.6 was satisfied. Those checks are the envelope, the signer key, the stage rules the SDK implements, the binding to the decision evidence and, when asked, the predecessor check above. The verifier does not:
 
 - authorize dispatch,
 - consume the `receipt_id` or enforce single use,
-- recheck revocation or time at dispatch,
+- recheck revocation or time at admission,
 - reserve spend.
 
-Those belong to the enforcement boundary. A signed `aps:action-result:v1` with `status` `succeeded` is the boundary's statement about the effect, under the boundary's key. A stronger claim, that the resource itself recorded the effect, needs a record signed by the resource or other independent evidence.
+Those belong to the enforcement boundary, which under draft -06 section 5.3 does them in one admission step. No released package performs that step, as [Authority and revocation](/docs/authority/#implementation-status) says. A signed `aps:action-result:v1` with `status` `succeeded` is the boundary's statement about the effect, under the boundary's key. A stronger claim, that the resource itself recorded the effect, needs a record signed by the resource or other independent evidence.
 
 ## Where the rules come from
 
-The stage rules and verification results are from `draft-pidlisnyi-aps-04` section 7 and the SDK's `src/v2/receipt-core/` at commit `f95c916`: `stage.ts` for the stage table, `composite.ts` for the axes, and `receipt.ts` for the envelope and signatures.
+The requirements are from `draft-pidlisnyi-aps-06` section 7, which carries the section 7.6 rules of draft -05 unchanged. The stage table and the SDK axes were read from the SDK's `src/v2/receipt-core/` at commit `f95c916`: `stage.ts` for the stage table, `composite.ts` for the axes, and `receipt.ts` for the envelope and signatures. The differences above were read from the published 9.0.4, whose `predecessor.js` documents the scope of its predecessor check.

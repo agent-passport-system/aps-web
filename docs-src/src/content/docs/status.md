@@ -9,9 +9,9 @@ APS uses several status labels, and each answers a different question. None of t
 
 | Axis | Labels | What it answers | Where it is defined |
 | --- | --- | --- | --- |
-| Package entry point | `agent-passport-system` (root) and `agent-passport-system/core` | Which functions an import reaches. `/core` is a curated set of 25 older functions, and three of them throw in 8.1.1 | The package `exports` map |
+| Package entry point | `agent-passport-system` (root) and `agent-passport-system/core` | Which functions an import reaches. `/core` is a curated set of 25 older functions, and three of them throw in 9.0.4 | The package `exports` map |
 | SDK maturity | Canonical, Production-Extension, Experimental | How stable an SDK surface is expected to be | [Status labels](/docs/evidence/#status-labels) |
-| Draft normative status | Core, Candidate | Whether a requirement binds every implementation of a conformance class, or only one that claims an opt-in feature | `draft-pidlisnyi-aps-04` section 13.3 |
+| Draft normative status | Core, Candidate | Whether a requirement binds every implementation of a conformance class, or only one that claims an opt-in feature | `draft-pidlisnyi-aps-06` section 13.3 |
 | Conformance class | Authority issuer, Delegation verifier, Lifecycle and status verifier, Receipt verifier, Enforcement boundary, Profile implementation, Protocol adapter | Which obligations a claim covers | Draft section 13.1 |
 | Corpus evidence | Per-vector results, Mode A and Mode B, author-produced and independent | Who ran which vectors with which implementation | The conformance corpus |
 
@@ -19,15 +19,29 @@ A curated import is not the draft's Core. An SDK label of Canonical is not a sta
 
 ## Core and Candidate
 
-In draft -04, Core means a requirement is mandatory for an implementation that claims the conformance class it applies to. Candidate means the requirement belongs to an opt-in feature: it is normative for an implementation that claims that feature, and is not part of APS Core conformance. Candidate is not weaker language, not a lower grade of Core, and not a promise of promotion.
+In draft -06, Core means a requirement is mandatory for an implementation that claims the conformance class it applies to. Candidate means the requirement belongs to an opt-in feature. It is normative for an implementation that claims that feature, and is not part of APS Core conformance. Candidate is not weaker language, not a lower grade of Core, and not a promise of promotion.
 
-The Candidate features an implementation can claim in -04 include the revocation record format of section 4.5.2, the evidence model of sections 2.3 and 2.4, the profile model of section 6, the lifecycle mechanisms of section 8.3, the decision to effect model of section 9, the adapter contracts of section 11.4 and the per-vector result vocabulary of section 13.5. A claim takes the form "APS Core in the named classes, plus named features". A claim that names no feature is a claim of APS Core alone.
+The Candidate features an implementation can claim in -06 are the revocation record format of section 4.5.2, the evidence model of sections 2.3 and 2.4, the profile model of section 6 apart from two Core exceptions in section 6.1, the lifecycle continuity rules of section 8.2 outside the propositions that restate core requirements, each lifecycle mechanism of section 8.3 as its own feature, including Requirements Held in Side Records (section 8.3.9), the decision to effect model of section 9, and the adapter contracts of section 11.4. A claim takes the form "APS Core in the named classes, plus named features". A claim that names no feature is a claim of APS Core alone.
+
+Three placements matter for any claim.
+
+- The admission obligations of section 5.3, and the values, reversibility and reputation checks of section 5 at admission, are Core for the Enforcement boundary class, which draft -05 changed. An implementation that met that class under -04 does not meet it until it carries them, and no released package does, as [Authority and revocation](/docs/authority/#implementation-status) records.
+- The per-vector result rules of section 13.5 are a Core document requirement of every claim. In -04 they were also labelled a Candidate feature.
+- The claim rules of sections 13.1 and 13.4 bind every claim, whatever classes and features it names.
 
 The conformance classes are not a maturity ladder and are not ordered. A claim names its classes and must not present one class as covering another.
 
+## What a claim states
+
+Section 13.4 lists what a conformance claim carries: the implementation by repository and commit or package and version, the classes claimed, the requirement identifiers claimed and the revision each was tested against, the corpus tag or commit, one result per vector, the commands run with their uncut output, the environment, who ran it and whether that party authored the vectors, the claim inputs or the implementation, and every profile the implementation holds. New in draft -05, a claim also names the profiles it applied, meaning those a finding in the run depends on, and the output it cites carries no finding of a profile it does not name. A claim is a record of what one party observed. It is not a verdict of the draft, the corpus or anyone else, and a later claim is appended rather than replacing an earlier one.
+
+Section 13.5 allows exactly three results per vector. `pass` means the implementation reached the declared outcome, and for a negative vector for the declared reason. `fail` means it reached a different outcome or the right outcome for a different reason. `not_supported` means it has no surface on which the vector's question can be asked. A claim must not report `not_supported` as `pass`, must not report a result for a vector it neither ran nor assessed, and must not present a count of `not_supported` results as a coverage score or a comparison between implementations.
+
+These are document requirements on a claim. No released package emits a per-vector result record, and no machine-readable claim format is defined.
+
 ## The draft
 
-`draft-pidlisnyi-aps-04` was submitted as an individual Internet-Draft. It is not an IETF standard and has no standing in the IETF standards process. Its status is on the [Datatracker](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/).
+`draft-pidlisnyi-aps-06` was submitted as an individual Internet-Draft. It is not an IETF standard and has no standing in the IETF standards process. Its status is on the [Datatracker](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/).
 
 ## Verify your implementation
 

@@ -6,6 +6,8 @@ Generated from https://agent-passport.org/docs/quickstart/ by docs-src/scripts/b
 
 This page builds one governed action with the current wire format: an `AuthorityDelegationV1` grant, an `AuthorityRevocationV1` revocation and `ReceiptV1` records. Everything runs locally and deterministically, with fixed key seeds, fixed nonces and an explicit clock. Fixed seeds are for the example only.
 
+This example demonstrates the authority, receipt and accounting primitives available in SDK 9.0.4. It does not implement the complete admission contract of the current Internet-Draft, so do not copy its boundary as a conforming enforcement boundary. [Authority and revocation](https://agent-passport.org/docs/authority/#cumulative-spend) lists what is missing.
+
 The complete source is in `docs-src/examples/governed-action/` in the [aps-web repository](https://github.com/agent-passport-system/aps-web). Its `package.json` pins `agent-passport-system` 9.0.4, and `npm test` asserts every outcome below. Every output on this page is pasted from `npm start`.
 
 ## Run it
@@ -181,6 +183,8 @@ After a permit, the boundary verifies the frozen records again to check current 
 ```
 
 That excerpt is not runnable on its own either.
+
+This boundary follows the dispatch pattern of draft -04. It rechecks the chain, records its replay claim and marks the ledger in separate calls, and it consumes no approval receipt. Draft -06 section 5.3 asks an enforcement boundary to consume the approval, recheck every member of the chain the decision evaluated against the revocation state it has accepted, check that this chain is the chain the reservation charged, and move the reservation to admitted, all in one step. The example also commits the whole reserved amount once the read returns, where section 4.4 settles an admitted reservation on competent evidence of its complete final charge. [Authority and revocation](https://agent-passport.org/docs/authority/#cumulative-spend) says what the released packages implement.
 
 ## The cases
 

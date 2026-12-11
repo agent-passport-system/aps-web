@@ -1,0 +1,9 @@
+reserve 3: {"ok":true,"code":"RESERVED","state":"reserved"}
+markDispatched: {"ok":true,"code":"DISPATCHED","state":"dispatched"}
+markDispatched again: {"ok":true,"code":"IDEMPOTENT","state":"dispatched"}
+commit: {"ok":true,"code":"COMMITTED","state":"committed"}
+reserve the same footprint after commit: {"ok":true,"code":"IDEMPOTENT","state":"committed"}
+counter: {"reserved":"0","committed":"3"}
+reserve 4 under a second action_ref: {"ok":true,"code":"RESERVED","state":"reserved"}
+markDispatched: {"ok":true,"code":"DISPATCHED","state":"dispatched"}
+cancel after markDispatched: {"ok":false,"code":"INVALID_STATE","state":"dispatched"}

@@ -24,7 +24,7 @@ If you landed here by fetching `https://agent-passport.org/AGENTS.md`, you are m
 - [agent-passport-mcp](https://github.com/agent-passport-system/agent-passport-mcp): MCP server on npm
 - [agent-passport-python](https://github.com/agent-passport-system/agent-passport-python): Python SDK on PyPI
 - [agent-passport-go](https://github.com/agent-passport-system/agent-passport-go): Go SDK via `go get` / pkg.go.dev
-- [agent-governance-vocabulary](https://github.com/aeoess/agent-governance-vocabulary): neutral-ground vocabulary repo
+- [agent-governance-vocabulary](https://github.com/NOSAI-Federation/agent-governance-vocabulary): neutral-ground vocabulary repo
 - [aeoess_web](https://github.com/aeoess/aeoess_web): the public website
 
 Each repo ships its own `AGENTS.md` at the root with repo-specific instructions. Each repo also ships `CLAUDE.md` pointing at `AGENTS.md` for Claude Code compatibility.

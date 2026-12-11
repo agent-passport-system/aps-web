@@ -1,0 +1,12 @@
+issue grant "a::b": refused, authority delegation body invalid: scope grants must be valid, sorted, unique, and irredundant (NONCANONICAL_VALUE)
+verify grant "a::b": {"state":"invalid","failures":[{"code":"NONCANONICAL_VALUE","index":0}]}
+issue grant "a:": refused, authority delegation body invalid: scope grants must be valid, sorted, unique, and irredundant (NONCANONICAL_VALUE)
+verify grant "a:": {"state":"invalid","failures":[{"code":"NONCANONICAL_VALUE","index":0}]}
+issue grant ":a": refused, authority delegation body invalid: scope grants must be valid, sorted, unique, and irredundant (NONCANONICAL_VALUE)
+verify grant ":a": {"state":"invalid","failures":[{"code":"NONCANONICAL_VALUE","index":0}]}
+child issuer differs from parent subject in case: {"state":"invalid","failures":[{"code":"CHAIN_CONTINUITY","index":1}]}
+values.required in UTF-16 order: {"state":"valid","failures":[]}
+values.required in UTF-8 byte order: {"state":"invalid","failures":[{"code":"NONCANONICAL_VALUE","index":0}]}
+child signed after the parent was revoked: {"state":"invalid","failures":[{"code":"REVOKED","index":0}]}
+same chain, parent revocation unknown: {"state":"indeterminate","failures":[{"code":"REVOCATION_UNKNOWN","index":0}]}
+child signed before the parent window opens: {"state":"invalid","failures":[{"code":"ISSUED_AT_OUTSIDE_PARENT","index":1}]}

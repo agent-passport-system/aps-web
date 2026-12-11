@@ -51,9 +51,10 @@ function attempt(/** @type {string} */ label, /** @type {() => void} */ fn) {
 
 // governed-action
 const ga = join(examples, 'governed-action')
-const gaScripts = ['governed-action.mjs', 'run.mjs', 'test.mjs', 'chain.mjs', 'canonicalizers.mjs', 'receipt-axes.mjs', 'host-dispatch.mjs', 'api-errors.mjs']
+const gaScripts = ['governed-action.mjs', 'run.mjs', 'test.mjs', 'chain.mjs', 'canonicalizers.mjs', 'receipt-axes.mjs', 'host-dispatch.mjs', 'api-errors.mjs', 'draft-rules.mjs', 'ledger-rules.mjs']
 const gaOutputs = [['run.mjs', 'expected-output.txt'], ['chain.mjs', 'expected-chain.txt'], ['canonicalizers.mjs', 'expected-canonicalizers.txt'],
-  ['receipt-axes.mjs', 'expected-receipt-axes.txt'], ['host-dispatch.mjs', 'expected-host-dispatch.txt'], ['api-errors.mjs', 'expected-api-errors.txt']]
+  ['receipt-axes.mjs', 'expected-receipt-axes.txt'], ['host-dispatch.mjs', 'expected-host-dispatch.txt'], ['api-errors.mjs', 'expected-api-errors.txt'],
+  ['draft-rules.mjs', 'expected-draft-rules.txt'], ['ledger-rules.mjs', 'expected-ledger-rules.txt']]
 /** @type {string | null} */
 let gaWork = null
 attempt('governed-action', () => {
@@ -74,6 +75,15 @@ for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipt
   const js = blocks(page(name), 'js')
   const missing = js.filter(b => !gaSource.includes(b))
   console.log(`${name} js blocks: ${js.length}, not found verbatim in the example: ${missing.length}`)
+  for (const b of missing) fail('---\n' + b.slice(0, 200))
+}
+
+// Every text block on these pages must appear verbatim in one expected output of the example.
+const gaExpectedAll = gaOutputs.map(([, f]) => readFileSync(join(ga, f), 'utf8')).join('\n')
+for (const name of ['authority.md', 'receipt-verification.md']) {
+  const text = blocks(page(name), 'text')
+  const missing = text.filter(b => !gaExpectedAll.includes(b))
+  console.log(`${name} text blocks: ${text.length}, not in an expected output: ${missing.length}`)
   for (const b of missing) fail('---\n' + b.slice(0, 200))
 }
 
