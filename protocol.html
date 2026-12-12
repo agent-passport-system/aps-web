@@ -127,9 +127,9 @@ html[data-theme="bright"]:has(main.page) main .pr .pr-impls a{color:#fff!importa
 .lt-out span{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
 .is-yes .lt-out{background:var(--b)} .is-yes .lt-out b{color:var(--y)} .is-yes .lt-out span{color:#E4EEFF}
 .is-no .lt-out{background:#fff; border-color:#D93A3A} .is-no .lt-out b{color:#D93A3A} .is-no .lt-out span{color:#D93A3A}
-.lt-pic .lt-lane{opacity:0; transform:translateY(10px); animation:ltIn .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.lt-pic .lt-lane{animation:ltIn .5s cubic-bezier(.3,1.4,.5,1) both}
 .lt-pic .is-yes{animation-delay:.2s} .lt-pic .is-no{animation-delay:.55s}
-@keyframes ltIn{to{opacity:1; transform:none}}
+@keyframes ltIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
 .lt-chain{display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:6px!important}
 .lt-chain li{position:relative; border:3px solid var(--b); padding:14px; background:#fff; display:flex; flex-direction:column; gap:2px}
 .lt-chain li:not(:last-child):not(:nth-child(3))::after{content:"\2192"; position:absolute; right:-24px; top:50%; transform:translateY(-50%); font-family:var(--pixel); font-size:24px; color:var(--b)}
@@ -154,6 +154,10 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a{display:inline-block
 html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:last-child{background:#fff}
 html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 0 var(--b)}
 /* editorial rewrite 2026-12 */
+.pr-feature{background:var(--pale); border:3px solid var(--b); border-radius:4px; padding:24px; box-shadow:8px 8px 0 0 var(--y), 8px 8px 0 3px var(--b)}
+.pr-feature .pr-flow li,.pr-feature .pl li{background:#fff}
+.pr-feature .lc li:nth-child(4),.pr-feature .lc li:nth-child(5){background:#FFFBD1}
+@media (max-width:620px){.pr-feature{padding:16px}}
 .pq{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .pq li{border:3px solid var(--b); border-radius:4px; padding:16px; background:#fff}
 .pq-n{display:inline-grid; place-items:center; width:34px; height:34px; background:var(--y); color:var(--b); font-family:var(--pixel); font-size:24px; border:2px solid var(--b); margin-bottom:8px}
@@ -233,19 +237,19 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
   <section class="page-hero">
     <div class="eyebrow"><span class="sq"></span><span>Protocol</span></div>
     <h1>Who gave this agent permission?</h1>
-    <p class="dek">APS is an open protocol for delegating authority to AI agents, checking that authority at an enforcement boundary before an action runs, and keeping signed records of what was decided.</p>
+    <p class="dek">APS is an open protocol for giving AI agents limited authority, verifying that authority before they act and preserving signed evidence of their requests, decisions and reported outcomes.</p>
   </section>
   <div class="r-window">
   <div class="pr">
 
   <section class="pr-sec-block" aria-labelledby="pr-why">
-    <div class="pr-head"><h2 id="pr-why">Four questions after every agent action</h2></div>
-    <p class="pr-lead">Knowing which agent acted does not tell you whether it was allowed to. When an agent acts for a person or a company, the people around it need answers to four questions, and APS is built so each answer comes from a signed record instead of a log entry someone has to trust.</p>
+    <div class="pr-head"><h2 id="pr-why">Four questions about every agent action</h2></div>
+    <p class="pr-lead">Knowing which agent acted does not tell you whether it was allowed to. When an agent acts for a person or a company, the people around it need answers to four questions, some before the action runs and some after. APS answers them from signed records, checked against the identities, authority chain and revocation state a verifier trusts, instead of from a log entry someone has to take on faith.</p>
     <ol class="pq">
-      <li><span class="pq-n">1</span><strong>Who authorized it?</strong><p>The principal signs a delegation to the agent. The chain from that principal to the acting agent is part of the record.</p></li>
+      <li><span class="pq-n">1</span><strong>Who authorized it?</strong><p>The principal signs a delegation to the agent. A verifier follows the chain of delegations from that principal to the acting agent, using keys it trusts for each signer.</p></li>
       <li><span class="pq-n">2</span><strong>What was it allowed to do?</strong><p>Every delegation carries seven limits, such as scope, spend and time. A missing limit makes the record invalid. It never means unlimited.</p></li>
       <li><span class="pq-n">3</span><strong>Was that authority still valid when it acted?</strong><p>The enforcement boundary checks revocation and time again at the moment it admits the action, not only when it first decided.</p></li>
-      <li><span class="pq-n">4</span><strong>What can someone else check afterward?</strong><p>The agent's request, the boundary's decision and the result the boundary observed are signed. Anyone holding them can verify the signatures and the chain later.</p></li>
+      <li><span class="pq-n">4</span><strong>What can someone else check afterward?</strong><p>The agent's request, the boundary's decision and the result the boundary reported are signed. With those records, the delegation chain and trusted keys, another party can check what was requested, decided and reported. A reported result is not proof that the external effect happened.</p></li>
     </ol>
   </section>
 
@@ -269,8 +273,8 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
     <p class="pr-note">The gateway decides before the payment runs, so a refused payment never starts. The $150 goes through only if the other checks pass too, such as the Friday deadline. Both answers are signed, so anyone with the record can check what was decided. A signed "allowed" shows the decision, not that the payment settled.</p>
   </section>
 
-  <section class="pr-sec-block" aria-labelledby="pr-life">
-    <div class="pr-head"><h2 id="pr-life">The life of an authority</h2><span class="pr-hint">Concept, not a message sequence</span></div>
+  <section class="pr-sec-block pr-feature" aria-labelledby="pr-life">
+    <div class="pr-head"><h2 id="pr-life">The authority lifecycle</h2><span class="pr-hint">Concept, not a message sequence</span></div>
     <p class="pr-lead">Authority is granted once, can be passed on in smaller pieces, and is checked twice before anything happens: once when the boundary decides, and again when it admits the action.</p>
     <ol class="pr-flow lc">
       <li><strong>Grant</strong><span>A principal signs a delegation to an agent, with all seven limits set.</span></li>
@@ -278,10 +282,10 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
       <li><strong>Request</strong><span>The acting agent signs an action intent that commits to the exact action and names its delegation.</span></li>
       <li><strong>Decide</strong><span>The boundary checks the chain and signs a policy decision: permit, deny, or narrow.</span></li>
       <li><strong>Admit</strong><span>Just before the action runs, the boundary consumes the permit and rechecks revocation and time, in one step.</span></li>
-      <li><strong>Record</strong><span>The boundary signs the result it observed for the action it dispatched.</span></li>
+      <li><strong>Record</strong><span>The boundary signs the result it reported for the action it dispatched.</span></li>
       <li><strong>Verify later</strong><span>Anyone holding the records checks the signatures, the chain and how they bind together.</span></li>
     </ol>
-    <div class="lc-rev"><strong>Revocation</strong><span>can happen at any point in this lifecycle. From the moment a verifier establishes it, the revoked delegation and everything passed on from it can no longer be used. It does not undo an action that already completed.</span></div>
+    <div class="lc-rev"><strong>Revocation</strong><span>Authority can be withdrawn during its lifetime. Once revocation is established, the affected delegation and every authority chain that depends on it are no longer valid. Revocation does not undo an action that has already been completed.</span></div>
     <p class="pr-note">A policy decision is not the action. A permit says the boundary would allow it. Admission is the separate moment the permit is used up and the authority behind it is checked again, so a permit cannot be replayed or used after its authority has ended <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3">§5.3</a>.</p>
   </section>
 
@@ -306,7 +310,7 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
     </ol>
   </section>
 
-  <section class="pr-sec-block" aria-labelledby="pr-where">
+  <section class="pr-sec-block pr-feature" aria-labelledby="pr-where">
     <div class="pr-head"><h2 id="pr-where">Where it sits</h2></div>
     <p class="pr-lead">APS adds one component to a system: an enforcement boundary between the agent and the tools or APIs it uses. The boundary can be the APS gateway in front of an API, or an MCP server that checks authority before it runs a tool.</p>
     <ol class="pl">
@@ -321,10 +325,10 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
   <section class="pr-sec-block" aria-labelledby="pr-uses">
     <div class="pr-head"><h2 id="pr-uses">What it is for</h2><span class="pr-hint">Applications of the protocol</span></div>
     <ul class="uc">
-      <li><span class="lt-tag">Agent payments</span><strong>Limit what an agent can buy</strong><p>Set what an agent may purchase, how much per payment and in total, and until when. A payment over the limit is refused before it starts, and the signed decisions are there if a charge is disputed. They record the decision, not that the payment settled.</p></li>
-      <li><span class="lt-tag">Enterprise content</span><strong>Govern access to company information</strong><p>Give an agent authority over specific information for a set time, and revoke it when the work ends. Each operation that goes through the boundary leaves a signed decision showing under whose authority it was allowed or refused.</p></li>
-      <li><span class="lt-tag">Regulated actions</span><strong>Keep records people can examine</strong><p>When an agent acts for someone in a regulated setting, the records show who granted the authority, with which limits, and what the boundary decided. They help an organization examine authority and responsibility. They do not by themselves make it compliant with any rule.</p></li>
-      <li><span class="lt-tag">Multi-agent systems</span><strong>Hand work down without handing power up</strong><p>An orchestrating agent gives each sub-agent a narrower slice of its own authority. No sub-agent can exceed what it was given, and revoking the orchestrator's grant ends every grant passed on from it.</p></li>
+      <li><span class="lt-tag">Agent payments</span><strong>Control agent spending</strong><p>Set what an agent may purchase, how much per payment and in total, and until when. A payment over the limit is refused before it starts, and the signed decisions are there if a charge is disputed. They record the decision, not that the payment settled.</p></li>
+      <li><span class="lt-tag">Enterprise content</span><strong>Govern access to enterprise content</strong><p>Give an agent authority over specific information for a set time, and revoke it when the work ends. Each operation that goes through the boundary leaves a signed decision showing under whose authority it was allowed or refused.</p></li>
+      <li><span class="lt-tag">Regulated actions</span><strong>Preserve evidence for accountability</strong><p>When an agent acts for someone in a regulated setting, the records show who granted the authority, with which limits, and what the boundary decided. They help an organization examine authority and responsibility. They do not by themselves make it compliant with any rule.</p></li>
+      <li><span class="lt-tag">Multi-agent systems</span><strong>Delegate without expanding authority</strong><p>An orchestrating agent gives each sub-agent a narrower slice of its own authority. No sub-agent can exceed what it was given, and revoking the orchestrator's grant ends every grant passed on from it.</p></li>
     </ul>
   </section>
 
@@ -478,7 +482,7 @@ html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translat
         <li><strong>Beneficiary attribution</strong><p>Crediting work back to the person or organization an agent acts for. This is companion work, and its API has moved to the gateway package.</p></li>
         <li><strong>OAuth ID-JAG</strong><p>The TypeScript SDK can take an already verified ID-JAG grant as the root of an APS delegation. It is pinned to ID-JAG draft -04 and does not verify the grant itself.</p></li>
       </ul>
-      <p>Cross-engine receipt interop with VeritasActa and protect-mcp is recorded on the <a href="/benchmarks.html">Evidence page</a>. Known limits are in the <a href="https://github.com/agent-passport-system/agent-passport-system/blob/main/THREAT_MODEL.md">threat model</a>.</p>
+      <p>Known limits are in the <a href="https://github.com/agent-passport-system/agent-passport-system/blob/main/THREAT_MODEL.md">threat model</a>.</p>
     </details>
     </div>
   </section>

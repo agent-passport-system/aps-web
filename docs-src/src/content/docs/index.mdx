@@ -5,7 +5,9 @@ description: Give AI agents limited authority, check it before they act, and ver
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-APS gives an AI agent authority that a principal signs and that can only shrink when it is passed on. An enforcement boundary checks that authority before an action runs and signs what it decided. Anyone holding those records can verify them later without trusting the agent that produced them.
+Use APS to give AI agents limited authority, check permissions before they act and verify the records they produce.
+
+A principal signs a delegation that defines what an agent may do. The agent can pass on some or all of that authority without expanding its limits. An enforcement boundary checks the applicable authority before admitting an action. Other parties can examine the signed records using the evidence and trusted identities required for verification.
 
 Only calls that go through an enforcement boundary are checked. The boundary has to hold the credentials the resource needs, so that a call it refuses cannot reach the resource another way.
 
@@ -45,7 +47,9 @@ Only calls that go through an enforcement boundary are checked. The boundary has
 
 ## What a result tells you
 
-A verifier reports what it can conclude from the records it holds. A valid receipt shows that the boundary made a decision under a given authority. It does not show that the external effect happened. A `not_established` result means the verifier could not reach a conclusion, and it is never a finding about the world. The reference pages say, for each function, what its result establishes and what stays outside it.
+A verification result tells you which properties the verifier established from the available evidence. A valid signature establishes that a record was signed under a particular key. Additional checks are needed to establish the signer's authority, the applicable delegation and the relationship between records.
+
+A signed action result does not by itself prove that the external effect occurred. A `not_established` result means the verifier lacks sufficient evidence to establish the property. [Receipt families and verification](/docs/receipt-verification/) explains each property the receipt verifier reports and what stays outside it.
 
 ## What these docs teach
 
