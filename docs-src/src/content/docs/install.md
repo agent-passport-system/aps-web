@@ -45,6 +45,10 @@ npm exec --package=agent-passport-system@9.0.5 -- agent-passport help
 
 See the [CLI reference](/docs/cli/).
 
+### Two import paths
+
+The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 9.0.5. New integrations import from the root.
+
 ## Python
 
 ```bash

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>/* theme, before first paint. The site is bright only; the dark palette was retired 2026-09-15 and any stored preference is cleared. */(function(){var d=document.documentElement;d.setAttribute("data-theme","bright");try{localStorage.removeItem("aps-theme")}catch(e){}d.classList.add("js-on")})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benchmarks | Agent Passport System</title>
-<meta name="description" content="How long APS authority checks take, what each measurement includes, and how APS behaves on tests written by other projects. Recorded results from the Runtime Passport prototype on AMD EPYC, AWS c7i and Apple M3.">
+<title>Evidence: conformance, interoperability, formal model and performance | Agent Passport System</title>
+<meta name="description" content="What has been tested and by whom: conformance cases, interoperability runs, a formal model of the core rules, and prototype performance measurements, each with its provenance and how to rerun it.">
 <link rel="canonical" href="https://agent-passport.org/benchmarks.html">
-<meta property="og:title" content="Benchmarks | Agent Passport System">
-<meta property="og:description" content="How long APS authority checks take, what each measurement includes, and how APS behaves on tests written by other projects. Recorded results from the Runtime Passport prototype on AMD EPYC, AWS c7i and Apple M3.">
+<meta property="og:title" content="Evidence | Agent Passport System">
+<meta property="og:description" content="What has been tested and by whom: conformance cases, interoperability runs, a formal model of the core rules, and prototype performance measurements, each with its provenance and how to rerun it.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Agent Passport System">
 <meta property="og:url" content="https://agent-passport.org/benchmarks.html">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/aps-v2.css?v=20261030a">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-10-31","name":"Agent Passport System Benchmarks","description":"How long APS authority checks take, what each measurement includes, and how APS behaves on tests written by other projects.","url":"https://agent-passport.org/benchmarks.html","isPartOf":{"@type":"WebSite","name":"Agent Passport System","url":"https://agent-passport.org/"}}
+{"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-12-11","name":"Agent Passport System Evidence","description":"What has been tested and by whom: conformance cases, interoperability runs, a formal model of the core rules, and prototype performance measurements, each with its provenance and how to rerun it.","url":"https://agent-passport.org/benchmarks.html","isPartOf":{"@type":"WebSite","name":"Agent Passport System","url":"https://agent-passport.org/"}}
 </script>
 <script src="/nav.js?v=20260907a" defer></script>
 <meta name="theme-color" content="#0A5CFF">
@@ -103,6 +103,19 @@ html[data-theme="bright"]:has(main.page) main .bx p.bx-key{font-family:var(--mon
 .bx-score{font-size:34px}
 @media (max-width:620px){.bx-oh{flex-direction:column; gap:2px}.bx-oh strong{font-size:15px}.bx-axis{font-size:9px}.bx-table td:nth-child(n+2){font-size:18px}}
 html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!important; max-width:90ch}
+/* editorial rewrite 2026-12 */
+.ev-cats{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:36px 0 8px!important}
+html[data-theme="bright"]:has(main.page) main .bx .ev-cats a{display:flex; flex-direction:column; gap:4px; height:100%; border:3px solid var(--b); border-radius:4px; background:var(--b); padding:16px; text-decoration:none; box-shadow:6px 6px 0 0 var(--y), 6px 6px 0 3px var(--b)}
+.ev-cats strong{font-family:var(--pixel); font-weight:400; font-size:28px; line-height:1; color:var(--y)}
+.ev-cats span{font-size:14.5px; line-height:1.45; color:#E4EEFF}
+.ev-two{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ev-box{border:3px solid var(--b); border-radius:4px; padding:16px; background:#fff}
+.ev-box:first-child{background:var(--pale)}
+.ev-box strong{display:block; font-family:var(--pixel); font-weight:400; font-size:24px; color:var(--b); margin-bottom:8px}
+.ev-box ul{display:grid; gap:6px}
+.ev-box li{position:relative; padding-left:20px}
+.ev-box li::before{content:""; position:absolute; left:0; top:.5em; width:9px; height:9px; background:var(--y); border:2px solid var(--b)}
+.ev-h3{font-family:var(--pixel); font-weight:400; font-size:26px; color:var(--b); margin:36px 0 12px; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap}
 </style>
 <link rel="stylesheet" href="/reading.css?v=20261114i">
 </head>
@@ -116,7 +129,7 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
   <nav class="nav-links">
     <a href="/docs/">Docs</a>
     <a href="protocol.html">Protocol</a>
-    <a href="benchmarks.html">Benchmarks</a>
+    <a href="benchmarks.html">Evidence</a>
     <a href="research.html">Research</a>
     <a href="blog.html">Blog</a>
     <a href="contact.html">Contact</a>
@@ -136,7 +149,7 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
     </div>
     <a class="dl" href="/docs/">Docs</a>
     <a class="dl" href="https://agent-passport.org/protocol.html">Protocol</a>
-    <a class="dl" href="https://agent-passport.org/benchmarks.html">Benchmarks</a>
+    <a class="dl" href="https://agent-passport.org/benchmarks.html">Evidence</a>
     <a class="dl" href="https://agent-passport.org/research.html">Research</a>
     <a class="dl" href="https://agent-passport.org/blog.html">Blog</a>
     <a class="dl" href="https://agent-passport.org/contact.html">Contact</a>
@@ -145,17 +158,72 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
 </div>
 <main class="page">
   <section class="page-hero">
-    <div class="eyebrow"><span class="sq"></span><span>Benchmarks</span></div>
-    <h1>Performance and test results</h1>
-    <p class="dek">See how long APS authority checks take, what each measurement includes, and how APS behaves on tests written by other projects.</p>
+    <div class="eyebrow"><span class="sq"></span><span>Evidence</span></div>
+    <h1>What has been tested, and by whom</h1>
+    <p class="dek">Four kinds of evidence stand behind the claims on this site. Each section says what was checked, on which version, who wrote the test, who ran it, and how to rerun it. A test result, a proof about a model and a timing measurement are different kinds of evidence, so they are never added into one score.</p>
   </section>
   <div class="r-window">
   <div class="bx">
 
-  <section class="bx-sec" aria-labelledby="bx-cost">
-    <div class="bx-head"><h2 id="bx-cost">How long each check takes</h2><span class="bx-hint">AMD EPYC 7313P, one thread</span></div>
-    <p class="bx-lead">Checking an action against authority already loaded into memory is faster than receiving a request over HTTP or waiting for an audit record to reach disk. The measurements below show those costs separately.</p>
-    <p class="bx-lead">These are recorded results from the Runtime Passport prototype on an AMD EPYC 7313P running Ubuntu 22.04. Each benchmark runs sequentially on one thread. They describe the measured prototype revision, not the current TypeScript SDK or a production deployment.</p>
+  <ul class="ev-cats" aria-label="Kinds of evidence">
+    <li><a href="#ev-conf"><strong>Conformance</strong><span>Which protocol rules have test cases, and what the implementations return on them.</span></a></li>
+    <li><a href="#ev-interop"><strong>Interoperability</strong><span>Where APS agrees with tests and records from other projects, and where it needs an adapter.</span></a></li>
+    <li><a href="#ev-formal"><strong>Formal model</strong><span>Which properties are proved for a model of the core rules, and under which assumptions.</span></a></li>
+    <li><a href="#ev-perf"><strong>Performance</strong><span>How long a check took, in which prototype, on which machine.</span></a></li>
+  </ul>
+
+  <section class="bx-sec" id="ev-conf" aria-labelledby="ev-conf-h">
+    <div class="bx-head"><h2 id="ev-conf-h">Conformance</h2><span class="bx-hint">Shared lab, several contributors</span></div>
+    <p class="bx-lead">Test cases for the protocol live in the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a>, an open repository under the LF Decentralized Trust Agent-Authority-Conformance organization. Each case family states the draft revision it was written against, its expected results, and the results each implementation actually returned, kept apart. Several families were contributed or reviewed by people outside the APS project, and each record names them.</p>
+    <ul class="bx-runs">
+      <li class="bx-run is-pass"><span class="bx-score">3/3</span><strong>Evidence sufficiency candidate cases</strong><span class="bx-by">Written by APS for CoSAI WS4 #189, reviewed by Levaj2000 · rerun by Imran Siddique</span><p>Imran Siddique reran the three committed cases at revision 6d5d942a: all three matched their expectations and all nine recorded digests matched. As he noted, this reproduces the candidate checker, not the original sink behavior.</p><a href="https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/189#issuecomment-5671639059">Read his rerun ↗</a></li>
+      <li class="bx-run is-part"><span class="bx-score">6 cases</span><strong>action-result-binding</strong><span class="bx-by">Written by the APS project · outcomes also reported by the Agent Replay author (altrudev)</span><p>One signed three-stage chain and six action-result records, each with one named defect. Draft-03 expectations and SDK results are recorded separately. The Agent Replay author ran all six against Agent Replay and reported the outcomes, which the family records under his name. A dated evaluation against draft-06 is under review.</p><a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite/tree/main/fixtures/action-result-binding">Read the family ↗</a></li>
+      <li class="bx-run is-part"><span class="bx-score">lifecycle</span><strong>Authority lifecycle cases</strong><span class="bx-by">Written by the APS project</span><p>Families for revocation, succession, suspension, expiry and handover, such as sponsor handover and ancestor revocation. Each states what it exercises and what it leaves to deployment policy.</p><a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite/tree/main/fixtures">Browse the families ↗</a></li>
+    </ul>
+    <p class="bx-note">A case passing in a family means the implementation returned the recorded result for that input. It is not a claim of full conformance to the draft. Where a lab record was produced by the APS project, it says so.</p>
+  </section>
+
+  <section class="bx-sec" id="ev-interop" aria-labelledby="ev-interop-h">
+    <div class="bx-head"><h2 id="ev-interop-h">Interoperability</h2><span class="bx-hint">Their tests, run by the APS project</span></div>
+    <p class="bx-lead">These reports run APS against tests written by other projects. The APS project ran them, and each card says who wrote the test and what the result does and does not show.</p>
+    <ul class="bx-runs">
+      <li class="bx-run is-pass"><span class="bx-score">5/5</span><strong>REMORA operational technology testbed</strong><span class="bx-by">Test by the REMORA project · run by APS in CI</span><p>Valid authority, widened scope, expired authority and a request outside the delegated scope all returned the expected authority and identity binding results, in a host run and a container run. The cases check delegation decisions and signed bindings, not whether a machine safely executes the command.</p><a href="https://github.com/darklordVirtual/autonomous-ot-control/pull/38#issuecomment-6501108734">Read the run report ↗</a></li>
+      <li class="bx-run is-part"><span class="bx-score">5 + 3</span><strong>Authority Relations v0.1</strong><span class="bx-by">Test by Silentpartnercoding · run by APS with SDK 8.0.1 and an adapter</span><p>Five cases passed and three were reported as unsupported. The passes depend on translating APS reason codes, and two cases are decided by the adapter. The expected answers were available during development, so this was not a blind evaluation.</p><a href="https://github.com/Silentpartnercoding/agent-trust-benchmark/pull/13#issuecomment-6534649273">Read the results and adapter changes ↗</a></li>
+      <li class="bx-run is-part"><span class="bx-score">scope</span><strong>SINT runtime safety fixtures</strong><span class="bx-by">Fixtures by the SINT project · mapped and run by APS</span><p>The out of scope request was rejected, matching SINT's scope denial. Velocity and force limits, escalation, transport enforcement and emergency stop were not evaluated. The emergency stop case received a scope permit in this mapping, which does not authorize physical actuation. The safety system still has to block the command.</p><a href="https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/177#issuecomment-6485573568">Read the six case report ↗</a></li>
+      <li class="bx-run is-pass"><span class="bx-score">3/3</span><strong>Refund sandbox receipt adapter</strong><span class="bx-by">Adapter by Toshi · checked by APS</span><p>The adapter and direct SDK verification agreed on a valid receipt, an altered signature and changed decision context, and the adapter's own self test reported 70 passing checks. This tests receipt inputs. It does not establish that the refund executor enforces the decision.</p><a href="https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/193#issuecomment-6475610388">Read the adapter check ↗</a></li>
+    </ul>
+    <p class="bx-note">Cross-engine receipt interop has also been demonstrated with VeritasActa and protect-mcp.</p>
+  </section>
+
+  <section class="bx-sec" id="ev-formal" aria-labelledby="ev-formal-h">
+    <div class="bx-head"><h2 id="ev-formal-h">Formal model</h2><span class="bx-hint">Lean 4.14.0 · draft-06 Appendix E</span></div>
+    <p class="bx-lead">The SDK repository holds a model of rules from <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-4.2">§4.2</a> to §4.5 and <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3">§5.3</a>, written for the Lean 4 proof assistant, in <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean"><code>formal/lean</code> at commit <code>d182475</code></a>. Its results are properties of the model, not of any implementation or deployment.</p>
+    <div class="ev-two">
+      <div class="ev-box"><strong>Proved for the model</strong>
+        <ul>
+          <li>A valid delegation step narrows every facet and lowers the remaining depth.</li>
+          <li>A revoked or unknown member prevents a valid chain.</li>
+          <li>A new reservation charges each bounded member of the chain once.</li>
+          <li>The ledger stays within each cumulative limit from an empty start.</li>
+          <li>Revocation and session events leave its accounting unchanged.</li>
+          <li>Its admit operation checks current authority on the chain the reservation charged.</li>
+          <li>An action reference gets at most one new admission.</li>
+        </ul>
+      </div>
+      <div class="ev-box"><strong>Assumed or left out</strong>
+        <ul>
+          <li>Assumes a fixed authenticated registry, revocation history that is never lost, one sequential ledger, one order for revocation and admission, a supplied admission instant and unbounded amounts.</li>
+          <li>Leaves out signatures, wire decoding and overflow, approval consumption, settlement below the reserved amount, release on evidence and the discrepancy accounting of §4.4.1.</li>
+          <li>The draft records that no reference implementation performs the admission step the model describes.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bx-note">Ali Pourrahim's Sluicegate, which states non-amplifying delegation in Lean 4, and his proposal to machine-check the narrowing of §4.2 informed the model, and an early probe of its chain containment result was proved over the Sluicegate chain model.</p>
+  </section>
+
+  <section class="bx-sec" id="ev-perf" aria-labelledby="bx-cost">
+    <div class="bx-head"><h2 id="bx-cost">Performance of the Runtime Passport prototype</h2><span class="bx-hint">Prototype, not the current SDK · AMD EPYC 7313P, one thread</span></div>
+    <p class="bx-lead">These are recorded results from the Runtime Passport prototype on an AMD EPYC 7313P running Ubuntu 22.04, each benchmark sequential on one thread. They describe the measured prototype revision, not the current TypeScript SDK or a production deployment. Checking an action against authority already in memory is much faster than an HTTP request or waiting for an audit record to reach disk, so the costs are shown separately.</p>
     <p class="bx-units">µs = microseconds. 1 ms = 1,000 µs. 1 sec = 1,000,000 µs.</p>
     <div class="bx-axis" aria-hidden="true"><span style="--w:1.5%">0.1 µs</span><span style="--w:20.0%">1 µs</span><span style="--w:40.0%">10 µs</span><span style="--w:60.0%">100 µs</span><span style="--w:80.0%">1 ms</span><span style="--w:100.0%">10 ms</span></div>
     <ol class="bx-ops">
@@ -189,10 +257,8 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
     <p class="bx-note">The Rust measurement starts with prepared authority and action inputs. It does not include loading a passport, verifying its signature or fetching revocation information. The queued record measurement returns before the background writer completes the disk commit. The blocking measurement waits for that commit.</p>
     <p class="bx-note">The HTTP measurement includes the local request and response, a recorded policy evaluation and creation of an evaluation receipt. It excludes a remote network trip and the business operation being authorized.</p>
     <p class="bx-note"><a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results/bare-metal-linux">Read the result files and environment record</a>. Each file identifies the measured code revision. Median is the middle recorded latency. p99 is the latency at the 99th percentile.</p>
-  </section>
 
-  <section class="bx-sec" aria-labelledby="bx-machines">
-    <div class="bx-head"><h2 id="bx-machines">Measurements on other machines</h2><span class="bx-hint">Median</span></div>
+    <h3 class="ev-h3">The same prototype measured on other machines <span class="bx-hint">Median</span></h3>
     <div class="bx-tablewrap"><table class="bx-table">
       <thead><tr><th>Operation</th><th>Apple M3</th><th>AWS c7i, Xeon 8488C</th><th>AMD EPYC 7313P</th></tr></thead>
       <tbody>
@@ -205,22 +271,10 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
     <p class="bx-note">These are separate recorded runs, with different code revisions in their metadata. Use them to inspect each setup, not to isolate the effect of a CPU or operating system. <a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results">Compare the recorded environments</a>.</p>
   </section>
 
-  <section class="bx-sec" aria-labelledby="bx-tests">
-    <div class="bx-head"><h2 id="bx-tests">Tests from other projects</h2><span class="bx-hint">Their tests, run by the APS project</span></div>
-    <p class="bx-lead">These reports show where APS agrees with another project's tests and where an adapter or a separate control is needed. The reported runs were performed by the APS project. External test authorship is identified separately from who ran the tests.</p>
-    <ul class="bx-runs">
-      <li class="bx-run is-pass"><span class="bx-score">5/5</span><strong>REMORA operational technology testbed</strong><span class="bx-by">Five cases passed the reported authority and identity binding checks</span><p>The cases include valid authority, widened scope, expired authority and a request outside the delegated scope. The report records both a host run and a container run in APS CI. It checks delegation decisions and signed bindings, not whether a machine safely executes the command.</p><a href="https://github.com/darklordVirtual/autonomous-ot-control/pull/38#issuecomment-6501108734">Read the run report ↗</a></li>
-      <li class="bx-run is-part"><span class="bx-score">5 + 3</span><strong>Authority Relations v0.1</strong><span class="bx-by">Five cases passed. Three were reported as unsupported.</span><p>The development run used an adapter with APS SDK 8.0.1. Its passes depend on translating APS reason codes, and two cases are decided by the adapter. The expected answers were available during development, so this was not a blind evaluation.</p><a href="https://github.com/Silentpartnercoding/agent-trust-benchmark/pull/13#issuecomment-6534649273">Read the results and adapter changes ↗</a></li>
-      <li class="bx-run is-part"><span class="bx-score">scope</span><strong>SINT runtime safety fixtures</strong><span class="bx-by">The scope denial decision matched. Physical safety remains a separate check.</span><p>The run mapped SINT resources and actions into APS scope grants. It rejected the out of scope request. It did not evaluate velocity or force limits, escalation, transport enforcement or emergency stop behavior. The emergency stop case received a scope permit in this mapping. That result does not authorize physical actuation. The safety system still needs to block the command when the emergency stop applies.</p><a href="https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/177#issuecomment-6485573568">Read the six case report ↗</a></li>
-      <li class="bx-run is-pass"><span class="bx-score">3/3</span><strong>Refund sandbox receipt adapter</strong><span class="bx-by">The adapter and direct SDK verification agreed on three checked inputs</span><p>Toshi's adapter was checked against a valid receipt, an altered signature and changed decision context. Its self test also reported 70 passing checks. This tests receipt inputs. It does not establish that the refund executor enforces the decision.</p><a href="https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/193#issuecomment-6475610388">Read the adapter check ↗</a></li>
-    </ul>
-  </section>
-
   <section class="bx-sec bx-limits" aria-labelledby="bx-repro">
     <div class="bx-head"><h2 id="bx-repro">Inspect and reproduce</h2></div>
-    <p>The <a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results">performance records</a> identify the code revisions, hardware, workloads and sampling methods behind the measurements. The <a href="https://github.com/agent-passport-system/agent-passport-system/blob/e0c3cb230d31fec924be441da9c1021bb129c638/benchmarks/prototype-1/src/main.rs">Rust runner</a> measures the local check. Separate <a href="https://github.com/agent-passport-system/agent-passport-system/tree/e0c3cb230d31fec924be441da9c1021bb129c638/packages/aps-sdk-runtime/benchmarks">TypeScript runners</a> measure the native binding, audit modes and HTTP request.</p>
-    <p>For additional fixtures and implementation reports, see the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a>. Read each record's scope and provenance before treating it as independent evidence.</p>
-    <p>These results describe specific implementations and test conditions. They do not establish production capacity or an independent security audit. An authorization receipt records a decision. Evidence from the protected resource is needed to establish whether the authorized operation completed.</p>
+    <p>The <a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results">performance records</a> identify the code revisions, hardware, workloads and sampling methods. The <a href="https://github.com/agent-passport-system/agent-passport-system/blob/e0c3cb230d31fec924be441da9c1021bb129c638/benchmarks/prototype-1/src/main.rs">Rust runner</a> measures the local check, and separate <a href="https://github.com/agent-passport-system/agent-passport-system/tree/e0c3cb230d31fec924be441da9c1021bb129c638/packages/aps-sdk-runtime/benchmarks">TypeScript runners</a> measure the native binding, audit modes and HTTP request. Conformance families carry their own runners in the lab.</p>
+    <p>None of these results establishes production capacity or amounts to an independent security audit. An authorization receipt records a decision. Evidence from the protected resource is needed to establish that the authorized operation completed.</p>
     <p>For AI agents: <a href="/llms-full.txt">llms-full.txt</a> · <a href="/.well-known/mcp.json">MCP descriptor</a></p>
   </section>
   </div>
@@ -236,21 +290,6 @@ html[data-theme="bright"]:has(main.page) main .bx .bx-limits p{margin:0 0 14px!i
       <li><a href="https://github.com/cosai-oasis/ws4-secure-design-agentic-systems" target="_blank" rel="noopener"><span class="mark"><img class="cosai" src="assets/logos/cosai-white.png" alt="CoSAI" width="67" height="28"></span><span class="role">Workstream 4</span></a></li>
       <li><a href="https://github.com/Agent-Authority-Conformance" target="_blank" rel="noopener"><span class="mark"><img class="lfdt" src="assets/logos/lfdt-horizontal-white.png" alt="LF Decentralized Trust" width="301" height="17"></span><span class="role">Conformance lab</span></a></li>
     </ul>
-  </section>
-  <section class="about-aps" aria-labelledby="about-aps-title">
-    <div class="about-head"><span class="sq"></span><h2 id="about-aps-title">What APS is</h2></div>
-    <div class="about-text about-crawl"><div class="crawl">
-      <p>AI agents act for people and companies, but the systems around them often cannot show who authorized an action and what the agent was allowed to do.</p>
-      <p>The Agent Passport System is an Apache 2.0 open protocol that gives an agent a verifiable identity, ties it to the person or company it acts for, and checks the scope, budget and conditions of its authority before it acts.</p>
-      <p>Every action that goes through the gateway gets a signed decision, whether it is permitted or denied.</p>
-      <p>A receipt shows what was decided and under whose permission. It does not by itself show that the action succeeded outside the gateway.</p>
-    </div></div>
-    <nav class="about-links" aria-label="Start here">
-      <a href="verify.html">Verify a receipt in your browser</a>
-      <a href="protocol.html">How the protocol works</a>
-      <a href="/docs/">Docs</a>
-      <a href="research.html">Research</a>
-    </nav>
   </section>
   <div class="foot-grid">
     <div>

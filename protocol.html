@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>/* theme, before first paint. The site is bright only; the dark palette was retired 2026-09-15 and any stored preference is cleared. */(function(){var d=document.documentElement;d.setAttribute("data-theme","bright");try{localStorage.removeItem("aps-theme")}catch(e){}d.classList.add("js-on")})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Agent Delegation and Authorization | APS Protocol</title>
-<meta name="description" content="An agent can only do what someone allowed. Permission only shrinks when passed on. The gateway checks before the action runs and signs its decision.">
+<title>Delegated authority for AI agents | APS Protocol</title>
+<meta name="description" content="An open protocol for delegating authority to AI agents, checking it at an enforcement boundary before an action runs, and keeping signed records of what was decided.">
 <link rel="canonical" href="https://agent-passport.org/protocol.html">
-<meta property="og:title" content="AI Agent Delegation and Authorization | APS Protocol">
-<meta property="og:description" content="An agent can only do what someone allowed. Permission only shrinks when passed on. The gateway checks before the action runs and signs its decision.">
+<meta property="og:title" content="Delegated authority for AI agents | APS Protocol">
+<meta property="og:description" content="An open protocol for delegating authority to AI agents, checking it at an enforcement boundary before an action runs, and keeping signed records of what was decided.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Agent Passport System">
 <meta property="og:url" content="https://agent-passport.org/protocol.html">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/aps-v2.css?v=20261030a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","dateModified":"2026-10-31","headline":"Agent Passport System protocol overview","description":"An agent can only do what someone allowed. Permission only shrinks when passed on. The gateway checks before the action runs and signs its decision.","author":{"@type":"Person","name":"Tymofii Pidlisnyi","url":"https://tymofii.me"},"url":"https://agent-passport.org/protocol.html","publisher":{"@type":"Organization","name":"Agent Passport System"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://agent-passport.org/protocol.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","dateModified":"2026-12-11","headline":"Agent Passport System protocol overview","description":"An open protocol for delegating authority to AI agents, checking it at an enforcement boundary before an action runs, and keeping signed records of what was decided.","author":{"@type":"Person","name":"Tymofii Pidlisnyi","url":"https://tymofii.me"},"url":"https://agent-passport.org/protocol.html","publisher":{"@type":"Organization","name":"Agent Passport System"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://agent-passport.org/protocol.html"}}</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S7QVCJGMKR"></script>
 <script>
@@ -153,6 +153,42 @@ html[data-theme="bright"]:has(main.page) main .pr .pr-impls a{color:#fff!importa
 html[data-theme="bright"]:has(main.page) main .pr .lt-cta a{display:inline-block; font-family:var(--mono); font-size:13px!important; letter-spacing:.08em; text-transform:uppercase; padding:10px 16px; border:3px solid var(--b); background:var(--y); color:var(--b)!important; text-decoration:none; box-shadow:4px 4px 0 0 var(--b)}
 html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:last-child{background:#fff}
 html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 0 var(--b)}
+/* editorial rewrite 2026-12 */
+.pq{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pq li{border:3px solid var(--b); border-radius:4px; padding:16px; background:#fff}
+.pq-n{display:inline-grid; place-items:center; width:34px; height:34px; background:var(--y); color:var(--b); font-family:var(--pixel); font-size:24px; border:2px solid var(--b); margin-bottom:8px}
+.pq strong{display:block; font-family:var(--pixel); font-weight:400; font-size:26px; line-height:1.05; color:var(--b); margin-bottom:6px}
+html[data-theme="bright"]:has(main.page) main .pr .pq p{font-size:15px!important; margin:0}
+.lc{grid-template-columns:repeat(7,1fr)}
+.lc li{padding:12px 10px}
+.lc strong{font-size:20px!important}
+.lc span{font-size:13.5px!important}
+@media (max-width:900px){.lc{grid-template-columns:repeat(2,1fr); gap:18px}.lc li{margin:0}}
+.lc li:nth-child(4),.lc li:nth-child(5){background:var(--pale)}
+.lc-rev{margin-top:14px; border:3px dashed #D93A3A; border-radius:4px; padding:12px 16px; background:#fff; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline}
+.lc-rev strong{font-family:var(--pixel); font-weight:400; font-size:24px; color:#D93A3A}
+.lc-rev span{font-size:15px; color:var(--ink)}
+.pl{display:grid; grid-template-columns:repeat(4,1fr); gap:28px}
+.pl li{position:relative; border:3px solid var(--b); padding:14px; background:#fff; display:flex; flex-direction:column; gap:2px}
+.pl li:not(:last-child)::after{content:"\2192"; position:absolute; right:-24px; top:50%; transform:translateY(-50%); font-family:var(--pixel); font-size:24px; color:var(--b)}
+.pl strong{font-family:var(--pixel); font-weight:400; font-size:24px; color:var(--b); line-height:1.05}
+.pl em{font-style:normal; font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; margin-top:6px; color:var(--sub)}
+.pl .pl-gw{background:var(--y); box-shadow:6px 6px 0 0 var(--b)}
+.uc{display:grid; gap:14px; grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc li{border:3px solid var(--b); border-radius:4px; padding:16px; background:#fff; display:flex; flex-direction:column; gap:4px}
+.uc strong{font-family:var(--pixel); font-weight:400; font-size:26px; line-height:1.05; color:var(--b)}
+html[data-theme="bright"]:has(main.page) main .pr .uc p{font-size:15px!important; margin:4px 0 0}
+.bk{display:grid; gap:10px}
+.bk li{border-left:6px solid var(--y); padding-left:14px}
+.bk strong{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--b)}
+html[data-theme="bright"]:has(main.page) main .pr .bk p{margin:2px 0 0}
+.pp{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-bottom:22px!important}
+html[data-theme="bright"]:has(main.page) main .pr .pp a{display:flex; flex-direction:column; gap:4px; border:3px solid var(--b); background:var(--y); padding:16px; text-decoration:none; box-shadow:4px 4px 0 0 var(--b)}
+.pp strong{font-family:var(--pixel); font-weight:400; font-size:26px; color:var(--b); line-height:1.05}
+.pp span{font-size:15px; color:var(--ink)}
+html[data-theme="bright"]:has(main.page) main .pr .pp a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 0 var(--b)}
+@media (max-width:760px){.pl{grid-template-columns:1fr}.pl li::after{display:none}}
 </style>
 <link rel="stylesheet" href="/reading.css?v=20261114i">
 </head>
@@ -166,7 +202,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
   <nav class="nav-links">
     <a href="/docs/">Docs</a>
     <a href="protocol.html">Protocol</a>
-    <a href="benchmarks.html">Benchmarks</a>
+    <a href="benchmarks.html">Evidence</a>
     <a href="research.html">Research</a>
     <a href="blog.html">Blog</a>
     <a href="contact.html">Contact</a>
@@ -186,7 +222,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
     </div>
     <a class="dl" href="/docs/">Docs</a>
     <a class="dl" href="https://agent-passport.org/protocol.html">Protocol</a>
-    <a class="dl" href="https://agent-passport.org/benchmarks.html">Benchmarks</a>
+    <a class="dl" href="https://agent-passport.org/benchmarks.html">Evidence</a>
     <a class="dl" href="https://agent-passport.org/research.html">Research</a>
     <a class="dl" href="https://agent-passport.org/blog.html">Blog</a>
     <a class="dl" href="https://agent-passport.org/contact.html">Contact</a>
@@ -197,10 +233,21 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
   <section class="page-hero">
     <div class="eyebrow"><span class="sq"></span><span>Protocol</span></div>
     <h1>Who gave this agent permission?</h1>
-    <p class="dek">Knowing which agent is acting does not tell you what it may do. APS gives an agent signed, limited permission, checks it before the action runs, and signs every answer.</p>
+    <p class="dek">APS is an open protocol for delegating authority to AI agents, checking that authority at an enforcement boundary before an action runs, and keeping signed records of what was decided.</p>
   </section>
   <div class="r-window">
   <div class="pr">
+
+  <section class="pr-sec-block" aria-labelledby="pr-why">
+    <div class="pr-head"><h2 id="pr-why">Four questions after every agent action</h2></div>
+    <p class="pr-lead">Knowing which agent acted does not tell you whether it was allowed to. When an agent acts for a person or a company, the people around it need answers to four questions, and APS is built so each answer comes from a signed record instead of a log entry someone has to trust.</p>
+    <ol class="pq">
+      <li><span class="pq-n">1</span><strong>Who authorized it?</strong><p>The principal signs a delegation to the agent. The chain from that principal to the acting agent is part of the record.</p></li>
+      <li><span class="pq-n">2</span><strong>What was it allowed to do?</strong><p>Every delegation carries seven limits, such as scope, spend and time. A missing limit makes the record invalid. It never means unlimited.</p></li>
+      <li><span class="pq-n">3</span><strong>Was that authority still valid when it acted?</strong><p>The enforcement boundary checks revocation and time again at the moment it admits the action, not only when it first decided.</p></li>
+      <li><span class="pq-n">4</span><strong>What can someone else check afterward?</strong><p>The agent's request, the boundary's decision and the result the boundary observed are signed. Anyone holding them can verify the signatures and the chain later.</p></li>
+    </ol>
+  </section>
 
   <section class="pr-sec-block" aria-labelledby="pr-pic">
     <div class="pr-head"><h2 id="pr-pic">One check, two answers</h2><span class="pr-hint">Example</span></div>
@@ -220,7 +267,22 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       </div>
     </div>
     <p class="pr-note">The gateway decides before the payment runs, so a refused payment never starts. The $150 goes through only if the other checks pass too, such as the Friday deadline. Both answers are signed, so anyone with the record can check what was decided. A signed "allowed" shows the decision, not that the payment settled.</p>
-    <p class="lt-cta"><a href="/verify.html">Verify a receipt</a><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06">Read the specification</a></p>
+  </section>
+
+  <section class="pr-sec-block" aria-labelledby="pr-life">
+    <div class="pr-head"><h2 id="pr-life">The life of an authority</h2><span class="pr-hint">Concept, not a message sequence</span></div>
+    <p class="pr-lead">Authority is granted once, can be passed on in smaller pieces, and is checked twice before anything happens: once when the boundary decides, and again when it admits the action.</p>
+    <ol class="pr-flow lc">
+      <li><strong>Grant</strong><span>A principal signs a delegation to an agent, with all seven limits set.</span></li>
+      <li><strong>Pass on</strong><span>The agent may delegate a part to another agent. Each limit stays the same or gets narrower.</span></li>
+      <li><strong>Request</strong><span>The acting agent signs an action intent that commits to the exact action and names its delegation.</span></li>
+      <li><strong>Decide</strong><span>The boundary checks the chain and signs a policy decision: permit, deny, or narrow.</span></li>
+      <li><strong>Admit</strong><span>Just before the action runs, the boundary consumes the permit and rechecks revocation and time, in one step.</span></li>
+      <li><strong>Record</strong><span>The boundary signs the result it observed for the action it dispatched.</span></li>
+      <li><strong>Verify later</strong><span>Anyone holding the records checks the signatures, the chain and how they bind together.</span></li>
+    </ol>
+    <div class="lc-rev"><strong>Revocation</strong><span>can happen at any point in this lifecycle. From the moment a verifier establishes it, the revoked delegation and everything passed on from it can no longer be used. It does not undo an action that already completed.</span></div>
+    <p class="pr-note">A policy decision is not the action. A permit says the boundary would allow it. Admission is the separate moment the permit is used up and the authority behind it is checked again, so a permit cannot be replayed or used after its authority has ended <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3">§5.3</a>.</p>
   </section>
 
   <section class="pr-sec-block" aria-labelledby="pr-pass">
@@ -239,27 +301,61 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
     <div class="pr-head"><h2 id="pr-rules">Three rules</h2></div>
     <ol class="pr-steps lt-rules">
       <li><span class="pr-n">1</span><strong>Permission only shrinks</strong><p>Each handoff can keep a limit or cut it, never raise it. This holds for money, time, what the agent may touch and how many more times it can pass work on.</p></li>
-      <li><span class="pr-n">2</span><strong>Checked before it happens</strong><p>The gateway decides before the action runs. If it cannot confirm the permission, for example because a record is missing, the answer is no.</p></li>
-      <li><span class="pr-n">3</span><strong>Every answer is signed</strong><p>The agent signs what it asked for. The gateway signs what it decided and what it saw happen. Anyone can check those signatures later.</p></li>
+      <li><span class="pr-n">2</span><strong>Checked before it happens</strong><p>The boundary decides before the action runs. If it cannot confirm the permission, for example because a record is missing, the answer is no.</p></li>
+      <li><span class="pr-n">3</span><strong>Every answer is signed</strong><p>The agent signs what it asked for. The boundary signs what it decided and what it saw happen. Anyone can check those signatures later.</p></li>
     </ol>
-    <p class="pr-note">The gateway can only check actions that go through it. If an agent has another way into a system, APS does not see that path.</p>
   </section>
 
-  <section class="pr-sec-block" aria-labelledby="pr-impl">
-    <div class="pr-head"><h2 id="pr-impl">Use it</h2><span class="pr-hint">Apache 2.0</span></div>
+  <section class="pr-sec-block" aria-labelledby="pr-where">
+    <div class="pr-head"><h2 id="pr-where">Where it sits</h2></div>
+    <p class="pr-lead">APS adds one component to a system: an enforcement boundary between the agent and the tools or APIs it uses. The boundary can be the APS gateway in front of an API, or an MCP server that checks authority before it runs a tool.</p>
+    <ol class="pl">
+      <li><span class="lt-tag">Principal</span><strong>Person or company</strong><em>signs the delegation</em></li>
+      <li><span class="lt-tag">Agent</span><strong>Any model or runtime</strong><em>signs the request</em></li>
+      <li class="pl-gw"><span class="lt-tag">Enforcement boundary</span><strong>Gateway or MCP server</strong><em>decides, admits, records</em></li>
+      <li><span class="lt-tag">Resource</span><strong>Tool, API, data</strong><em>reached only through the boundary</em></li>
+    </ol>
+    <p class="pr-note">The boundary can only check actions that go through it. It needs to hold the credentials the resource requires, so that a call it refuses cannot reach the resource another way. APS does not see a path that goes around it <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-2.5">§2.5</a>.</p>
+  </section>
+
+  <section class="pr-sec-block" aria-labelledby="pr-uses">
+    <div class="pr-head"><h2 id="pr-uses">What it is for</h2><span class="pr-hint">Applications of the protocol</span></div>
+    <ul class="uc">
+      <li><span class="lt-tag">Agent payments</span><strong>Limit what an agent can buy</strong><p>Set what an agent may purchase, how much per payment and in total, and until when. A payment over the limit is refused before it starts, and the signed decisions are there if a charge is disputed. They record the decision, not that the payment settled.</p></li>
+      <li><span class="lt-tag">Enterprise content</span><strong>Govern access to company information</strong><p>Give an agent authority over specific information for a set time, and revoke it when the work ends. Each operation that goes through the boundary leaves a signed decision showing under whose authority it was allowed or refused.</p></li>
+      <li><span class="lt-tag">Regulated actions</span><strong>Keep records people can examine</strong><p>When an agent acts for someone in a regulated setting, the records show who granted the authority, with which limits, and what the boundary decided. They help an organization examine authority and responsibility. They do not by themselves make it compliant with any rule.</p></li>
+      <li><span class="lt-tag">Multi-agent systems</span><strong>Hand work down without handing power up</strong><p>An orchestrating agent gives each sub-agent a narrower slice of its own authority. No sub-agent can exceed what it was given, and revoking the orchestrator's grant ends every grant passed on from it.</p></li>
+    </ul>
+  </section>
+
+  <section class="pr-sec-block" aria-labelledby="pr-trust">
+    <div class="pr-head"><h2 id="pr-trust">How the claims are backed</h2></div>
+    <ul class="bk">
+      <li><strong>Specification</strong><p>The rules are written in <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06">draft-pidlisnyi-aps-06</a>, an individual IETF Internet-Draft. It is a published proposal, not an IETF standard.</p></li>
+      <li><strong>Conformance</strong><p>Shared test families live in the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a> at LF Decentralized Trust, where cases from APS and from other projects are recorded with who wrote them and who ran them.</p></li>
+      <li><strong>Formal model</strong><p>Core delegation and admission rules are modeled in Lean 4. Its theorems hold for the model under its stated assumptions, not for any implementation.</p></li>
+      <li><strong>Measured results</strong><p>Test runs, interop reports and performance measurements, each with who ran it and how to rerun it, are on the <a href="/benchmarks.html">Evidence page</a>.</p></li>
+    </ul>
+  </section>
+
+  <section class="pr-sec-block" aria-labelledby="pr-start">
+    <div class="pr-head"><h2 id="pr-start">Start</h2><span class="pr-hint">Apache 2.0</span></div>
+    <ul class="pp">
+      <li><a href="/docs/gateway/"><strong>Protect a tool or API</strong><span>Check an agent's authority before an operation runs.</span></a></li>
+      <li><a href="/docs/authority/"><strong>Give an agent limited authority</strong><span>Create, pass on and revoke delegations.</span></a></li>
+      <li><a href="/verify.html"><strong>Verify a receipt</strong><span>Check a signed decision in your browser.</span></a></li>
+    </ul>
     <ul class="pr-impls">
       <li><strong>TypeScript SDK</strong><span>9.0.5</span><a href="https://www.npmjs.com/package/agent-passport-system">npm</a></li>
       <li><strong>Python SDK</strong><span>5.0.1</span><a href="https://pypi.org/project/agent-passport-system/">PyPI</a></li>
       <li><strong>Go SDK</strong><span>v0.7.0</span><a href="https://github.com/agent-passport-system/agent-passport-go">GitHub</a></li>
       <li><strong>MCP server</strong><span>8.1.3</span><a href="https://www.npmjs.com/package/agent-passport-system-mcp">npm</a></li>
     </ul>
-    <p class="pr-lead">The full rules are in an <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06">individual IETF Internet-Draft</a>, which is a published proposal, not an IETF standard. Shared tests live in the <a href="https://github.com/Agent-Authority-Conformance/aps-conformance-suite">Agent Authority Conformance lab</a>. Speed and outside test results are on the <a href="/benchmarks.html">benchmarks page</a>.</p>
   </section>
 
   <section class="pr-sec-block" aria-labelledby="pr-deep">
     <div class="pr-head"><h2 id="pr-deep">Technical reference</h2><span class="pr-hint">For implementers, closed by default</span></div>
     <div class="pr-dd-list">
-
     <details class="pr-dd"><summary>The seven limits on every permission <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-4.1">§4.1</a></summary>
       <p class="pr-lead">Every permission record carries exactly seven limits. A missing limit makes the record invalid, it never means unlimited. A handoff is valid only when every limit is no wider than its parent's.</p>
       <ul class="pr-facets">
@@ -300,7 +396,6 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
 }</code></pre>
       </details>
     </details>
-
     <details class="pr-dd"><summary>A full purchase from the draft <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-9.12.1">§9.12.1</a></summary>
       <p class="pr-lead">A principal gives a procurement agent authority to buy. The procurement agent hands one supplier to a subagent, and each limit in the subagent's copy is the same or narrower.</p>
       <div class="pr-tablewrap"><table class="pr-table pr-chain">
@@ -320,7 +415,6 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
         <li><strong>Result</strong><span>The boundary records the result it observed, with a reference to the effect.</span></li>
       </ol>
     </details>
-
     <details class="pr-dd"><summary>The three signed records <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5">§5</a></summary>
       <ol class="pr-three">
         <li><span class="pr-who">signed by the agent</span><strong>Action intent</strong><p>What the agent wants to do, under which delegation, committed by digest.</p></li>
@@ -329,7 +423,6 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       </ol>
       <p>The decision and the dispatch are two steps. When the boundary admits the action, it consumes the permit, rechecks the authority the decision relied on against the revocations it has accepted, and moves any spend reservation to admitted, all in one step <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3">§5.3</a>, so the permit cannot be replayed or used at that boundary after its authority has ended. A valid signature or chain is not proof that an outside event happened <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-2.2">§2.2</a>, and APS does not establish that no other credential reached the target outside the governed path <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-2.5">§2.5</a>.</p>
     </details>
-
     <details class="pr-dd"><summary>Six verdicts and eight invariants <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-2.3">§2.3</a> <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-4.6">§4.6</a></summary>
       <div class="pr-two">
         <div>
@@ -358,12 +451,6 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
         </div>
       </div>
     </details>
-
-    <details class="pr-dd"><summary>A machine-checked model of the core rules <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#appendix-E">App. E</a></summary>
-      <p>The SDK repository holds a model of rules from <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-4.2">§4.2</a> to §4.5 and <a class="pr-sec" href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#section-5.3">§5.3</a>, written for the Lean 4 proof assistant, release 4.14.0, in <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean"><code>formal/lean</code> at commit <code>d182475</code></a>. Its theorems show, for the model and under its assumptions, that a valid delegation step narrows every facet and lowers the remaining depth, that a revoked or unknown member prevents a valid chain, that a new reservation charges each bounded member of the chain once, that the model's ledger stays within each cumulative limit from an empty start, that revocation and session events leave its accounting unchanged, that its admit operation checks current authority on the chain the reservation charged, and that an action reference gets at most one new admission.</p>
-      <p>The model assumes a fixed authenticated registry, revocation history that is never lost, one sequential ledger, one order for revocation and admission, a supplied admission instant and unbounded amounts. It leaves out signatures, wire decoding and overflow, approval consumption, settlement below the reserved amount, release on evidence and the discrepancy accounting of §4.4.1. Its results are properties of the model, not of any implementation or deployment, and the draft records that no reference implementation performs the admission step the model describes. The model and its theorems are in <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean">formal/lean at that commit</a>. Ali Pourrahim's Sluicegate, which states non-amplifying delegation in Lean 4, and his proposal to machine-check the narrowing of §4.2 informed the model, and an early probe of its chain containment result was proved over the Sluicegate chain model.</p>
-    </details>
-
     <details class="pr-dd"><summary>Wire formats</summary>
       <div class="pr-tablewrap"><table class="pr-table">
         <thead><tr><th>Record</th><th>What it is</th><th>Draft</th></tr></thead>
@@ -381,7 +468,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
     </details>
 
     <details class="pr-dd" id="erratum-2026-08-17"><summary>The older Delegation API</summary>
-      <p>The SDKs still ship an older <code>Delegation</code> record for compatibility, and it is not the same as <code>AuthorityDelegationV1</code>. An erratum of 2026-08-17 noted that the verifiers compared spend and depth only when both parent and child carried the field. <code>AuthorityDelegationV1</code> closes that gap because all seven limits are required and every one is compared, including containment of the validity window. The older <code>Delegation</code> API still compares an optional field only when it is present, so new integrations should use <code>AuthorityDelegationV1</code>. The <a href="/docs/authority/">authority documentation</a> describes both.</p>
+      <p>The SDKs still ship an older <code>Delegation</code> record for compatibility. It compares an optional limit only when both records carry it, which an erratum of 2026-08-17 recorded. <code>AuthorityDelegationV1</code> requires all seven limits and compares every one, so new integrations should use it. <a href="/docs/compatibility/">The compatibility page</a> describes the older API.</p>
     </details>
 
     <details class="pr-dd"><summary>Extensions outside the draft</summary>
@@ -391,9 +478,8 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
         <li><strong>Beneficiary attribution</strong><p>Crediting work back to the person or organization an agent acts for. This is companion work, and its API has moved to the gateway package.</p></li>
         <li><strong>OAuth ID-JAG</strong><p>The TypeScript SDK can take an already verified ID-JAG grant as the root of an APS delegation. It is pinned to ID-JAG draft -04 and does not verify the grant itself.</p></li>
       </ul>
-      <p>Cross-engine receipt interop has been demonstrated with VeritasActa and protect-mcp. Known limits are in the <a href="https://github.com/agent-passport-system/agent-passport-system/blob/main/THREAT_MODEL.md">threat model</a>.</p>
+      <p>Cross-engine receipt interop with VeritasActa and protect-mcp is recorded on the <a href="/benchmarks.html">Evidence page</a>. Known limits are in the <a href="https://github.com/agent-passport-system/agent-passport-system/blob/main/THREAT_MODEL.md">threat model</a>.</p>
     </details>
-
     </div>
   </section>
 
@@ -401,7 +487,7 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
     <div class="pr-head"><h2 id="pr-refs">Read further</h2></div>
     <ul>
       <li><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06">draft-pidlisnyi-aps-06</a>, the individual Internet-Draft</li>
-      <li><a href="/docs/">Developer documentation</a> · <a href="/verify.html">Verify a receipt in your browser</a> · <a href="/research.html">Research</a></li>
+      <li><a href="/docs/">Developer documentation</a> · <a href="/benchmarks.html">Evidence</a> · <a href="/verify.html">Verify a receipt in your browser</a> · <a href="/research.html">Research</a></li>
       <li>For AI agents: <a href="/llms-full.txt">llms-full.txt</a> · <a href="/.well-known/mcp.json">MCP descriptor</a></li>
     </ul>
   </section>
@@ -418,21 +504,6 @@ html[data-theme="bright"]:has(main.page) main .pr .lt-cta a:hover{transform:tran
       <li><a href="https://github.com/cosai-oasis/ws4-secure-design-agentic-systems" target="_blank" rel="noopener"><span class="mark"><img class="cosai" src="assets/logos/cosai-white.png" alt="CoSAI" width="67" height="28"></span><span class="role">Workstream 4</span></a></li>
       <li><a href="https://github.com/Agent-Authority-Conformance" target="_blank" rel="noopener"><span class="mark"><img class="lfdt" src="assets/logos/lfdt-horizontal-white.png" alt="LF Decentralized Trust" width="301" height="17"></span><span class="role">Conformance lab</span></a></li>
     </ul>
-  </section>
-  <section class="about-aps" aria-labelledby="about-aps-title">
-    <div class="about-head"><span class="sq"></span><h2 id="about-aps-title">What APS is</h2></div>
-    <div class="about-text about-crawl"><div class="crawl">
-      <p>AI agents act for people and companies, but the systems around them often cannot show who authorized an action and what the agent was allowed to do.</p>
-      <p>The Agent Passport System is an Apache 2.0 open protocol that gives an agent a verifiable identity, ties it to the person or company it acts for, and checks the scope, budget and conditions of its authority before it acts.</p>
-      <p>Every action that goes through the gateway gets a signed decision, whether it is permitted or denied.</p>
-      <p>A receipt shows what was decided and under whose permission. It does not by itself show that the action succeeded outside the gateway.</p>
-    </div></div>
-    <nav class="about-links" aria-label="Start here">
-      <a href="verify.html">Verify a receipt in your browser</a>
-      <a href="protocol.html">How the protocol works</a>
-      <a href="/docs/">Docs</a>
-      <a href="research.html">Research</a>
-    </nav>
   </section>
   <div class="foot-grid">
     <div>

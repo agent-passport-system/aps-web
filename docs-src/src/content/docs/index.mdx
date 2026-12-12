@@ -1,36 +1,52 @@
 ---
-title: Introduction
-description: What APS is, which wire format these docs teach, and where each package is published.
+title: Build with APS
+description: Give AI agents limited authority, check it before they act, and verify the signed records afterward. Pick a path by what you are building.
 ---
 
-APS gives an AI agent a key-based identity, records the authority a principal grants it as a signed delegation, and signs records of what an enforcement boundary decided and did. A verifier can check those records later without trusting the agent that produced them.
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-A delegation narrows at each step: a sub-delegation can hold less authority than its parent, never more. Whether an action is actually stopped depends on where the check runs. Only calls that pass through an enforcement boundary are gated, and the boundary must hold the credentials the resource needs, so that a call it refuses cannot reach the resource another way.
+APS gives an AI agent authority that a principal signs and that can only shrink when it is passed on. An enforcement boundary checks that authority before an action runs and signs what it decided. Anyone holding those records can verify them later without trusting the agent that produced them.
 
-## What these docs cover
+Only calls that go through an enforcement boundary are checked. The boundary has to hold the credentials the resource needs, so that a call it refuses cannot reach the resource another way.
 
-The [Quickstart](/docs/quickstart/) and the reference pages teach the current wire format, `AuthorityDelegationV1` (`record_type` `aps:authority-delegation:v1`) with signed `ReceiptV1` records, as published in `agent-passport-system` 9.0.5. The older social contract API and its `Delegation` format still work and are kept, tested, on [Compatibility: social contract API](/docs/compatibility/).
+## Choose where to start
 
-Everything here is open source under Apache 2.0. The protocol is submitted as an individual Internet-Draft, `draft-pidlisnyi-aps-06`.
+<CardGrid>
+  <LinkCard title="Protect a tool or API" description="Check an agent's authority before an operation runs, with the gateway in front of an API or the MCP server in front of tools." href="/docs/gateway/" />
+  <LinkCard title="Give an agent limited authority" description="Create a delegation, pass a narrower part to another agent, and revoke it." href="/docs/authority/" />
+  <LinkCard title="Verify authority and evidence" description="Check delegation chains, policy decisions and receipts, and see what each result does and does not establish." href="/docs/receipt-verification/" />
+  <LinkCard title="Implement the protocol" description="Record formats, signed bytes, verification rules and conformance tests, for an implementation that does not depend on these SDKs." href="/docs/specs/" />
+</CardGrid>
 
-- [Install](/docs/install/) and [Quickstart](/docs/quickstart/)
-- [Core concepts](/docs/concepts/) and [Receipts: what they prove and what they do not](/docs/receipts/)
-- Protocol reference: [Identity](/docs/identity/), [Authority and revocation](/docs/authority/), [Signed bytes](/docs/signed-bytes/), [Receipt verification](/docs/receipt-verification/) and [Status and conformance](/docs/status/)
-- [The gateway](/docs/gateway/) and the [MCP server](/docs/mcp-server/)
-- [CLI reference](/docs/cli/) and [API reference](/docs/api/)
-- [Compliance evidence and status labels](/docs/evidence/)
-- [Specifications](/docs/specs/) and [Related work](/docs/federation/)
+### Protect a tool or API
 
-## Two import paths
+- [The gateway](/docs/gateway/): put a boundary in front of an HTTP API.
+- [MCP server](/docs/mcp-server/): issue, check and revoke authority from an MCP client.
+- [Quickstart](/docs/quickstart/): one governed action end to end, with refusals.
 
-The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 9.0.5. New integrations import from the root.
+### Give an agent limited authority
 
-## Packages
+- [Install](/docs/install/) and [Quickstart](/docs/quickstart/).
+- [Authority and revocation](/docs/authority/): the seven limits, narrowing, revocation and spend.
+- [Identity and principal binding](/docs/identity/): who the agent is and who it acts for.
 
-- [SDK on npm](https://www.npmjs.com/package/agent-passport-system): `npm install agent-passport-system`
-- [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/): `pip install agent-passport-system`
-- [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system): `cargo add agent-passport-system`
-- [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go): `go get github.com/aeoess/agent-passport-go@v0.7.0`
-- [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp): `npx agent-passport-system-mcp setup`
+### Verify authority and evidence
 
-The four SDKs do not expose the same features. See [Install](/docs/install/) for what each one can do.
+- [Receipt families and verification](/docs/receipt-verification/): the result axes and where the SDK differs from the draft.
+- [Receipts: what they prove](/docs/receipts/).
+- [Verify a receipt in your browser](/verify.html).
+
+### Implement the protocol
+
+- [Specifications](/docs/specs/) and the [Internet-Draft](https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06).
+- [Signed bytes and references](/docs/signed-bytes/): canonical JSON and the digests every record commits to.
+- [Status and conformance](/docs/status/) and the [Agent Authority Conformance lab](https://github.com/Agent-Authority-Conformance/aps-conformance-suite).
+- [Languages and artifacts](/docs/languages/): which SDK can produce or verify which record.
+
+## What a result tells you
+
+A verifier reports what it can conclude from the records it holds. A valid receipt shows that the boundary made a decision under a given authority. It does not show that the external effect happened. A `not_established` result means the verifier could not reach a conclusion, and it is never a finding about the world. The reference pages say, for each function, what its result establishes and what stays outside it.
+
+## What these docs teach
+
+The current wire format, `AuthorityDelegationV1` with signed `ReceiptV1` records, as published in `agent-passport-system` 9.0.5 and the Python SDK 5.0.1. The rules come from `draft-pidlisnyi-aps-06`, an individual Internet-Draft. The older `Delegation` format still works and is described on [Compatibility](/docs/compatibility/). Packages, runtimes and import paths are on [Install](/docs/install/). Everything here is open source under Apache 2.0.
