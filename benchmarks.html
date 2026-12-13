@@ -169,7 +169,7 @@ html[data-theme="bright"]:has(main.page) main .bx .ev-cats a{display:flex; flex-
     <li><a href="#ev-conf"><strong>Conformance</strong><span>Which protocol rules have test cases, and what the implementations return on them.</span></a></li>
     <li><a href="#ev-interop"><strong>Interoperability</strong><span>Where APS agrees with tests and records from other projects, and where it needs an adapter.</span></a></li>
     <li><a href="#ev-formal"><strong>Formal model</strong><span>Which properties are proved for a model of the core rules, and under which assumptions.</span></a></li>
-    <li><a href="#ev-perf"><strong>Performance</strong><span>How long a check took, in which prototype, on which machine.</span></a></li>
+    <li><a href="#ev-sdk"><strong>Performance</strong><span>How long a check took, in the released SDKs and in the prototype, on which machine.</span></a></li>
   </ul>
 
   <section class="bx-sec" id="ev-conf" aria-labelledby="ev-conf-h">
@@ -218,6 +218,24 @@ html[data-theme="bright"]:has(main.page) main .bx .ev-cats a{display:flex; flex-
       </div>
     </div>
     <p class="bx-note">Ali Pourrahim's Sluicegate, which states non-amplifying delegation in Lean 4, and his proposal to machine-check the narrowing of §4.2 informed the model, and an early probe of its chain containment result was proved over the Sluicegate chain model.</p>
+  </section>
+
+  <section class="bx-sec" id="ev-sdk" aria-labelledby="ev-sdk-h">
+    <div class="bx-head"><h2 id="ev-sdk-h">Performance of the released SDKs</h2><span class="bx-hint">agent-passport-system 9.0.5 on npm and 5.0.1 on PyPI · Apple M3, one thread</span></div>
+    <p class="bx-lead">These measurements time verification calls in the released packages, on records already parsed in memory, one call at a time on a MacBook Air M3 with 8 cores and 16 GB. Each figure is the range of five repetition medians. Every result was checked against its expected outcome, 86,168,845 checked calls with 0 mismatches. The APS project wrote and ran the benchmark, and it has not been reproduced independently.</p>
+    <p class="bx-note"><strong>Deviation from the protocol.</strong> The experimental protocol specified AC power at measurement start. Due to a defect in the wait-mode preflight check, measurement began on battery power. All 163 recorded machine samples indicate battery operation, with low power mode disabled and no reported thermal or performance warnings. The effect of battery operation on the measured latencies was not evaluated.</p>
+    <h3 class="ev-h3">TypeScript, agent-passport-system 9.0.5</h3>
+    <div class="bx-tablewrap"><table class="bx-table">
+      <thead><tr><th>What is verified</th><th>Repetition medians</th></tr></thead>
+      <tbody><tr><td>One Ed25519 signature, a cryptographic baseline and not an SDK number</td><td>67.29 to 67.88&nbsp;µs</td></tr><tr><td>Delegation chain, depth 1</td><td>327.04 to 330.46&nbsp;µs</td></tr><tr><td>Delegation chain, depth 16</td><td>5.21&nbsp;ms</td></tr><tr><td>Delegation chain, depth 256</td><td>83.46 to 84.04&nbsp;ms</td></tr><tr><td>Receipt with its policy decision</td><td>339.25 to 340.33&nbsp;µs</td></tr><tr><td>Revocation lookup, active delegation, store of 10</td><td>6.54 to 6.63&nbsp;µs</td></tr></tbody>
+    </table></div>
+    <h3 class="ev-h3">Python, agent-passport-system 5.0.1</h3>
+    <div class="bx-tablewrap"><table class="bx-table">
+      <thead><tr><th>What is verified</th><th>Repetition medians</th></tr></thead>
+      <tbody><tr><td>One Ed25519 signature, a cryptographic baseline and not an SDK number</td><td>479.33 to 483.96&nbsp;µs</td></tr><tr><td>Delegation chain, depth 1</td><td>797.46 to 824.17&nbsp;µs</td></tr><tr><td>Delegation chain, depth 16</td><td>12.77 to 13.15&nbsp;ms</td></tr><tr><td>Delegation chain, depth 256</td><td>207.29 to 210.56&nbsp;ms</td></tr><tr><td>Receipt with its policy decision</td><td>1.26 to 1.29&nbsp;ms</td></tr><tr><td>Revocation lookup, active delegation, store of 10</td><td>59.88 to 60.83&nbsp;µs</td></tr></tbody>
+    </table></div>
+    <p class="bx-note">TypeScript and Python use different Ed25519 backends and runtimes, so they are reported separately and not compared with each other. In both packages, delegation chain verification grows about linearly with depth, from depth 1 to the deepest tested chain of 256 records. These are SDK calls, not gateway latency, production latency or throughput under load. A sensitivity analysis without the fifth repetition, which overlapped periodic background activity on the machine, changes no reported finding.</p>
+    <p class="bx-note"><a href="https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md">Read the report</a> with both analyses and the reproduction steps, the <a href="https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/METHOD.md">method</a>, and the <a href="https://github.com/agent-passport-system/agent-passport-system/tree/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3">raw data and digests</a>.</p>
   </section>
 
   <section class="bx-sec" id="ev-perf" aria-labelledby="bx-cost">
@@ -272,7 +290,7 @@ html[data-theme="bright"]:has(main.page) main .bx .ev-cats a{display:flex; flex-
 
   <section class="bx-sec bx-limits" aria-labelledby="bx-repro">
     <div class="bx-head"><h2 id="bx-repro">Inspect and reproduce</h2></div>
-    <p>The <a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results">performance records</a> identify the code revisions, hardware, workloads and sampling methods. The <a href="https://github.com/agent-passport-system/agent-passport-system/blob/e0c3cb230d31fec924be441da9c1021bb129c638/benchmarks/prototype-1/src/main.rs">Rust runner</a> measures the local check, and separate <a href="https://github.com/agent-passport-system/agent-passport-system/tree/e0c3cb230d31fec924be441da9c1021bb129c638/packages/aps-sdk-runtime/benchmarks">TypeScript runners</a> measure the native binding, audit modes and HTTP request. Conformance families carry their own runners in the lab.</p>
+    <p>The <a href="https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/benchmarks/prototype-1/results">performance records</a> identify the code revisions, hardware, workloads and sampling methods. The <a href="https://github.com/agent-passport-system/agent-passport-system/blob/e0c3cb230d31fec924be441da9c1021bb129c638/benchmarks/prototype-1/src/main.rs">Rust runner</a> measures the local check, and separate <a href="https://github.com/agent-passport-system/agent-passport-system/tree/e0c3cb230d31fec924be441da9c1021bb129c638/packages/aps-sdk-runtime/benchmarks">TypeScript runners</a> measure the native binding, audit modes and HTTP request. Conformance families carry their own runners in the lab. The <a href="https://github.com/agent-passport-system/agent-passport-system/tree/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3">released SDK benchmark</a> publishes its runners, fixtures, raw data and reproduction steps with the report.</p>
     <p>None of these results establishes production capacity or amounts to an independent security audit. An authorization receipt records a decision. Evidence from the protected resource is needed to establish that the authorized operation completed.</p>
     <p>For AI agents: <a href="/llms-full.txt">llms-full.txt</a> · <a href="/.well-known/mcp.json">MCP descriptor</a></p>
   </section>
