@@ -2,7 +2,7 @@
 
 > Enforcement and accountability layer for AI agents. Bring your own identity. We govern what it can do.
 
-Updated 2026-12-11 · SDK 9.0.5 · MCP 8.1.3 (154 tools) · Python 5.0.1 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 9 papers · © 2026 Tymofii Pidlisnyi
+Updated 2026-12-13 · SDK 9.0.5 · MCP 8.1.3 (154 tools) · Python 5.0.1 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 9 papers · © 2026 Tymofii Pidlisnyi
 
 APS adds signed authority and evidence on top of whatever identity an agent already has. Accepts did:key, did:web, SPIFFE SVID, OAuth, and native did:aps. A decision is enforced only where the code that obeys it is the only path to the resource. Authority can only decrease at each transfer point.
 
@@ -28,6 +28,7 @@ MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports 
 - [Architecture](https://agent-passport.org/protocol-architecture.html): layer-by-layer breakdown
 - [Threat model](https://agent-passport.org/threat-model.html): security analysis and assumptions
 - [Data usage evidence](https://agent-passport.org/data-usage-evidence.html): signed access receipts, refusals before retrieval and output attribution for data an agent uses, with a runnable demo
+- [Evidence and benchmarks](https://agent-passport.org/benchmarks.html#ev-sdk): verification timings for the released SDKs, agent-passport-system 9.0.5 and 5.0.1, on an Apple M3, one thread, author-run, measured on battery power with the deviation from the method documented in the [report](https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md)
 - [Compare](https://agent-passport.org/compare.html): how APS relates to adjacent agent-governance projects
 - [Compliance evidence mapping](https://agent-passport.org/compliance.html): which signed records APS produces for audit questions about AI agents, what each record does not show, and where the records fit in the EU AI Act, NIST AI RMF, ISO/IEC 42001 and SOC 2. Evidence, not certification
 - [FAQ](https://agent-passport.org/faq.html): common questions

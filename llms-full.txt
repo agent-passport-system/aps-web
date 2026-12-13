@@ -2,7 +2,7 @@
 
 > Enforcement and accountability layer for AI agents. Bring your own identity. We govern what it can do.
 
-Updated: 2026-11-28
+Updated: 2026-12-13
 SDK version: agent-passport-system@9.0.5 (latest)
 MCP version: agent-passport-system-mcp@8.1.3 (154 tools)
 Python SDK: agent-passport-system==5.0.1
@@ -13,6 +13,7 @@ Canonical: https://agent-passport.org/llms-full.txt
 License: Apache-2.0
 Copyright: 2024-2026 Tymofii Pidlisnyi
 > Gateway policy evaluation p50 0.14ms, 7,100 ops/sec burst, full enforcement path, single process on Apple M3 with SDK 4.4.0. Measured 2026-08-20, three runs, conservative end of the range. Artifacts: benchmarks/gateway/2026-08-20/ in the SDK repo.
+> SDK verification benchmark, 2026-12-13, author-run: TypeScript 9.0.5 verifies a delegation chain of depth 1 in 0.33 ms and of depth 16 in 5.2 ms. Python 5.0.1 takes 0.80 to 0.82 ms and 12.8 to 13.2 ms. Apple M3, one thread, records parsed in memory, ranges of five repetition medians. Measured on battery power although the method specified mains power, and the effect was not evaluated. SDK calls, not gateway latency. The two languages are not compared. Report: https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md
 > Accepts did:key, did:web, SPIFFE SVIDs, OAuth tokens, native did:aps. Identity is the input to an authority decision.
 > TypeScript SDK + Python SDK + Rust SDK + Go SDK + MCP server. Zero heavy dependencies. Apache-2.0 license.
 > Independently cited: PDR in Production (University of British Columbia). DOI: 10.5281/zenodo.19323172
