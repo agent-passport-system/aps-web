@@ -5,7 +5,28 @@
   <atom:link href="https://agent-passport.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Day-by-day record of building the Agent Passport System, by Tymofii Pidlisnyi.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Day 298: the experiment I had to protect from myself</title>
+    <link>https://agent-passport.org/blog.html#day-298-the-experiment-i-had-to-protect-from-myself</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-298-the-experiment-i-had-to-protect-from-myself</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+    <description>My benchmark was supposed to take about ninety minutes. It took fifteen hours.</description>
+  </item>
+  <item>
+    <title>Day 297: our verifier said yes when it should have said no</title>
+    <link>https://agent-passport.org/blog.html#day-297-our-verifier-said-yes-when-it-should-have-said-no</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-297-our-verifier-said-yes-when-it-should-have-said-no</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I gave our SDK two signed records. The first contained a policy decision denying an action. The second described the result of that action and pointed back to the denial.</description>
+  </item>
+  <item>
+    <title>Day 296: the four pages I refused to update</title>
+    <link>https://agent-passport.org/blog.html#day-296-the-four-pages-i-refused-to-update</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-296-the-four-pages-i-refused-to-update</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+    <description>By the time I finished updating the APS website today, it was pointing to two different versions of our protocol. That was intentional.</description>
+  </item>
   <item>
     <title>Day 295: a signed decision and the evidence behind it</title>
     <link>https://agent-passport.org/blog.html#day-295-a-signed-decision-and-the-evidence-behind-it</link>
@@ -124,26 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-277-one-list-with-a-cost-they-both-had-to-accept</guid>
     <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
     <description>On Day 277 two maintainers were waiting on the same answer from me, and they had asked for different things.</description>
-  </item>
-  <item>
-    <title>Day 276: a bank asks customers for evidence of revocation, and my checker could not say it did not know</title>
-    <link>https://agent-passport.org/blog.html#day-276-my-checker-could-not-say-it-did-not-know</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-276-my-checker-could-not-say-it-did-not-know</guid>
-    <pubDate>Thu, 19 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 276 I was answering a thread on the IETF AUDIT mailing list, where people are working out how the actions of AI agents should be recorded and checked. I had brought one concrete case to it. Wells Fargo's updated online banking agreement takes effect on November 24, and Section 15(f) says a customer who revokes an AI agent's authorization &quot;must retain evidence of such revocation&quot;. It...</description>
-  </item>
-  <item>
-    <title>Day 275: my harness called a broken answer a denial, and the clean result was partly mine</title>
-    <link>https://agent-passport.org/blog.html#day-275-my-harness-called-a-broken-answer-a-denial</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-275-my-harness-called-a-broken-answer-a-denial</guid>
-    <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 275 the lab scan brought back a candidate I liked a lot. It tested what happens when a permission is taken away in an authorization server built on relationships, the kind that follows Google's Zanzibar paper. In OpenFGA, SpiceDB and Permify, you are allowed to read a document because you are in a team, and the team is in a folder, and the folder holds the document. Remove one link in...</description>
-  </item>
-  <item>
-    <title>Day 274: the first outside reader of our candidate found a case that expected more than the RFC asks</title>
-    <link>https://agent-passport.org/blog.html#day-274-an-outside-reader-found-our-mistake</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-274-an-outside-reader-found-our-mistake</guid>
-    <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On the morning of Day 274 the conformance lab had two pull requests from someone we had never worked with. Andrii (andreysparish) had written his own readers for two of our cases and run them without our code. The lab is a shared set of executable test cases for agent authority, so this is the kind of contribution it exists for. It was also the first time an outside reader had gone through one...</description>
   </item>
 </channel></rss>
