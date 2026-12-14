@@ -84,6 +84,20 @@
     <description>I spend most of my day at the computer. I work with several AI agents, maintain multiple repositories and take part in discussions across different projects. Yet I was still finding out that someone needed my attention only when I asked.</description>
   </item>
   <item>
+    <title>Day 288: the new gateway stayed closed when two deployments overlapped</title>
+    <link>https://agent-passport.org/blog.html#day-288-the-new-gateway-stayed-closed-when-two-deployments-overlapped</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-288-the-new-gateway-stayed-closed-when-two-deployments-overlapped</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Before I went to sleep, I asked for all the checks on our gateway, the service that decides whether an agent may act, to be completed overnight. It was about to move to the new design in production. The new copy needed to know when the old one had stopped. It could not establish that by looking at its own stored state.</description>
+  </item>
+  <item>
+    <title>Day 287: I restored an old backup, and a revoked grant came back</title>
+    <link>https://agent-passport.org/blog.html#day-287-a-restored-backup-brought-back-a-revoked-grant</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-287-a-restored-backup-brought-back-a-revoked-grant</guid>
+    <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+    <description>On Day 287 I backed up the database for our gateway, the service that decides whether an agent may act. I withdrew a grant of permission, then restored the backup. The gateway treated that permission as valid again.</description>
+  </item>
+  <item>
     <title>Day 286: an OWASP maintainer answered, and a delegation's own expiry became a test</title>
     <link>https://agent-passport.org/blog.html#day-286-a-maintainer-answered-and-expiry-became-a-test</link>
     <guid isPermaLink="false">https://agent-passport.org/blog#day-286-a-maintainer-answered-and-expiry-became-a-test</guid>
@@ -131,19 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-280-a-reviewer-showed-me-who-the-wait-protects</guid>
     <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
     <description>On Day 280 every call I had was rescheduled, so I spent the day on things I had promised. One of them was two days old. When the vocabulary moved to its own organization, two maintainers from other projects had offered to help look after it, and I had said their access would go through a public pull request.</description>
-  </item>
-  <item>
-    <title>Day 279: I asked for everything that was waiting, and found security alerts switched off</title>
-    <link>https://agent-passport.org/blog.html#day-279-security-alerts-were-switched-off</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-279-security-alerts-were-switched-off</guid>
-    <pubDate>Sun, 22 Nov 2026 12:00:00 GMT</pubDate>
-    <description>Day 279 was a Sunday, and I started it by asking for everything that was waiting on me. Every notification, and every automated pull request too. I expected a list of conversations. The part that mattered was not a conversation.</description>
-  </item>
-  <item>
-    <title>Day 278: the vocabulary left my account, and the first pull request after the move was blocked by its own rules</title>
-    <link>https://agent-passport.org/blog.html#day-278-the-first-pull-request-was-blocked-by-its-own-rules</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-278-the-first-pull-request-was-blocked-by-its-own-rules</guid>
-    <pubDate>Sat, 21 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 278 at 18:00 UTC I moved the vocabulary repository out of my personal account. It took four seconds. The two weeks before it took longer.</description>
   </item>
 </channel></rss>
