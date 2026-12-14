@@ -2,6 +2,7 @@
 
 Every post by Tymofii Pidlisnyi, newest first. Day posts are named by day and record what changed. Stories tell what happened around the work. Each link is the post as Markdown.
 
+- 2026-12-13 [Day 299: the order was cancelled, then the payment arrived](https://agent-passport.org/blog/day-299-the-order-was-cancelled-then-the-payment-arrived.md) (devlog)
 - 2026-12-12 [Day 298: the experiment I had to protect from myself](https://agent-passport.org/blog/day-298-the-experiment-i-had-to-protect-from-myself.md) (devlog)
 - 2026-12-11 [Day 297: our verifier said yes when it should have said no](https://agent-passport.org/blog/day-297-our-verifier-said-yes-when-it-should-have-said-no.md) (devlog)
 - 2026-12-10 [Day 296: the four pages I refused to update](https://agent-passport.org/blog/day-296-the-four-pages-i-refused-to-update.md) (devlog)
