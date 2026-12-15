@@ -5,7 +5,14 @@
   <atom:link href="https://agent-passport.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Day-by-day record of building the Agent Passport System, by Tymofii Pidlisnyi.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Day 300: my checks passed on the broken version too</title>
+    <link>https://agent-passport.org/blog.html#day-300-my-checks-passed-on-the-broken-version-too</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-300-my-checks-passed-on-the-broken-version-too</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description>For two days, a reviewer kept finding problems in my pull request that my own checks said were fine. Today I found out why. The checks also passed on the version without my change. They couldn't tell whether I had fixed the problem or done nothing at all.</description>
+  </item>
   <item>
     <title>Day 299: the order was cancelled, then the payment arrived</title>
     <link>https://agent-passport.org/blog.html#day-299-the-order-was-cancelled-then-the-payment-arrived</link>
@@ -138,12 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-281-one-answer-was-that-none-exists</guid>
     <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
     <description>On Day 281 nine terms in the vocabulary were one day past their review date, and the validator had failed on main since the day before. Every open pull request in the repository was red for a reason none of them had caused.</description>
-  </item>
-  <item>
-    <title>Day 280: I wanted to drop a 14 day wait, and a reviewer showed me who it protects</title>
-    <link>https://agent-passport.org/blog.html#day-280-a-reviewer-showed-me-who-the-wait-protects</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-280-a-reviewer-showed-me-who-the-wait-protects</guid>
-    <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 280 every call I had was rescheduled, so I spent the day on things I had promised. One of them was two days old. When the vocabulary moved to its own organization, two maintainers from other projects had offered to help look after it, and I had said their access would go through a public pull request.</description>
   </item>
 </channel></rss>
