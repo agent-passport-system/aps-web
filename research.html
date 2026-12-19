@@ -204,6 +204,33 @@ html[data-theme="bright"]:has(main.page) .page-hero .dek{max-width:none}
 .rg-wrap .rg-fedcard strong{display:block; font-family:var(--pixel,var(--disp)); font-weight:400; font-size:26px; line-height:1; color:var(--rg-blue); margin-bottom:8px}
 .rg-wrap .rg-fedcard p{margin:0; font-size:14.5px; line-height:1.5; color:var(--rg-ink)}
 .rg-fed-mark{position:absolute; top:14px; left:16px; width:18px; height:18px; background:var(--rg-yel); border:3px solid var(--rg-blue); animation:rg-blink 2.4s steps(2) infinite}
+.rg-feature{display:grid; grid-template-columns:minmax(200px,280px) 1fr; background:var(--rg-blue); color:#fff; border:3px solid var(--rg-blue); border-radius:4px; box-shadow:7px 7px 0 0 var(--rg-yel); overflow:hidden}
+.rg-feature-logo{display:grid; place-items:center; padding:34px 28px; background:#0B2A7A; border-right:3px solid var(--rg-yel)}
+.rg-feature-logo img{width:100%; max-width:200px; height:auto}
+.rg-feature-body{padding:28px 30px}
+.rg-wrap .rg-feature-body .rg-kicker{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--rg-yel)!important; margin:0 0 10px}
+.rg-wrap .rg-feature-body h3{font-family:var(--pixel,var(--disp)); font-weight:400; font-size:clamp(28px,3vw,40px); line-height:1; color:#fff!important; margin:0 0 14px}
+.rg-wrap .rg-feature-body p{margin:0 0 18px; font-size:16px; line-height:1.55; color:#fff; max-width:62ch}
+.rg-chips{list-style:none; margin:0 0 22px; padding:0; display:flex; flex-wrap:wrap; gap:10px}
+.rg-wrap .rg-chips li{margin:0; padding:6px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; background:#fff; color:var(--rg-blue); border:2px solid #fff; border-radius:2px}
+.rg-wrap .rg-chips li.is-key{background:var(--rg-yel); border-color:var(--rg-yel); color:var(--rg-deep,#0745d9)}
+.rg-cta{display:inline-block; padding:11px 18px; font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; background:var(--rg-yel); color:var(--rg-deep,#0745d9); border:3px solid #fff; box-shadow:4px 4px 0 0 #fff}
+.rg-cta:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 0 #fff}
+.rg-duo{display:grid; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-wide{position:relative; background:#fff; border:3px solid var(--rg-blue); border-radius:4px; box-shadow:5px 5px 0 0 var(--rg-blue); padding:22px 22px 20px; display:flex; flex-direction:column}
+.rg-wrap .rg-wide .rg-kicker{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--rg-sub); margin:0 0 12px}
+.rg-stat{display:flex; align-items:baseline; gap:10px; margin:0 0 6px}
+.rg-stat b{font-family:var(--pixel,var(--disp)); font-weight:400; font-size:54px; line-height:.9; color:var(--rg-blue)}
+.rg-stat span{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--rg-sub)}
+.rg-wrap .rg-wide h3{font-family:var(--pixel,var(--disp)); font-weight:400; font-size:24px; line-height:1.05; color:var(--rg-blue); margin:6px 0 10px}
+.rg-wrap .rg-wide p{margin:0 0 12px; font-size:14.5px; line-height:1.55; color:var(--rg-ink)}
+.rg-wide details{margin:auto 0 0; border-top:2px dashed var(--rg-blue); padding-top:10px}
+.rg-wide summary{cursor:pointer; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--rg-blue)}
+.rg-wrap .rg-wide details p{margin:10px 0 0}
+.rg-links{display:flex; flex-wrap:wrap; gap:8px 16px; margin:0 0 12px}
+.rg-links a{font-family:var(--mono); font-size:12.5px; color:var(--rg-blue); text-decoration:none; border-bottom:2px solid var(--rg-yel)}
+@media (max-width:760px){.rg-feature{grid-template-columns:1fr}.rg-feature-logo{border-right:0; border-bottom:3px solid var(--rg-yel); padding:26px}.rg-duo{grid-template-columns:1fr}}
+
 @keyframes rg-blink{50%{background:var(--rg-blue)}}
 .rg-facts{margin-top:56px}
 @media (prefers-reduced-motion:reduce){.rg-btn,.rg-sq,.rg-js .rg-tile.is-open,.rg-panel .rg-card{transition:none; animation:none}.rg-fed-mark{animation:none}}
@@ -214,6 +241,12 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-fedcard p{font-size:1
 html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-legend li{font-size:12px!important; color:var(--rg-sub)!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap h2{font-size:clamp(30px,3.6vw,46px)!important; line-height:1!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap li strong{color:var(--rg-blue)!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-feature-body p{color:#fff!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-feature-body p.rg-kicker{font-size:12px!important; color:var(--rg-yel)!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-chips li{font-size:12px!important; color:var(--rg-blue)!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-chips li.is-key{color:#0B2A7A!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-wide p{font-size:15px!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-wide p.rg-kicker{font-size:11px!important; color:var(--rg-sub)!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2px solid var(--rg-yel)}
 @media (max-width:620px){.rg-mini{grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px}.rg-sq{padding:7px 8px}.rg-sq-n{font-size:24px}.rg-sq-t{font-size:11px}}
 .rg-js .rg-tile.is-open{align-items:stretch}
@@ -381,6 +414,19 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
     </li>
   </ol>
 </section>
+<section class="rg" aria-labelledby="rg-contrib">
+  <div class="rg-head"><h2 id="rg-contrib">Credited in</h2><span class="rg-hint">Publications by other projects that credit this work.</span></div>
+  <article class="rg-feature">
+    <div class="rg-feature-logo"><img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60"></div>
+    <div class="rg-feature-body">
+      <p class="rg-kicker">OWASP whitepaper</p>
+      <h3>Agentic Skills Top 10</h3>
+      <p>The OWASP Agentic Skills Top 10 whitepaper lists Tymofii Pidlisnyi (Agent Passport System) among its reviewers and contributors, and credits pull request #45, a denied-before-dispatch example vector for AST09.</p>
+      <ul class="rg-chips"><li class="is-key">Reviewer</li><li class="is-key">Contributor</li><li>PR #45</li><li>AST09</li></ul>
+      <a class="rg-cta" href="https://owasp.github.io/www-project-agentic-skills-top-10/assets/publications/ast10-top10-whitepaper-2.pdf" target="_blank" rel="noopener">Read the whitepaper &#8599;</a>
+    </div>
+  </article>
+</section>
 <section class="rg rg-cites" aria-labelledby="rg-cites">
   <div class="rg-head"><h2 id="rg-cites">Cited and referenced by other authors</h2><span class="rg-hint">30 referenced works.</span></div>
   <ul class="rg-legend" aria-label="Legend"><li><i class="k-ietf"></i>IETF Internet-Draft</li><li><i class="k-arxiv"></i>arXiv</li><li><i class="k-doi"></i>Zenodo</li><li><i class="k-web"></i>Other</li></ul>
@@ -516,23 +562,26 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
     <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>NCCoE</strong><p>Concept paper submitted to the National Cybersecurity Center of Excellence.</p></li>
   </ul>
 </section>
-<section class="rg rg-fed" aria-labelledby="rg-contrib">
-  <div class="rg-head"><h2 id="rg-contrib">Contributed publications</h2><span class="rg-hint">Publications by other projects that credit this work.</span></div>
-  <ul class="rg-fedgrid">
-    <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>OWASP Agentic Skills Top 10</strong><p>The <a href="https://owasp.github.io/www-project-agentic-skills-top-10/assets/publications/ast10-top10-whitepaper-2.pdf" target="_blank" rel="noopener">OWASP whitepaper</a> lists Tymofii Pidlisnyi (Agent Passport System) among its reviewers and contributors, and credits pull request #45, a denied-before-dispatch example vector for AST09.</p></li>
-  </ul>
-</section>
-<section class="rg rg-fed" aria-labelledby="rg-formal">
-  <div class="rg-head"><h2 id="rg-formal">Formal model</h2><span class="rg-hint">Properties of a model, not of an implementation.</span></div>
-  <ul class="rg-fedgrid">
-    <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>Lean 4 model of the core rules</strong><p>A model of the narrowing, revocation, spend and admission rules of sections 4.2 to 4.5 and 5.3, in Lean 4.14.0, with 26 theorems checked locally from a clean checkout. It assumes a fixed registry, one sequential ledger and one order for revocation and admission, and it leaves out signatures, overflow, approval consumption and the discrepancy accounting of section 4.4.1. <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#appendix-E" target="_blank" rel="noopener">Appendix E of the draft</a> lists every result, assumption and limit, and the <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean" target="_blank" rel="noopener">model itself</a> is pinned at commit d182475.</p></li>
-  </ul>
-</section>
-<section class="rg rg-fed" aria-labelledby="rg-perf">
-  <div class="rg-head"><h2 id="rg-perf">Performance measurements</h2><span class="rg-hint">Author-run, not independently reproduced.</span></div>
-  <ul class="rg-fedgrid">
-    <li class="rg-fedcard"><span class="rg-fed-mark" aria-hidden="true"></span><strong>Verification benchmark of the released SDKs</strong><p>Verification calls in agent-passport-system 9.0.5 on npm and 5.0.1 on PyPI, timed on a MacBook Air M3 under a written method, with a sensitivity analysis and the raw data. The round ran on battery power although the method specified mains power, and the report documents that deviation. <a href="https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md" target="_blank" rel="noopener">Read the report</a> or the <a href="/benchmarks.html#ev-sdk">summary on the evidence page</a>.</p></li>
-  </ul>
+<section class="rg" aria-labelledby="rg-formal">
+  <div class="rg-head"><h2 id="rg-formal">Formal model and measurements</h2><span class="rg-hint">Author-run. Each card states its limits.</span></div>
+  <div class="rg-duo">
+    <article class="rg-wide">
+      <p class="rg-kicker">Formal model &middot; Lean 4.14.0</p>
+      <div class="rg-stat"><b>26</b><span>theorems checked</span></div>
+      <h3>Lean 4 model of the core rules</h3>
+      <p>Narrowing, revocation, spend and admission rules of sections 4.2 to 4.5 and 5.3, checked locally from a clean checkout. Properties of a model, not of an implementation.</p>
+      <div class="rg-links"><a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#appendix-E" target="_blank" rel="noopener">Appendix E of the draft</a><a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean" target="_blank" rel="noopener">The model at d182475</a></div>
+      <details><summary>Assumptions and limits</summary><p>A model of the narrowing, revocation, spend and admission rules of sections 4.2 to 4.5 and 5.3, in Lean 4.14.0, with 26 theorems checked locally from a clean checkout. It assumes a fixed registry, one sequential ledger and one order for revocation and admission, and it leaves out signatures, overflow, approval consumption and the discrepancy accounting of section 4.4.1. <a href="https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-06#appendix-E" target="_blank" rel="noopener">Appendix E of the draft</a> lists every result, assumption and limit, and the <a href="https://github.com/agent-passport-system/agent-passport-system/tree/d182475df9f9af13691a3e47e36f8b4790af9023/formal/lean" target="_blank" rel="noopener">model itself</a> is pinned at commit d182475.</p></details>
+    </article>
+    <article class="rg-wide">
+      <p class="rg-kicker">Performance &middot; MacBook Air M3</p>
+      <div class="rg-stat"><b>2</b><span>released SDKs timed</span></div>
+      <h3>Verification benchmark of the released SDKs</h3>
+      <p>Verification calls in agent-passport-system 9.0.5 on npm and 5.0.1 on PyPI, timed under a written method with a sensitivity analysis and the raw data. Not independently reproduced.</p>
+      <div class="rg-links"><a href="https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md" target="_blank" rel="noopener">Read the report</a><a href="/benchmarks.html#ev-sdk">Summary on the evidence page</a></div>
+      <details><summary>Method and deviations</summary><p>Verification calls in agent-passport-system 9.0.5 on npm and 5.0.1 on PyPI, timed on a MacBook Air M3 under a written method, with a sensitivity analysis and the raw data. The round ran on battery power although the method specified mains power, and the report documents that deviation. <a href="https://github.com/agent-passport-system/agent-passport-system/blob/a80c0574fb4c2def4d754596974b280b03eda505/benchmarks/sdk-release-1/results/2026-12-13-round-3/REPORT.md" target="_blank" rel="noopener">Read the report</a> or the <a href="/benchmarks.html#ev-sdk">summary on the evidence page</a>.</p></details>
+    </article>
+  </div>
 </section>
 </div>
   <article class="prose rg-facts">
