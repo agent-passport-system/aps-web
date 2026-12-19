@@ -2,6 +2,10 @@
 
 Every post by Tymofii Pidlisnyi, newest first. Day posts are named by day and record what changed. Stories tell what happened around the work. Each link is the post as Markdown.
 
+- 2026-12-18 [Day 304: a new test, the same benchmark results](https://agent-passport.org/blog/day-304-a-new-test-the-same-benchmark-results.md) (devlog)
+- 2026-12-17 [Day 303: seven answers matched, and the other three were more interesting](https://agent-passport.org/blog/day-303-seven-answers-matched-and-the-other-three-were-more-interesting.md) (devlog)
+- 2026-12-16 [Day 302: testing the test](https://agent-passport.org/blog/day-302-testing-the-test.md) (devlog)
+- 2026-12-15 [Day 301: a new home for Common Agent Authority Records](https://agent-passport.org/blog/day-301-a-new-home-for-common-agent-authority-records.md) (devlog)
 - 2026-12-14 [Day 300: my checks passed on the broken version too](https://agent-passport.org/blog/day-300-my-checks-passed-on-the-broken-version-too.md) (devlog)
 - 2026-12-13 [Day 299: the order was cancelled, then the payment arrived](https://agent-passport.org/blog/day-299-the-order-was-cancelled-then-the-payment-arrived.md) (devlog)
 - 2026-12-12 [Day 298: the experiment I had to protect from myself](https://agent-passport.org/blog/day-298-the-experiment-i-had-to-protect-from-myself.md) (devlog)
