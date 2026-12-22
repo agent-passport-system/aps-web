@@ -377,6 +377,7 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-orcid{display:block}
 @media (max-width:620px){.rg-pages{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px}.rg-page .rg-title,.rg-orcid b{font-size:17px}.rg-page .rg-btn{padding:11px 11px 44px}}
 .rg-wrap .rg-orcid a{border:3px dashed var(--rg-blue)!important}
 @media (min-width:621px) and (max-width:900px){.rg-orcid{grid-column:1/-1}}
+.rg-tight .rg-lm{font-size:16px} .rg-tight a{padding:6px 0} .rg-tight .rg-lm{height:30px} .rg-tight b{font-size:18px}
 </style>
 <script src="/nav.js?v=20260907a" defer></script>
 <script src="/research-grid.js?v=20261222a" defer></script>
@@ -569,8 +570,25 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-orcid{display:block}
 </section>
 <section class="rg" aria-labelledby="rg-sec">
   <div class="rg-head"><h2 id="rg-sec">Security research</h2><span class="rg-hint">Reported privately to the maintainers.</span></div>
-  <ul class="rg-lines">
+  <ul class="rg-lines rg-tight">
     <li><a href="https://github.com/advisories/GHSA-m735-6r63-9h7q" target="_blank" rel="noopener"><span class="rg-lm">CVE</span><b>CVE-2026-82400</b><span class="rg-ld">OpenA2A SDK accepted expired delegations as valid. High severity, now fixed.</span><em>Reporter</em></a></li>
+    <li><a href="https://github.com/authlib/authlib/security/advisories/GHSA-cg3f-7pqx-v33v" target="_blank" rel="noopener"><span class="rg-lm">Advisory</span><b>Authlib</b><span class="rg-ld">Accepted a key-bound grant without proof of the key. Medium, fixed in 1.9.6.</span><em>Reporter</em></a></li>
+    <li><a href="https://github.com/openwallet-foundation-labs/identity-common-ts/security/advisories/GHSA-9ww8-2w96-85p6" target="_blank" rel="noopener"><span class="rg-lm">Advisory</span><b>OpenWallet SD-JWT VC</b><span class="rg-ld">Accepted a status list token that named another list. Low, fixed in 0.21.0.</span><em>Reporter</em></a></li>
+    <li><a href="https://github.com/solara-associates/vaid/security/advisories/GHSA-hfjh-v2x2-r58v" target="_blank" rel="noopener"><span class="rg-lm">Advisory</span><b>VAID</b><span class="rg-ld">One trusted issuer could claim another issuer's domain. Low, fixed in 0.1.1.</span><em>Finder</em></a></li>
+  </ul>
+</section>
+<section class="rg" aria-labelledby="rg-fix">
+  <div class="rg-head"><h2 id="rg-fix">Fixes in other projects</h2><span class="rg-hint">Found in public work, fixed upstream.</span></div>
+  <ul class="rg-lines rg-tight">
+    <li><a href="https://github.com/openclaw/openclaw/pull/140672" target="_blank" rel="noopener"><span class="rg-lm">OpenClaw</span><b>Lost session text</b><span class="rg-ld">Older Node versions cut stored text short. The minimum Node version was raised.</span><em>Reporter</em></a></li>
+    <li><a href="https://github.com/openclaw/openclaw/pull/137713" target="_blank" rel="noopener"><span class="rg-lm">OpenClaw</span><b>Broken config repair</b><span class="rg-ld">A failed repair could leave the config file cut off.</span><em>Author</em></a></li>
+    <li><a href="https://github.com/dexidp/dex/pull/5179" target="_blank" rel="noopener"><span class="rg-lm">Dex</span><b>Token mix-up</b><span class="rg-ld">An access token could pass as an identity token in a token exchange.</span><em>Reporter, author</em></a></li>
+    <li><a href="https://github.com/aaif-goose/goose/pull/11449" target="_blank" rel="noopener"><span class="rg-lm">goose</span><b>Failed safety hooks</b><span class="rg-ld">A check that fails to run can now block the tool call.</span><em>Author</em></a></li>
+    <li><a href="https://github.com/stackql/stackql/pull/848" target="_blank" rel="noopener"><span class="rg-lm">StackQL</span><b>Approval reuse</b><span class="rg-ld">An approval could be reused for a different action.</span><em>Author</em></a></li>
+    <li><a href="https://github.com/sipyourdrink-ltd/bernstein/issues/5352" target="_blank" rel="noopener"><span class="rg-lm">Bernstein</span><b>Shortened chains</b><span class="rg-ld">A delegation chain with its last receipt removed still passed.</span><em>Reporter</em></a></li>
+    <li><a href="https://github.com/cmake-js/cmake-js/pull/364" target="_blank" rel="noopener"><span class="rg-lm">CMake.js</span><b>Download checks</b><span class="rg-ld">Fixed archive verification and moved it to tar 8. Shipped in 9.0.0.</span><em>Author</em></a></li>
+    <li><a href="https://github.com/Universal-Commerce-Protocol/conformance/pull/115" target="_blank" rel="noopener"><span class="rg-lm">UCP</span><b>Payment test</b><span class="rg-ld">A payment mandate test could pass without the mandate being verified.</span><em>Reporter, author</em></a></li>
+    <li><a href="https://github.com/eclipse-biscuit/biscuit-rust/pull/370" target="_blank" rel="noopener"><span class="rg-lm">Biscuit</span><b>Wrong names shown</b><span class="rg-ld">Permissions in third-party blocks were printed with the wrong names.</span><em>Author</em></a></li>
   </ul>
 </section>
 <section class="rg rg-fed" aria-labelledby="rg-fed">
