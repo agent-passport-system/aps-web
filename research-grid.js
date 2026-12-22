@@ -121,7 +121,7 @@
   }
 
   // ---------- canvas plumbing ----------
-  var tiles = Array.prototype.slice.call(root.querySelectorAll('.rg-tile'))
+  var tiles = Array.prototype.slice.call(root.querySelectorAll('.rg-tile[data-viz]'))
   var items = tiles.map(function (li) {
     var cv = li.querySelector('.rg-cv'), fn = VIZ[li.getAttribute('data-viz')]
     return { li: li, cv: cv, ctx: cv.getContext('2d'), fn: fn, t: rnd(tiles.indexOf(li)) * 10, seen: false, hot: false }
@@ -133,12 +133,13 @@
     if (it.cv.width !== w || it.cv.height !== h) { it.cv.width = w; it.cv.height = h }
   }
   function draw(it) {
-    var ctx = it.ctx, W = it.cv.width, H = it.cv.height, cell = W / N
+    // a wide tile keeps the whole drawing at its right side
+    var ctx = it.ctx, W = it.cv.width, H = it.cv.height, wide = W > H * 1.25, cell = wide ? H / 20 : W / N, ox = !wide ? 0 : it.li.classList.contains('rg-sheet') ? Math.round((W - cell * N) / 2) : W - cell * (N - 0.5), cols = Math.ceil(W / cell)
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H)
     ctx.fillStyle = 'rgba(255,255,255,.06)'
-    for (var gx = 0; gx < N; gx++) for (var gy = 0; gy < N; gy++) if ((gx + gy) % 2 === 0) ctx.fillRect(Math.floor(gx * cell), Math.floor(gy * cell), Math.ceil(cell), Math.ceil(cell))
-    var off = it.li.classList.contains('is-open') ? 1 : 1.5
-    var p = function (x, y, c) { if (x < 0 || y < 0 || x >= N || y >= N) return; ctx.fillStyle = c; ctx.fillRect(Math.floor(x * cell), Math.floor((y + off) * cell), Math.ceil(cell), Math.ceil(cell)) }
+    for (var gx = 0; gx < cols; gx++) for (var gy = 0; gy < N; gy++) if ((gx + gy) % 2 === 0) ctx.fillRect(Math.floor(gx * cell), Math.floor(gy * cell), Math.ceil(cell), Math.ceil(cell))
+    var off = it.li.classList.contains('rg-page') ? 0.5 : wide ? 0.5 : it.li.classList.contains('is-open') ? 1 : 1.5
+    var p = function (x, y, c) { if (x < 0 || y < 0 || x >= N || y >= N) return; ctx.fillStyle = c; ctx.fillRect(Math.floor(ox + x * cell), Math.floor((y + off) * cell), Math.ceil(cell), Math.ceil(cell)) }
     it.fn(p, it.t)
   }
 
@@ -154,6 +155,10 @@
     requestAnimationFrame(frame)
   }
 
+  // the paper a visitor picks opens in one panel under the sheets, so the grid never moves
+  var sheet = root.querySelector('#rg-sheet')
+  function closeAll() { items.forEach(function (o) { o.li.classList.remove('is-open'); o.li.querySelector('.rg-btn').setAttribute('aria-expanded', 'false') }); sheet.innerHTML = '' }
+
   items.forEach(function (it) {
     size(it); draw(it)
     var b = it.li.querySelector('.rg-btn')
@@ -163,9 +168,13 @@
     b.addEventListener('blur', function () { it.hot = false })
     b.addEventListener('click', function () {
       var open = !it.li.classList.contains('is-open')
-      items.forEach(function (o) { o.li.classList.remove('is-open'); o.li.querySelector('.rg-btn').setAttribute('aria-expanded', 'false') })
-      if (open) { it.li.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); it.t = 0 }
-      requestAnimationFrame(function () { items.forEach(function (o) { size(o); draw(o) }); if (open) it.li.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }) })
+      closeAll()
+      if (!open) return
+      it.li.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); it.t = 0
+      var card = document.createElement('div'); card.className = 'rg-card'
+      Array.prototype.forEach.call(it.li.querySelector('.rg-detail').children, function (n) { card.appendChild(n.cloneNode(true)) })
+      sheet.appendChild(card)
+      card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
     })
   })
 
@@ -181,8 +190,7 @@
   window.addEventListener('resize', function () { items.forEach(function (it) { size(it); draw(it) }) })
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return
-    items.forEach(function (o) { if (o.li.classList.contains('is-open')) { o.li.classList.remove('is-open'); var b = o.li.querySelector('.rg-btn'); b.setAttribute('aria-expanded', 'false'); b.focus() } })
-    requestAnimationFrame(function () { items.forEach(function (o) { size(o); draw(o) }) })
+    items.forEach(function (o) { if (o.li.classList.contains('is-open')) { closeAll(); o.li.querySelector('.rg-btn').focus() } })
   })
 
   // ---------- citations: one shared panel under the grid ----------
@@ -217,6 +225,27 @@
       requestAnimationFrame(tick)
     })
   }
+
+  // ---------- IETF tile: the draft gets a new page on top with every revision ----------
+  ;(function () {
+    var cv = document.getElementById('rg-ietf')
+    if (!cv) return
+    var g = cv.getContext('2d')
+    function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h) }
+    function page(x, y, c, ink, lines) {
+      rect(x, y, 24, 36, c); rect(x + 24, y + 6, 6, 30, c); rect(x + 24, y, 6, 6, C.light)
+      rect(x + 4, y + 6, 14, 2, C.bg)
+      for (var i = 0; i < lines; i++) rect(x + 4, y + 12 + i * 4, i % 3 === 2 ? 14 : 22, 1, ink)
+    }
+    function draw(t) {
+      var f = (t % 4) / 4
+      rect(0, 0, 55, 66, '#0B2A7A')
+      page(5, 21, C.light, C.bg, 6); page(10, 15, C.pale, C.light, 6)
+      page(15, 9, C.white, C.light, Math.min(6, Math.floor(f * 9)))
+      if (f > 0.7) { rect(37, 36, 5, 2, C.yel); rect(35, 34, 2, 2, C.yel); rect(42, 32, 2, 4, C.yel); rect(44, 28, 2, 4, C.yel) }
+    }
+    play(cv, draw, 3.4)
+  })()
 
   // ---------- OWASP Agentic Skills card: a gate checks each skill file before the agent runs it ----------
   ;(function () {

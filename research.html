@@ -105,7 +105,7 @@
     },
     {
      "@type": "ScholarlyArticle",
-     "name": "Behavioral Derivation Rights",
+     "name": "From Access to Derivation: Governing Behavioral Learning in Persistent AI Agents",
      "identifier": "https://doi.org/10.5281/zenodo.19476002",
      "url": "https://doi.org/10.5281/zenodo.19476002",
      "author": {
@@ -265,9 +265,121 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
 .rg-js .rg-tile.is-open .rg-btn{aspect-ratio:auto; height:100%; min-height:0}
 .rg-js .rg-tile.is-open .rg-btn::before{content:""; display:block; padding-top:100%}
 @media (max-width:620px){.rg-js .rg-tile.is-open .rg-btn{height:auto}}
+/* ---- wider page, standards first, small OWASP ---- */
+html[data-theme="bright"]:has(main.page) body.read.read-wide main.page{max-width:1240px!important}
+.rg-wrap > .rg:first-child{margin-top:20px}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-head{margin-bottom:18px}
+.rg-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rg-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* paper tiles: a folded corner, so each square reads as a document */
+.rg-tile[data-viz] .rg-btn::after{content:""; position:absolute; top:-3px; right:-3px; width:34px; height:34px; background:linear-gradient(to top right,#CFE0FF 0 47%,#0745D9 47% 52%,#fff 52%)}
+.rg-type{position:absolute; top:14px; left:46px; font-family:var(--mono); font-size:11px; line-height:1; color:#fff; background:var(--rg-deep); padding:3px 6px}
+.rg-plinks{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px}
+.rg-pdf{font-family:var(--mono); font-size:12px; color:var(--rg-deep); background:var(--rg-yel); border:2px solid var(--rg-blue); padding:5px 9px; text-decoration:none; white-space:nowrap}
+.rg-pdf:hover{background:var(--rg-blue); color:#fff}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-detail p{font-size:15px!important; line-height:1.45!important}
+/* v1 standards squares */
+.rg-st .rg-btn{background:#0B2A7A; border-color:var(--rg-blue)}
+.rg-stk{position:absolute; top:12px; left:12px; font-family:var(--mono); font-size:11px; color:var(--rg-yel)}
+.rg-st canvas{position:absolute; top:34px; left:50%; height:50%; width:auto; transform:translateX(-50%); image-rendering:pixelated}
+.rg-st .rg-title{background:#0B2A7A; text-shadow:none; padding-top:8px}
+.rg-title em{display:block; margin-top:6px; font:600 12px/1.2 var(--body,sans-serif); color:var(--rg-yel)}
+/* v2 standards strip */
+.rg-strip,.rg-lines{list-style:none; margin:0; padding:0}
+.rg-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.rg-strip a{display:grid; grid-template-columns:74px 1fr; align-items:stretch; height:100%; text-decoration:none; background:var(--rg-blue); border:3px solid var(--rg-blue); border-radius:4px; box-shadow:4px 4px 0 0 var(--rg-yel); overflow:hidden}
+.rg-strip a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 0 var(--rg-yel)}
+.rg-strip canvas{width:74px; height:89px; background:#0B2A7A; image-rendering:pixelated; display:block}
+.rg-strip span{padding:10px 14px; display:flex; flex-direction:column; justify-content:center; gap:5px}
+.rg-strip i{font:normal 11px/1.2 var(--mono); color:var(--rg-yel)}
+.rg-strip b{font-family:var(--pixel); font-weight:400; font-size:21px; line-height:1; color:#fff}
+.rg-strip em{font:600 13px/1.2 var(--body,sans-serif); color:#fff}
+/* v2 wide paper tiles */
+.rg-vb .rg-btn{aspect-ratio:16/10}
+.rg-vb .rg-tile .rg-title{background:linear-gradient(to right,rgba(7,69,217,.94) 45%,rgba(7,69,217,0)); top:0; right:35%; display:flex; align-items:flex-end; padding:44px 0 12px 12px; font-size:24px}
+.rg-vb .rg-num,.rg-vb .rg-type{z-index:1}
+.rg-js .rg-vb .rg-tile.is-open .rg-btn::before{padding-top:62%}
+/* v3 slim standards lines and paper sheets */
+.rg-lines li{border-bottom:2px solid #C9DBFF} .rg-lines li:first-child{border-top:3px solid var(--rg-blue)}
+.rg-lines a{display:grid; grid-template-columns:96px 260px minmax(0,1fr) auto; align-items:center; gap:0 20px; padding:8px 0; text-decoration:none; color:var(--rg-ink); font-size:15px}
+.rg-lines a:hover{background:var(--rg-pale)}
+.rg-lm{display:grid; place-items:center; height:34px; background:#0B2A7A; color:#fff; font-family:var(--pixel); font-size:20px; line-height:1}
+.rg-lm img{width:74px; height:auto; display:block}
+.rg-lines b{font-family:var(--pixel); font-weight:400; font-size:21px; line-height:1; color:var(--rg-blue)}
+.rg-lines em{font:600 13px/1.2 var(--body,sans-serif); color:#0B2A7A; background:var(--rg-yel); padding:5px 9px}
+.rg-sheet{display:flex; flex-direction:column; border:3px solid var(--rg-blue); border-radius:4px; background:#fff; box-shadow:5px 5px 0 0 var(--rg-blue)}
+.rg-sheet .rg-btn{aspect-ratio:16/8; border:0; border-bottom:3px solid var(--rg-blue); border-radius:0}
+.rg-sheet .rg-btn:hover,.rg-sheet .rg-btn:focus-visible{transform:none; box-shadow:none}
+.rg-sheet .rg-btn::after{top:0!important; right:0!important}
+.rg-cap{padding:14px 16px 16px; display:flex; flex-direction:column; flex:1}
+.rg-cap .rg-plinks{margin-top:auto; padding-top:12px}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-cap h3{font-family:var(--pixel)!important; font-weight:400!important; font-size:23px!important; line-height:1.05!important; color:var(--rg-blue)!important; margin:0 0 8px!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-cap p{font-size:15px!important; line-height:1.45!important; margin:0!important; text-wrap:pretty}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-cap p.rg-meta{font-family:var(--mono)!important; font-size:12px!important; color:var(--rg-sub)!important; margin:0 0 8px!important}
+/* citations: even rows, conference papers first */
+.k-conf{--k-bg:#0B2A7A; --k-fg:#FFF200}
+.rg-legend i.k-conf{background:var(--k-bg)}
+.rg-m10{grid-template-columns:repeat(10,minmax(0,1fr)); gap:10px}
+.rg-m11{grid-template-columns:repeat(11,minmax(0,1fr)); gap:10px; margin-top:12px}
+.rg-m10 .rg-sq,.rg-m11 .rg-sq{padding:7px 7px; aspect-ratio:1/1.12}
+.rg-m10 .rg-sq-t{font-size:11.5px} .rg-m11 .rg-sq-t{font-size:11px}
+.rg-m10 .rg-sq-k,.rg-m11 .rg-sq-k{letter-spacing:.04em}
+.rg-m10 .rg-sq-n,.rg-m11 .rg-sq-n{font-size:25px}
+.rg-m6{grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px}
+.rg-m6 .rg-sq{aspect-ratio:3/2.1} .rg-m6 .rg-sq-n{font-size:24px} .rg-m6 .rg-sq-t{font-size:13px}
+.rg-bigs{grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.rg-bigs .rg-sq{aspect-ratio:auto; height:100%; min-height:168px; padding:12px 14px; justify-content:flex-start; gap:8px; position:relative}
+.rg-bigs .rg-sq-n{position:absolute; top:12px; right:14px; font-size:24px}
+.rg-bigs .rg-sq-k{font-size:12px} .rg-bigs .rg-sq-t{font-size:16px; line-height:1.22; font-weight:700; -webkit-line-clamp:4}
+.rg-sq-u{font:400 13.5px/1.35 var(--body,sans-serif); margin-top:auto}
+html[data-theme="bright"]:has(main.page) main .rg-wrap.rg-wrap .rg-fedcard{padding:14px 16px}
+.rg-wrap .rg-fed-mark{display:none}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-groups li{display:grid; grid-template-columns:284px minmax(0,1fr); align-items:baseline; max-width:none!important; font-size:14.5px!important}
+@media (min-width:1180px){.rg-groups li span{white-space:nowrap}}
+.rg-title{text-wrap:balance}
+.rg-fedgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rg-wrap .rg-pdf{border:2px solid var(--rg-blue)!important}
+.rg-wrap .rg-bigs .rg-sq-t{-webkit-line-clamp:6}
+.rg-wrap .rg-m11 .rg-sq-t{font-size:10.5px; letter-spacing:-.025em}
+.rg-wrap .rg-m11 .rg-sq{padding:7px 5px}
+.rg-vb .rg-tile .rg-title{right:46%!important; font-size:22px!important}
+.rg-vb .rg-tile.is-open .rg-title{right:20%!important}
+/* papers drawn as sheets of paper */
+.rg-pages{grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px 20px}
+.rg-page{filter:drop-shadow(5px 5px 0 #C9DBFF); transition:filter .16s, transform .16s}
+.rg-page:hover,.rg-page.is-open{filter:drop-shadow(5px 5px 0 #FFF200) drop-shadow(1px 1px 0 #0A5CFF); transform:translate(-2px,-2px)}
+.rg-pp{position:relative; height:100%; background:#fff; border:3px solid var(--rg-blue); clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.rg-pp::after{content:""; position:absolute; top:-3px; right:-3px; width:36px; height:36px; pointer-events:none; background:linear-gradient(to top right,#CFE0FF 0 46%,var(--rg-blue) 46% 54%,transparent 54%)}
+.rg-page .rg-btn{display:flex; flex-direction:column; height:100%; aspect-ratio:auto!important; padding:13px 14px 46px; background:#fff; border:0; border-radius:0; overflow:visible}
+.rg-page .rg-btn:hover,.rg-page .rg-btn:focus-visible,.rg-page.is-open .rg-btn{transform:none!important; box-shadow:none!important}
+.rg-page .rg-btn:focus-visible{outline:3px dashed var(--rg-blue); outline-offset:-9px}
+.rg-page .rg-btn::after,.rg-page .rg-btn::before{display:none!important}
+.rg-page .rg-type{position:static; padding:0 30px 0 0; margin:0 0 11px; background:none; color:var(--rg-sub); font-size:11px; line-height:1.45}
+.rg-page .rg-cv{position:static; flex:none; width:100%; height:auto; aspect-ratio:24/19.5}
+.rg-page .rg-title{position:static; padding:13px 0 12px; background:none; color:var(--rg-blue); text-shadow:none; font-size:19px; line-height:1.12}
+.rg-ink{margin-top:auto; display:block} .rg-ink i{display:block; height:4px; margin-top:8px; background:#C9DBFF} .rg-ink i:last-child{width:58%}
+.rg-page .rg-pdf{position:absolute; right:11px; bottom:11px; font-size:12px; padding:4px 9px}
+.rg-js .rg-page.is-open{display:block!important; grid-column:auto!important; animation:none}
+.rg-js .rg-page .rg-detail{display:none!important}
+#rg-sheet .rg-card{padding:18px 20px; margin-top:4px}
+#rg-sheet .rg-plinks{margin-top:12px}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-orcid{display:block}
+.rg-orcid a{display:flex; flex-direction:column; justify-content:flex-end; gap:8px; height:100%; box-sizing:border-box; padding:14px; border:3px dashed var(--rg-blue); background:var(--rg-pale); text-decoration:none!important}
+.rg-orcid a:hover{background:var(--rg-yel)}
+.rg-orcid b{font-family:var(--pixel); font-weight:400; font-size:19px; line-height:1.12; color:var(--rg-blue)}
+.rg-orcid span{font-family:var(--mono); font-size:11px; color:var(--rg-sub)}
+.rg-lines .rg-ld{color:var(--rg-ink)}
+@media (max-width:900px){.rg-g4,.rg-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-strip{grid-template-columns:1fr}.rg-m10,.rg-m11{grid-template-columns:repeat(5,minmax(0,1fr))}.rg-m6{grid-template-columns:repeat(3,minmax(0,1fr))}.rg-bigs{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-lines a{grid-template-columns:96px 1fr auto}.rg-ld{display:none}}
+@media (max-width:620px){.rg-vb .rg-g3,.rg-vc .rg-g3{grid-template-columns:1fr}.rg-m10,.rg-m11{grid-template-columns:repeat(3,minmax(0,1fr))}.rg-m6{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-m6 .rg-sq{aspect-ratio:auto; min-height:104px}.rg-bigs{grid-template-columns:1fr}.rg-bigs .rg-sq{min-height:130px}.rg-lines a{grid-template-columns:84px 1fr; gap:6px 12px}.rg-lines em{grid-column:2; justify-self:start}.rg-va .rg-type{display:none}.rg-st canvas{height:44%}}
+@media (max-width:900px){html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-groups li{grid-template-columns:1fr; margin-bottom:8px}}
+@media (max-width:620px){.rg-fedgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.rg-pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.rg-pages{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px}.rg-page .rg-title,.rg-orcid b{font-size:17px}.rg-page .rg-btn{padding:11px 11px 44px}}
+.rg-wrap .rg-orcid a{border:3px dashed var(--rg-blue)!important}
+@media (min-width:621px) and (max-width:900px){.rg-orcid{grid-column:1/-1}}
 </style>
 <script src="/nav.js?v=20260907a" defer></script>
-<script src="/research-grid.js?v=20261221c" defer></script>
+<script src="/research-grid.js?v=20261222a" defer></script>
 <meta name="theme-color" content="#0A5CFF">
 <script src="/gh-stars.js" defer></script>
 <link rel="stylesheet" href="/reading.css?v=20261114j">
@@ -313,276 +425,145 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
   <section class="page-hero">
     <div class="eyebrow"><span class="sq"></span><span>Research</span></div>
     <h1>Research</h1>
-    <p class="dek">The research behind the protocol. Open access, Apache 2.0, cite freely. Full bibliography on <a href="https://orcid.org/0009-0002-4700-3594" target="_blank" rel="noopener">ORCID</a>.</p>
+    <p class="dek">Papers and standards on how to limit what AI agents may do, and how to check what they did. Open access, Apache 2.0, cite freely. Full bibliography on <a href="https://orcid.org/0009-0002-4700-3594" target="_blank" rel="noopener">ORCID</a>.</p>
   </section>
   <div class="r-window">
-  <div class="rg-wrap">
-<section class="rg" aria-labelledby="rg-papers">
-  <div class="rg-head"><h2 id="rg-papers">Papers</h2><span class="rg-hint">9 papers, each with a DOI. Pick a square.</span></div>
-  <ul class="rg-groups">
-    <li><strong>Authority and delegation</strong> The Agent Social Contract, Monotonic Narrowing, Faceted Authority Attenuation, Physics-Enforced Delegation</li>
-    <li><strong>Governance and accountability</strong> Governance in the Medium, Cognitive Attestation, Behavioral Derivation Rights</li>
-    <li><strong>Evidence and experiments</strong> The Evidence-Safety Gap, Plausibly Wrong</li>
-  </ul>
-  <ol class="rg-grid">
-    <li class="rg-tile" data-viz="contract">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-01">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">01</span>
-        <span class="rg-title">The Agent Social Contract</span>
-      </button>
-      <div class="rg-detail" id="paper-01">
-        <p>The foundational paper. Defines the contract between agents, owners and observers, and why governance is a substrate problem rather than a policy problem.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.18749779" target="_blank" rel="noopener">DOI 10.5281/zenodo.18749779 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="narrowing">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-02">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">02</span>
-        <span class="rg-title">Monotonic Narrowing</span>
-      </button>
-      <div class="rg-detail" id="paper-02">
-        <p>The invariant that makes delegation chains safe. Authority can narrow as it descends, never widen. Mirrored at SSRN abstract 6415678.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.18932404" target="_blank" rel="noopener">DOI 10.5281/zenodo.18932404 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="facets">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-03">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">03</span>
-        <span class="rg-title">Faceted Authority Attenuation</span>
-      </button>
-      <div class="rg-detail" id="paper-03">
-        <p>Multi-facet authority decay across delegation hops, with closed-form attenuation per facet.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19260073" target="_blank" rel="noopener">DOI 10.5281/zenodo.19260073 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="physics">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-04">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">04</span>
-        <span class="rg-title">Physics-Enforced Delegation</span>
-      </button>
-      <div class="rg-detail" id="paper-04">
-        <p>Cryptographic primitives that make scope violation physically impossible rather than merely policy-prohibited.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19478584" target="_blank" rel="noopener">DOI 10.5281/zenodo.19478584 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="medium">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-05">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">05</span>
-        <span class="rg-title">Governance in the Medium</span>
-      </button>
-      <div class="rg-detail" id="paper-05">
-        <p>Governance lives in the substrate that carries actions, not in the policies layered on top. This is why the gateway exists.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19582550" target="_blank" rel="noopener">DOI 10.5281/zenodo.19582550 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="cognitive">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-06">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">06</span>
-        <span class="rg-title">Cognitive Attestation</span>
-      </button>
-      <div class="rg-detail" id="paper-06">
-        <p>Signed declarations of feature-level model computation. Accountability for AI decisions without exposing model internals.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19646276" target="_blank" rel="noopener">DOI 10.5281/zenodo.19646276 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="derivation">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-07">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">07</span>
-        <span class="rg-title">Behavioral Derivation Rights</span>
-      </button>
-      <div class="rg-detail" id="paper-07">
-        <p>How an agent earns the right to act based on observed behaviour. Derivation, not declaration.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19476002" target="_blank" rel="noopener">DOI 10.5281/zenodo.19476002 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="gap">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-08">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">08</span>
-        <span class="rg-title">The Evidence-Safety Gap</span>
-      </button>
-      <div class="rg-detail" id="paper-08">
-        <p>Why standard ML safety arguments do not transfer to agentic systems, and what evidentiary structures are needed instead.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.19914628" target="_blank" rel="noopener">DOI 10.5281/zenodo.19914628 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-    <li class="rg-tile" data-viz="plausibly">
-      <button class="rg-btn" type="button" aria-expanded="false" aria-controls="paper-09">
-        <canvas class="rg-cv" aria-hidden="true"></canvas>
-        <span class="rg-num">09</span>
-        <span class="rg-title">Plausibly Wrong</span>
-      </button>
-      <div class="rg-detail" id="paper-09">
-        <p>A controlled isolation of the retention rule in short-lived LLM agent populations. Peer-voted retention kept a worse shared memory than random selection in 4 of 5 replicates. Pre-registered, with kill conditions and an artifact record.</p>
-        <a class="rg-doi" href="https://doi.org/10.5281/zenodo.21208555" target="_blank" rel="noopener">DOI 10.5281/zenodo.21208555 <span aria-hidden="true">↗</span></a>
-      </div>
-    </li>
-  </ol>
-</section>
+  <div class="rg-wrap rg-vd">
 <section class="rg" aria-labelledby="rg-contrib">
-  <div class="rg-head"><h2 id="rg-contrib">Credited in</h2><span class="rg-hint">Publications by other projects that credit this work.</span></div>
-  <div class="rg-pair">
-  <article class="rg-feature">
-    <div class="rg-feature-logo rg-feature-viz">
-      <img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60">
-      <canvas id="rg-aivss" width="55" height="66" role="img" aria-label="Pixel wasp above the AIVSS lookup table. The CVSS band picks the row, the agentic effect class picks the column. A0 keeps the CVSS score. A higher CVSS score always stays. A1 gives 5.5, 7.5, 8.7 and 9.7. A2 gives 7.1, 8.9, 9.5 and 10.0."></canvas>
-    </div>
-    <div class="rg-feature-body">
-      <p class="rg-kicker">OWASP specification &middot; December 2026</p>
-      <h3>AIVSS v1.0</h3>
-      <p>The OWASP Agentic AI Vulnerability Scoring System extends CVSS v4.0 to AI agents. It lists Tymofii Pidlisnyi (Agent Passport System) among its key contributors.</p>
-      <p class="rg-note">The CVSS band picks the row, the agentic effect class picks the column. The lit cell is the lowest score that pair can get.</p>
-      <ul class="rg-chips"><li class="is-key">Key contributor</li><li>CVSS v4.0</li></ul>
-      <a class="rg-cta" href="https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf" target="_blank" rel="noopener">Read the specification &#8599;</a>
-    </div>
-  </article>
-  <article class="rg-feature">
-    <div class="rg-feature-logo rg-feature-viz">
-      <img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60">
-      <canvas id="rg-skills" width="55" height="66" role="img" aria-label="Pixel skill files fall toward a gate above an agent. Most pass. A red one is stopped at the gate before it runs."></canvas>
-    </div>
-    <div class="rg-feature-body">
-      <p class="rg-kicker">OWASP whitepaper</p>
-      <h3>Agentic Skills Top 10</h3>
-      <p>The OWASP Agentic Skills Top 10 whitepaper lists Tymofii Pidlisnyi (Agent Passport System) among its reviewers and contributors, and credits pull request #45, a denied-before-dispatch example vector for AST09.</p>
-      <p class="rg-note">A gate checks each skill before the agent runs it. The red one is denied before dispatch.</p>
-      <ul class="rg-chips"><li class="is-key">Reviewer</li><li class="is-key">Contributor</li><li>PR #45</li><li>AST09</li></ul>
-      <a class="rg-cta" href="https://owasp.github.io/www-project-agentic-skills-top-10/assets/publications/ast10-top10-whitepaper-2.pdf" target="_blank" rel="noopener">Read the whitepaper &#8599;</a>
-    </div>
-  </article>
-  </div>
+  <div class="rg-head"><h2 id="rg-contrib">Standards</h2><span class="rg-hint">1 authored, 2 contributed to.</span></div>
+  <ul class="rg-lines">
+    <li><a href="https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/" target="_blank" rel="noopener"><span class="rg-lm">IETF</span><b>Agent Passport System</b><span class="rg-ld">The full specification, revision 06. An individual draft.</span><em>Author</em></a></li>
+    <li><a href="https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf" target="_blank" rel="noopener"><span class="rg-lm"><img src="assets/logos/owasp-footer.svg" alt="OWASP" width="100" height="30"></span><b>AIVSS v1.0</b><span class="rg-ld">Scoring for vulnerabilities in AI agents.</span><em>Key contributor</em></a></li>
+    <li><a href="https://owasp.github.io/www-project-agentic-skills-top-10/assets/publications/ast10-top10-whitepaper-2.pdf" target="_blank" rel="noopener"><span class="rg-lm"><img src="assets/logos/owasp-footer.svg" alt="OWASP" width="100" height="30"></span><b>Agentic Skills Top 10</b><span class="rg-ld">The ten main risks of agent skills.</span><em>Reviewer, contributor</em></a></li>
+  </ul>
+</section>
+<section class="rg" aria-labelledby="rg-papers">
+  <div class="rg-head"><h2 id="rg-papers">Papers</h2><span class="rg-hint">9 papers, each with a DOI. Pick one to read what it says.</span></div>
+  <ul class="rg-groups">
+    <li><strong>Authority and delegation</strong><span>The Agent Social Contract, Monotonic Narrowing, Faceted Authority Attenuation, Physics-Enforced Delegation</span></li>
+    <li><strong>Governance and accountability</strong><span>Governance in the Medium, Cognitive Attestation, From Access to Derivation</span></li>
+    <li><strong>Evidence and experiments</strong><span>The Evidence-Safety Gap, Plausibly Wrong</span></li>
+  </ul>
+  <ol class="rg-grid rg-pages">
+    <li class="rg-tile rg-page" data-viz="contract">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Paper<br>Feb 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">The Agent Social Contract</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/18749779/files/agent-social-contract.pdf" target="_blank" rel="noopener" aria-label="The Agent Social Contract, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-01"><p><strong>The Agent Social Contract: Cryptographic Identity, Ethical Governance, and Beneficiary Economics for Autonomous AI Agents.</strong> How agents prove who they are, how they decide what to do, and how value flows back to people. The first paper, with a working implementation.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/18749779/files/agent-social-contract.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.18749779" target="_blank" rel="noopener">DOI 18749779</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="narrowing">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Mar 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Monotonic Narrowing</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/18932404/files/monotonic-narrowing.pdf" target="_blank" rel="noopener" aria-label="Monotonic Narrowing for Agent Authority, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-02"><p><strong>Monotonic Narrowing for Agent Authority: Formal Invariants, Adversarial Testing, and Open Problems for Autonomous AI Systems.</strong> When one agent passes authority to another, it can only shrink, never grow. States this as the rule for the whole protocol and tests it against attacks.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/18932404/files/monotonic-narrowing.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.18932404" target="_blank" rel="noopener">DOI 18932404</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="facets">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Mar 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Faceted Authority Attenuation</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19260073/files/faceted-authority-attenuation-2026.pdf" target="_blank" rel="noopener" aria-label="Faceted Authority Attenuation, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-03"><p><strong>Faceted Authority Attenuation: A Product Lattice Model for AI Agent Governance.</strong> Scope, spending, depth, time and three other limits follow one mathematical structure, so one narrowing rule covers all seven.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19260073/files/faceted-authority-attenuation-2026.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19260073" target="_blank" rel="noopener">DOI 19260073</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="physics">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Apr 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Physics-Enforced Delegation</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19478584/files/paper-physics-enforced-delegation.docx.pdf" target="_blank" rel="noopener" aria-label="Physics-Enforced Delegation, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-04"><p><strong>Physics-Enforced Delegation: Governing Quantum Hardware Quality in Autonomous Agent Workflows.</strong> Adds hardware quality to what a delegation can limit. On IBM Quantum machines, a backend below the required coherence time was denied.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19478584/files/paper-physics-enforced-delegation.docx.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19478584" target="_blank" rel="noopener">DOI 19478584</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="medium">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Working paper<br>Apr 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Governance in the Medium</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19582550/files/Pidlisnyi-2026-Governance-in-the-Medium.pdf" target="_blank" rel="noopener" aria-label="Governance in the Medium, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-05"><p><strong>Governance in the Medium: Why the Unit of Agent Governance Is the Population, Not the Agent.</strong> An agent is really many short sessions that share memory. Argues that the sessions and the memory between them are what we should govern.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19582550/files/Pidlisnyi-2026-Governance-in-the-Medium.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19582550" target="_blank" rel="noopener">DOI 19582550</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="cognitive">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Apr 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Cognitive Attestation</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19646276/files/cognitive-attestation-v5.pdf" target="_blank" rel="noopener" aria-label="Cognitive Attestation, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-06"><p><strong>Cognitive Attestation: Signing Interpretable Decompositions of Latent Model State in AI Agent Governance.</strong> A signed record of which internal model features were active during a decision, with stated limits on what that record can show.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19646276/files/cognitive-attestation-v5.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19646276" target="_blank" rel="noopener">DOI 19646276</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="derivation">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Apr 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">From Access to Derivation</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19476002/files/paper3-behavioral-derivation-rights.pdf" target="_blank" rel="noopener" aria-label="From Access to Derivation, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-07"><p><strong>From Access to Derivation: Governing Behavioral Learning in Persistent AI Agents.</strong> Permission to read your data is not permission to learn your behavior from it. Defines what an agent may derive, keep and export.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19476002/files/paper3-behavioral-derivation-rights.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19476002" target="_blank" rel="noopener">DOI 19476002</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="gap">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Apr 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">The Evidence-Safety Gap</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/19914628/files/Evidence-Safety-Gap-Final%20%281%29.pdf" target="_blank" rel="noopener" aria-label="The Evidence-Safety Gap in Cryptographic Agent Governance, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-08"><p><strong>The Evidence-Safety Gap in Cryptographic Agent Governance: Compliance-Complete Failures and the Limits of Receipt-Based Accountability.</strong> Identity, delegation and receipts can all check out while the action still causes harm. Names five kinds of information the records leave out.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/19914628/files/Evidence-Safety-Gap-Final%20%281%29.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.19914628" target="_blank" rel="noopener">DOI 19914628</a></div></div>
+    </li>
+    <li class="rg-tile rg-page" data-viz="plausibly">
+      <div class="rg-pp"><button class="rg-btn" type="button" aria-expanded="false" aria-controls="rg-sheet">
+        <span class="rg-type">Preprint<br>Jul 2026</span>
+        <canvas class="rg-cv" aria-hidden="true"></canvas>
+        <span class="rg-title">Plausibly Wrong</span>
+        <span class="rg-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button><a class="rg-pdf" href="https://zenodo.org/records/21208555/files/pidlisnyi-2026-plausibly-wrong.pdf" target="_blank" rel="noopener" aria-label="Plausibly Wrong, PDF">PDF</a></div>
+      <div class="rg-detail" id="paper-09"><p><strong>Plausibly Wrong: Peer-Voted Retention Can Fall Below Random in Capped Shared Memory for LLM Agents.</strong> A pre-registered experiment. Memory that agents kept by voting was less true than a random pick in 4 of 5 replicates.</p><div class="rg-plinks"><a class="rg-pdf" href="https://zenodo.org/records/21208555/files/pidlisnyi-2026-plausibly-wrong.pdf" target="_blank" rel="noopener">Read the PDF</a><a class="rg-doi" href="https://doi.org/10.5281/zenodo.21208555" target="_blank" rel="noopener">DOI 21208555</a></div></div>
+    </li>
+    <li class="rg-orcid"><a href="https://orcid.org/0009-0002-4700-3594" target="_blank" rel="noopener"><b>All works on ORCID</b><span>0009-0002-4700-3594</span></a></li>
+  </ol>
+  <div class="rg-panel" id="rg-sheet" aria-live="polite"></div>
 </section>
 <section class="rg rg-cites" aria-labelledby="rg-cites">
-  <div class="rg-head"><h2 id="rg-cites">Cited and referenced by other authors</h2><span class="rg-hint">30 referenced works.</span></div>
-  <ul class="rg-legend" aria-label="Legend"><li><i class="k-ietf"></i>IETF Internet-Draft</li><li><i class="k-arxiv"></i>arXiv</li><li><i class="k-doi"></i>Zenodo</li><li><i class="k-web"></i>Other</li></ul>
-  <ol class="rg-mini">
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-01" title="The rttp and iqa URI Schemes"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">01</span><span class="rg-sq-t">The rttp and iqa URI Schemes</span></button>
-      <div class="rg-cite-detail" id="cite-01"><p><strong>The rttp and iqa URI Schemes</strong> (S. Li, IETF Internet-Draft, October 2026): cites draft-pidlisnyi-aps-04 as a normative reference. <a href="https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/" target="_blank" rel="noopener">draft-li-rttp-iqa-addressing</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-02" title="Agent Delegation Receipts"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">02</span><span class="rg-sq-t">Agent Delegation Receipts</span></button>
-      <div class="rg-cite-detail" id="cite-02"><p><strong>Agent Delegation Receipts</strong> (R. Nelson, IETF Internet-Draft, October 2026): references Action Receipts v1.1 and disclaims verified wire-format interoperability with it. <a href="https://datatracker.ietf.org/doc/draft-nelson-agent-delegation-receipts/" target="_blank" rel="noopener">draft-nelson-agent-delegation-receipts</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-03" title="Action Reference"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">03</span><span class="rg-sq-t">Action Reference</span></button>
-      <div class="rg-cite-detail" id="cite-03"><p><strong>Action Reference</strong> (P. Etcheverry and K. Ives, IETF Internet-Draft, October 2026): lists the APS SDK's external action-ref helper as an implementation, covering that helper only. <a href="https://datatracker.ietf.org/doc/draft-etcheverry-action-ref/" target="_blank" rel="noopener">draft-etcheverry-action-ref</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-04" title="MUSUBI Settlement"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">04</span><span class="rg-sq-t">MUSUBI Settlement</span></button>
-      <div class="rg-cite-detail" id="cite-04"><p><strong>MUSUBI Settlement</strong> (T. Oga, IETF Internet-Draft, October 2026): lists the APS settle core checker as an implementation by others, not counted as independent. <a href="https://datatracker.ietf.org/doc/draft-oga-musubi-settlement/" target="_blank" rel="noopener">draft-oga-musubi-settlement</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-05" title="Canonical Payload Binding"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">05</span><span class="rg-sq-t">Canonical Payload Binding</span></button>
-      <div class="rg-cite-detail" id="cite-05"><p><strong>Canonical Payload Binding</strong> (S. Mih and A. Sokolov, IETF Internet-Draft): credits Tymofii Pidlisnyi (Agent Passport System) as a contributor for the action reference pattern. <a href="https://datatracker.ietf.org/doc/draft-mih-sokolov-scitt-payload-binding/" target="_blank" rel="noopener">draft-mih-sokolov-scitt-payload-binding</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-06" title="Agent Execution Evidence: A SCITT Profile"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">06</span><span class="rg-sq-t">Agent Execution Evidence: A SCITT Profile</span></button>
-      <div class="rg-cite-detail" id="cite-06"><p><strong>Agent Execution Evidence: A SCITT Profile</strong> (S. Thaha and S. Shamsudeen, IETF Internet-Draft, October 2026): cites draft-pidlisnyi-aps-04 and says the profile could serve as its evidence layer. <a href="https://datatracker.ietf.org/doc/draft-thaha-scitt-agent-execution-evidence/" target="_blank" rel="noopener">draft-thaha-scitt-agent-execution-evidence</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-07" title="Authoritative Resolution of Persistent Digital Agent Identities"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">07</span><span class="rg-sq-t">Authoritative Resolution of Persistent Digital Agent Identities</span></button>
-      <div class="rg-cite-detail" id="cite-07"><p><strong>Authoritative Resolution of Persistent Digital Agent Identities</strong> (E. Tănase, AIDAXIA, IETF Internet-Draft): cites draft-pidlisnyi-aps-04 in its sections on delegator authority and unresolved verification, and in related work. <a href="https://datatracker.ietf.org/doc/draft-tanase-ain-authoritative-resolution/" target="_blank" rel="noopener">draft-tanase-ain-authoritative-resolution</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-08" title="An External Verifier Contract for Agent Authorization Decisions"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">08</span><span class="rg-sq-t">An External Verifier Contract for Agent Authorization Decisions</span></button>
-      <div class="rg-cite-detail" id="cite-08"><p><strong>An External Verifier Contract for Agent Authorization Decisions</strong> (V. P. Kondoju, Bolyra, IETF Internet-Draft, September 2026): cites draft-pidlisnyi-aps-03 and describes wrapping an APS decision engine as a verifier. <a href="https://datatracker.ietf.org/doc/draft-kondoju-evc/" target="_blank" rel="noopener">draft-kondoju-evc</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-09" title="Witness Answers"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">09</span><span class="rg-sq-t">Witness Answers</span></button>
-      <div class="rg-cite-detail" id="cite-09"><p><strong>Witness Answers</strong> (T. Oga, IETF Internet-Draft, November 2026): cites the APS draft for stating what a verified record does and does not show. By a collaborator, not counted as independent. <a href="https://datatracker.ietf.org/doc/draft-oga-audit-witness-answer/" target="_blank" rel="noopener">draft-oga-audit-witness-answer</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-10" title="Verification Lease"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">10</span><span class="rg-sq-t">Verification Lease</span></button>
-      <div class="rg-cite-detail" id="cite-10"><p><strong>Verification Lease: Renewing an AI Agent's Authority Only with Fresh Evidence of Correct Work</strong> (F. Marinoni Moretto, IETF Internet-Draft, December 2026). The original -00 cited APS for rechecking authority when approvals are consumed. The -01 updates the reference to draft-pidlisnyi-aps-06, adds a reference to Section 19.2.7 and acknowledges Tymofii Pidlisnyi's review of the previous version. <a href="https://datatracker.ietf.org/doc/html/draft-marinonimoretto-verification-lease-01" target="_blank" rel="noopener">draft-marinonimoretto-verification-lease-01</a></p></div>
-    </li>
-    <li class="rg-cite k-ietf">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-11" title="Signed Authorization-Evidence Records for AI Agent Actions"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">11</span><span class="rg-sq-t">Signed Authorization-Evidence Records for AI Agent Actions</span></button>
-      <div class="rg-cite-detail" id="cite-11"><p><strong>Signed Authorization-Evidence Records for AI Agent Actions Using WIMSE Workload Identity</strong> (C. Munoz, Keel API, IETF Internet-Draft, November 2026): cites draft-pidlisnyi-aps-04 as linking action intent, policy decision and result. <a href="https://datatracker.ietf.org/doc/html/draft-munoz-wimse-authorization-evidence-02" target="_blank" rel="noopener">draft-munoz-wimse-authorization-evidence-02</a></p></div>
-    </li>
-    <li class="rg-cite k-arxiv">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-12" title="Notarized Agents"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">12</span><span class="rg-sq-t">Notarized Agents</span></button>
-      <div class="rg-cite-detail" id="cite-12"><p><strong>Notarized Agents</strong> (J. Figuera, <a href="https://arxiv.org/abs/2606.04193">arXiv:2606.04193</a>): references APS.</p></div>
-    </li>
-    <li class="rg-cite k-arxiv">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-13" title="The Civilization Framework"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">13</span><span class="rg-sq-t">The Civilization Framework</span></button>
-      <div class="rg-cite-detail" id="cite-13"><p><strong>The Civilization Framework</strong> (G. Liu, <a href="https://arxiv.org/abs/2609.03425">arXiv:2609.03425</a>): cites draft-pidlisnyi-aps-03 for authority attenuation.</p></div>
-    </li>
-    <li class="rg-cite k-arxiv">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-14" title="Revocation Is Not Complete at Receipt"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">14</span><span class="rg-sq-t">Revocation Is Not Complete at Receipt</span></button>
-      <div class="rg-cite-detail" id="cite-14"><p><strong>Revocation Is Not Complete at Receipt</strong> (L. Liu, H. Yu and D. Zhang, <a href="https://arxiv.org/abs/2610.15991">arXiv:2610.15991</a>): cites draft-pidlisnyi-aps-02 in related work.</p></div>
-    </li>
-    <li class="rg-cite k-arxiv">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-15" title="VERA: Authority-Preserving Edge Revocation"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">15</span><span class="rg-sq-t">VERA: Authority-Preserving Edge Revocation</span></button>
-      <div class="rg-cite-detail" id="cite-15"><p><strong>VERA: Authority-Preserving Edge Revocation</strong> (L. Liu, H. Yu and X. Jiang, <a href="https://arxiv.org/abs/2608.30091">arXiv:2608.30091</a>): uses APS as a baseline and reports that its subtree cascade over-revokes agents with a second authorizing parent.</p></div>
-    </li>
-    <li class="rg-cite k-arxiv">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-16" title="Authorization Propagation in Agent2Agent Systems"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">16</span><span class="rg-sq-t">Authorization Propagation in Agent2Agent Systems</span></button>
-      <div class="rg-cite-detail" id="cite-16"><p><strong>Authorization Propagation in Agent2Agent Systems</strong> (G. Donno, K. Mehmood and K. Kralevska, <a href="https://arxiv.org/abs/2611.07050">arXiv:2611.07050</a>): compares APS with other multi-hop authorization approaches, citing draft-pidlisnyi-aps-03.</p></div>
-    </li>
-    <li class="rg-cite k-doi">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-17" title="Composable Trust Infrastructure for the Agent Internet"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">17</span><span class="rg-sq-t">Composable Trust Infrastructure for the Agent Internet</span></button>
-      <div class="rg-cite-detail" id="cite-17"><p><strong>Composable Trust Infrastructure for the Agent Internet</strong> (F. Moore, <a href="https://doi.org/10.5281/zenodo.19263547">10.5281/zenodo.19263547</a>): names APS delegation governance as one of four layers.</p></div>
-    </li>
-    <li class="rg-cite k-doi">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-18" title="Verifiable Agent Trust Envelope"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">18</span><span class="rg-sq-t">Verifiable Agent Trust Envelope</span></button>
-      <div class="rg-cite-detail" id="cite-18"><p><strong>Verifiable Agent Trust Envelope</strong> (Poke-nushi, <a href="https://doi.org/10.5281/zenodo.19839769">10.5281/zenodo.19839769</a>): lists APS among its closest adjacent work, with a comparison document.</p></div>
-    </li>
-    <li class="rg-cite k-doi">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-19" title="The Governability Gap in Agentic AI"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">19</span><span class="rg-sq-t">The Governability Gap in Agentic AI</span></button>
-      <div class="rg-cite-detail" id="cite-19"><p><strong>The Governability Gap in Agentic AI</strong> (M. Agnihotri, <a href="https://doi.org/10.5281/zenodo.21376745">10.5281/zenodo.21376745</a>): cites the APS draft for its reversibility scheme.</p></div>
-    </li>
-    <li class="rg-cite k-doi">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-20" title="PDR in Production"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">20</span><span class="rg-sq-t">PDR in Production</span></button>
-      <div class="rg-cite-detail" id="cite-20"><p><strong>PDR in Production</strong>, section 7.6 (<a href="https://doi.org/10.5281/zenodo.19323172">10.5281/zenodo.19323172</a>): references the APS reputation model and verdict separation.</p></div>
-    </li>
-    <li class="rg-cite k-doi">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-21" title="Agent Authority Manifest (AAM)"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">21</span><span class="rg-sq-t">Agent Authority Manifest (AAM)</span></button>
-      <div class="rg-cite-detail" id="cite-21"><p><strong>Agent Authority Manifest (AAM)</strong> (G. Arora, Institute for Technology Stewardship, public consultation draft, November 2026, <a href="https://doi.org/10.5281/zenodo.24104750">10.5281/zenodo.24104750</a>): cites draft-pidlisnyi-aps-04 as the closest related work and says AAM should reuse its restriction mechanics.</p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-22" title="The Linked-Witness Mechanism"><span class="rg-sq-k">Other</span><span class="rg-sq-n">22</span><span class="rg-sq-t">The Linked-Witness Mechanism</span></button>
-      <div class="rg-cite-detail" id="cite-22"><p><strong>The Linked-Witness Mechanism</strong> (P. Le Fol du Taillis, SPOC, preprint, September 2026): cites APS among the passport proposals whose signed envelope pattern it follows. <a href="https://spoc.com/papers/spoc-linked-witness-mechanism.pdf" target="_blank" rel="noopener">spoc-linked-witness-mechanism.pdf</a></p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-23" title="Emilia Protocol"><span class="rg-sq-k">Other</span><span class="rg-sq-n">23</span><span class="rg-sq-t">Emilia Protocol</span></button>
-      <div class="rg-cite-detail" id="cite-23"><p><strong>Emilia Protocol</strong> interoperability survey: records draft-pidlisnyi-aps-03 as one of two of 25 drafts complete on fields. <a href="https://github.com/emiliaprotocol/emilia-protocol" target="_blank" rel="noopener">emilia-protocol</a></p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-24" title="Íñigo Medina"><span class="rg-sq-k">Other</span><span class="rg-sq-n">24</span><span class="rg-sq-t">Íñigo Medina</span></button>
-      <div class="rg-cite-detail" id="cite-24"><p><strong>Íñigo Medina</strong> (Instituto Tramontana, April 2026): catalogued <a href="https://inigomedina.co/library/work/pidlisnyi-governance-medium" target="_blank" rel="noopener">"Governance in the Medium"</a> with a summary and critique.</p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-25" title="Who Authorized This?"><span class="rg-sq-k">Other</span><span class="rg-sq-n">25</span><span class="rg-sq-t">Who Authorized This?</span></button>
-      <div class="rg-cite-detail" id="cite-25"><p><strong>Who Authorized This?</strong> (S. Shilina, Humanode, October 2026): names the Agent Passport System draft of 28 September (draft-pidlisnyi-aps-04) as treating agent identity, principal, delegated authority, policy approval, execution and observed result as distinct things. <a href="https://blog.humanode.io/who-authorized-this/" target="_blank" rel="noopener">blog.humanode.io</a></p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-26" title="The Missing Layer"><span class="rg-sq-k">Other</span><span class="rg-sq-n">26</span><span class="rg-sq-t">The Missing Layer</span></button>
-      <div class="rg-cite-detail" id="cite-26"><p><strong>The Missing Layer: Why Your CBOM Doesn't Know About Your AI Agents</strong> (All Things on Security, August 2026): names the Agent Passport System among the agent identity systems that sign with Ed25519, in an argument that agent signing keys belong in a cryptographic bill of materials for post-quantum migration. <a href="https://allthingsonsecurity.com/posts/2026-08-08-the-missing-layer-why-your-cbom-doesnt-know-about-your-ai-agents/" target="_blank" rel="noopener">allthingsonsecurity.com</a></p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-27" title="SI Passport"><span class="rg-sq-k">Other</span><span class="rg-sq-n">27</span><span class="rg-sq-t">SI Passport</span></button>
-      <div class="rg-cite-detail" id="cite-27"><p><strong>SI Passport</strong> (E. D. H. Wang, SI Organization, Technical Disclosure Commons, October 2026): a defensive publication that lists the Agent Passport System Internet-Draft among known prior art, with its delegation chains, narrowing scopes, cascading revocation and signed receipts. <a href="https://www.tdcommons.org/dpubs_series/12210" target="_blank" rel="noopener">tdcommons.org</a></p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-28" title="The AI Agent Passport: A Fraud-First Identity Architecture"><span class="rg-sq-k">IEEE</span><span class="rg-sq-n">28</span><span class="rg-sq-t">The AI Agent Passport: A Fraud-First Identity Architecture</span></button>
-      <div class="rg-cite-detail" id="cite-28"><p><strong>The AI Agent Passport: A Fraud-First Identity Architecture for Agent-Driven Personal Loan Applications</strong> (K. Gandhi, S. Loi, D. Yadav, N. Sangoi and J. Vamja, 2026 IEEE Conference on Generative AI for Secure Systems, October 2026, <a href="https://doi.org/10.1109/GAISS66401.2026.11779648" target="_blank" rel="noopener">10.1109/GAISS66401.2026.11779648</a>): cites the paper Monotonic Narrowing for Agent Authority as reference 10.</p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-29" title="Agent Resource Protocol (ARP)"><span class="rg-sq-k">Springer</span><span class="rg-sq-n">29</span><span class="rg-sq-t">Agent Resource Protocol (ARP)</span></button>
-      <div class="rg-cite-detail" id="cite-29"><p><strong>Agent Resource Protocol (ARP)</strong> (A. Khanna and A. Mishra, International Conference on Innovative Techniques and Applications of Artificial Intelligence, Lecture Notes in Computer Science, volume 17245, <a href="https://doi.org/10.1007/978-3-032-45236-8_28" target="_blank" rel="noopener">10.1007/978-3-032-45236-8_28</a>): lists draft-pidlisnyi-aps-02 in its references.</p></div>
-    </li>
-    <li class="rg-cite k-web">
-      <button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-30" title="A Session Is Not a Mandate"><span class="rg-sq-k">Springer</span><span class="rg-sq-n">30</span><span class="rg-sq-t">A Session Is Not a Mandate</span></button>
-      <div class="rg-cite-detail" id="cite-30"><p><strong>A Session Is Not a Mandate: Safe Continuation for Agent Authorisation Across Policy Revisions</strong> (S. Aghaee, Security Standardisation Research, 11th International Conference, SSR 2026, Springer, pp. 403 to 426, <a href="https://doi.org/10.1007/978-3-032-47240-3_19" target="_blank" rel="noopener">10.1007/978-3-032-47240-3_19</a>): lists draft-pidlisnyi-aps-03 in its references.</p></div>
-    </li>
+  <div class="rg-head"><h2 id="rg-cites">Cited by other authors</h2><span class="rg-hint">30 works cite or reference this research. Pick one.</span></div>
+  <ul class="rg-legend" aria-label="Legend"><li><i class="k-conf"></i>Conference paper</li><li><i class="k-arxiv"></i>arXiv</li><li><i class="k-ietf"></i>IETF Internet-Draft</li><li><i class="k-doi"></i>Zenodo</li><li><i class="k-web"></i>Other</li></ul>
+  <ol class="rg-mini rg-m10">
+    <li class="rg-cite k-conf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-28" title="The AI Agent Passport: A Fraud-First Identity Architecture for Agent-Driven Personal Loan Applications"><span class="rg-sq-k">IEEE</span><span class="rg-sq-n">01</span><span class="rg-sq-t">The AI Agent Passport: A Fraud-First Identity Architecture</span></button><div class="rg-cite-detail" id="cite-28"><p><strong>The AI Agent Passport: A Fraud-First Identity Architecture for Agent-Driven Personal Loan Applications</strong> (K. Gandhi, S. Loi, D. Yadav, N. Sangoi and J. Vamja, 2026 IEEE Conference on Generative AI for Secure Systems, October 2026, <a href="https://doi.org/10.1109/GAISS66401.2026.11779648" target="_blank" rel="noopener">10.1109/GAISS66401.2026.11779648</a>): cites the paper Monotonic Narrowing for Agent Authority as reference 10.</p></div></li>
+    <li class="rg-cite k-conf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-29" title="Agent Resource Protocol (ARP)"><span class="rg-sq-k">Springer</span><span class="rg-sq-n">02</span><span class="rg-sq-t">Agent Resource Protocol (ARP)</span></button><div class="rg-cite-detail" id="cite-29"><p><strong>Agent Resource Protocol (ARP)</strong> (A. Khanna and A. Mishra, International Conference on Innovative Techniques and Applications of Artificial Intelligence, Lecture Notes in Computer Science, volume 17245, <a href="https://doi.org/10.1007/978-3-032-45236-8_28" target="_blank" rel="noopener">10.1007/978-3-032-45236-8_28</a>): lists draft-pidlisnyi-aps-02 in its references.</p></div></li>
+    <li class="rg-cite k-conf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-30" title="A Session Is Not a Mandate: Safe Continuation for Agent Authorisation Across Policy Revisions"><span class="rg-sq-k">Springer</span><span class="rg-sq-n">03</span><span class="rg-sq-t">A Session Is Not a Mandate</span></button><div class="rg-cite-detail" id="cite-30"><p><strong>A Session Is Not a Mandate: Safe Continuation for Agent Authorisation Across Policy Revisions</strong> (S. Aghaee, Security Standardisation Research, 11th International Conference, SSR 2026, Springer, pp. 403 to 426, <a href="https://doi.org/10.1007/978-3-032-47240-3_19" target="_blank" rel="noopener">10.1007/978-3-032-47240-3_19</a>): lists draft-pidlisnyi-aps-03 in its references.</p></div></li>
+    <li class="rg-cite k-arxiv"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-15" title="VERA: Authority-Preserving Edge Revocation"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">04</span><span class="rg-sq-t">VERA: Authority-Preserving Edge Revocation</span></button><div class="rg-cite-detail" id="cite-15"><p><strong>VERA: Authority-Preserving Edge Revocation</strong> (L. Liu, H. Yu and X. Jiang, <a href="https://arxiv.org/abs/2608.30091">arXiv:2608.30091</a>): uses APS as a baseline and reports that its subtree cascade over-revokes agents with a second authorizing parent.</p></div></li>
+    <li class="rg-cite k-arxiv"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-16" title="Authorization Propagation in Agent2Agent Systems"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">05</span><span class="rg-sq-t">Authorization Propagation in Agent2Agent Systems</span></button><div class="rg-cite-detail" id="cite-16"><p><strong>Authorization Propagation in Agent2Agent Systems</strong> (G. Donno, K. Mehmood and K. Kralevska, <a href="https://arxiv.org/abs/2611.07050">arXiv:2611.07050</a>): compares APS with other multi-hop authorization approaches, citing draft-pidlisnyi-aps-03.</p></div></li>
+    <li class="rg-cite k-arxiv"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-13" title="The Civilization Framework"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">06</span><span class="rg-sq-t">The Civilization Framework</span></button><div class="rg-cite-detail" id="cite-13"><p><strong>The Civilization Framework</strong> (G. Liu, <a href="https://arxiv.org/abs/2609.03425">arXiv:2609.03425</a>): cites draft-pidlisnyi-aps-03 for authority attenuation.</p></div></li>
+    <li class="rg-cite k-arxiv"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-14" title="Revocation Is Not Complete at Receipt"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">07</span><span class="rg-sq-t">Revocation Is Not Complete at Receipt</span></button><div class="rg-cite-detail" id="cite-14"><p><strong>Revocation Is Not Complete at Receipt</strong> (L. Liu, H. Yu and D. Zhang, <a href="https://arxiv.org/abs/2610.15991">arXiv:2610.15991</a>): cites draft-pidlisnyi-aps-02 in related work.</p></div></li>
+    <li class="rg-cite k-arxiv"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-12" title="Notarized Agents"><span class="rg-sq-k">arXiv</span><span class="rg-sq-n">08</span><span class="rg-sq-t">Notarized Agents</span></button><div class="rg-cite-detail" id="cite-12"><p><strong>Notarized Agents</strong> (J. Figuera, <a href="https://arxiv.org/abs/2606.04193">arXiv:2606.04193</a>): references APS.</p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-01" title="The rttp and iqa URI Schemes"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">09</span><span class="rg-sq-t">The rttp and iqa URI Schemes</span></button><div class="rg-cite-detail" id="cite-01"><p><strong>The rttp and iqa URI Schemes</strong> (S. Li, IETF Internet-Draft, October 2026): cites draft-pidlisnyi-aps-04 as a normative reference. <a href="https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/" target="_blank" rel="noopener">draft-li-rttp-iqa-addressing</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-06" title="Agent Execution Evidence: A SCITT Profile"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">10</span><span class="rg-sq-t">Agent Execution Evidence: A SCITT Profile</span></button><div class="rg-cite-detail" id="cite-06"><p><strong>Agent Execution Evidence: A SCITT Profile</strong> (S. Thaha and S. Shamsudeen, IETF Internet-Draft, October 2026): cites draft-pidlisnyi-aps-04 and says the profile could serve as its evidence layer. <a href="https://datatracker.ietf.org/doc/draft-thaha-scitt-agent-execution-evidence/" target="_blank" rel="noopener">draft-thaha-scitt-agent-execution-evidence</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-08" title="An External Verifier Contract for Agent Authorization Decisions"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">11</span><span class="rg-sq-t">An External Verifier Contract for Agent Authorization Decisions</span></button><div class="rg-cite-detail" id="cite-08"><p><strong>An External Verifier Contract for Agent Authorization Decisions</strong> (V. P. Kondoju, Bolyra, IETF Internet-Draft, September 2026): cites draft-pidlisnyi-aps-03 and describes wrapping an APS decision engine as a verifier. <a href="https://datatracker.ietf.org/doc/draft-kondoju-evc/" target="_blank" rel="noopener">draft-kondoju-evc</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-10" title="Verification Lease"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">12</span><span class="rg-sq-t">Verification Lease</span></button><div class="rg-cite-detail" id="cite-10"><p><strong>Verification Lease: Renewing an AI Agent's Authority Only with Fresh Evidence of Correct Work</strong> (F. Marinoni Moretto, IETF Internet-Draft, December 2026). The original -00 cited APS for rechecking authority when approvals are consumed. The -01 updates the reference to draft-pidlisnyi-aps-06, adds a reference to Section 19.2.7 and acknowledges Tymofii Pidlisnyi's review of the previous version. <a href="https://datatracker.ietf.org/doc/html/draft-marinonimoretto-verification-lease-01" target="_blank" rel="noopener">draft-marinonimoretto-verification-lease-01</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-11" title="Signed Authorization-Evidence Records for AI Agent Actions"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">13</span><span class="rg-sq-t">Signed Authorization-Evidence Records for AI Agent Actions</span></button><div class="rg-cite-detail" id="cite-11"><p><strong>Signed Authorization-Evidence Records for AI Agent Actions Using WIMSE Workload Identity</strong> (C. Munoz, Keel API, IETF Internet-Draft, November 2026): cites draft-pidlisnyi-aps-04 as linking action intent, policy decision and result. <a href="https://datatracker.ietf.org/doc/html/draft-munoz-wimse-authorization-evidence-02" target="_blank" rel="noopener">draft-munoz-wimse-authorization-evidence-02</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-07" title="Authoritative Resolution of Persistent Digital Agent Identities"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">14</span><span class="rg-sq-t">Authoritative Resolution of Persistent Digital Agent Identities</span></button><div class="rg-cite-detail" id="cite-07"><p><strong>Authoritative Resolution of Persistent Digital Agent Identities</strong> (E. Tănase, AIDAXIA, IETF Internet-Draft): cites draft-pidlisnyi-aps-04 in its sections on delegator authority and unresolved verification, and in related work. <a href="https://datatracker.ietf.org/doc/draft-tanase-ain-authoritative-resolution/" target="_blank" rel="noopener">draft-tanase-ain-authoritative-resolution</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-05" title="Canonical Payload Binding"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">15</span><span class="rg-sq-t">Canonical Payload Binding</span></button><div class="rg-cite-detail" id="cite-05"><p><strong>Canonical Payload Binding</strong> (S. Mih and A. Sokolov, IETF Internet-Draft): credits Tymofii Pidlisnyi (Agent Passport System) as a contributor for the action reference pattern. <a href="https://datatracker.ietf.org/doc/draft-mih-sokolov-scitt-payload-binding/" target="_blank" rel="noopener">draft-mih-sokolov-scitt-payload-binding</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-03" title="Action Reference"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">16</span><span class="rg-sq-t">Action Reference</span></button><div class="rg-cite-detail" id="cite-03"><p><strong>Action Reference</strong> (P. Etcheverry and K. Ives, IETF Internet-Draft, October 2026): lists the APS SDK's external action-ref helper as an implementation, covering that helper only. <a href="https://datatracker.ietf.org/doc/draft-etcheverry-action-ref/" target="_blank" rel="noopener">draft-etcheverry-action-ref</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-02" title="Agent Delegation Receipts"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">17</span><span class="rg-sq-t">Agent Delegation Receipts</span></button><div class="rg-cite-detail" id="cite-02"><p><strong>Agent Delegation Receipts</strong> (R. Nelson, IETF Internet-Draft, October 2026): references Action Receipts v1.1 and disclaims verified wire-format interoperability with it. <a href="https://datatracker.ietf.org/doc/draft-nelson-agent-delegation-receipts/" target="_blank" rel="noopener">draft-nelson-agent-delegation-receipts</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-09" title="Witness Answers"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">18</span><span class="rg-sq-t">Witness Answers</span></button><div class="rg-cite-detail" id="cite-09"><p><strong>Witness Answers</strong> (T. Oga, IETF Internet-Draft, November 2026): cites the APS draft for stating what a verified record does and does not show. By a collaborator, not counted as independent. <a href="https://datatracker.ietf.org/doc/draft-oga-audit-witness-answer/" target="_blank" rel="noopener">draft-oga-audit-witness-answer</a></p></div></li>
+    <li class="rg-cite k-ietf"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-04" title="MUSUBI Settlement"><span class="rg-sq-k">IETF</span><span class="rg-sq-n">19</span><span class="rg-sq-t">MUSUBI Settlement</span></button><div class="rg-cite-detail" id="cite-04"><p><strong>MUSUBI Settlement</strong> (T. Oga, IETF Internet-Draft, October 2026): lists the APS settle core checker as an implementation by others, not counted as independent. <a href="https://datatracker.ietf.org/doc/draft-oga-musubi-settlement/" target="_blank" rel="noopener">draft-oga-musubi-settlement</a></p></div></li>
+    <li class="rg-cite k-doi"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-21" title="Agent Authority Manifest (AAM)"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">20</span><span class="rg-sq-t">Agent Authority Manifest (AAM)</span></button><div class="rg-cite-detail" id="cite-21"><p><strong>Agent Authority Manifest (AAM)</strong> (G. Arora, Institute for Technology Stewardship, public consultation draft, November 2026, <a href="https://doi.org/10.5281/zenodo.24104750">10.5281/zenodo.24104750</a>): cites draft-pidlisnyi-aps-04 as the closest related work and says AAM should reuse its restriction mechanics.</p></div></li>
+    <li class="rg-cite k-doi"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-17" title="Composable Trust Infrastructure for the Agent Internet"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">21</span><span class="rg-sq-t">Composable Trust Infrastructure for the Agent Internet</span></button><div class="rg-cite-detail" id="cite-17"><p><strong>Composable Trust Infrastructure for the Agent Internet</strong> (F. Moore, <a href="https://doi.org/10.5281/zenodo.19263547">10.5281/zenodo.19263547</a>): names APS delegation governance as one of four layers.</p></div></li>
+    <li class="rg-cite k-doi"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-18" title="Verifiable Agent Trust Envelope"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">22</span><span class="rg-sq-t">Verifiable Agent Trust Envelope</span></button><div class="rg-cite-detail" id="cite-18"><p><strong>Verifiable Agent Trust Envelope</strong> (Poke-nushi, <a href="https://doi.org/10.5281/zenodo.19839769">10.5281/zenodo.19839769</a>): lists APS among its closest adjacent work, with a comparison document.</p></div></li>
+    <li class="rg-cite k-doi"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-19" title="The Governability Gap in Agentic AI"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">23</span><span class="rg-sq-t">The Governability Gap in Agentic AI</span></button><div class="rg-cite-detail" id="cite-19"><p><strong>The Governability Gap in Agentic AI</strong> (M. Agnihotri, <a href="https://doi.org/10.5281/zenodo.21376745">10.5281/zenodo.21376745</a>): cites the APS draft for its reversibility scheme.</p></div></li>
+    <li class="rg-cite k-doi"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-20" title="PDR in Production, section 7.6"><span class="rg-sq-k">Zenodo</span><span class="rg-sq-n">24</span><span class="rg-sq-t">PDR in Production</span></button><div class="rg-cite-detail" id="cite-20"><p><strong>PDR in Production</strong>, section 7.6 (<a href="https://doi.org/10.5281/zenodo.19323172">10.5281/zenodo.19323172</a>): references the APS reputation model and verdict separation.</p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-25" title="Who Authorized This?"><span class="rg-sq-k">Humanode</span><span class="rg-sq-n">25</span><span class="rg-sq-t">Who Authorized This?</span></button><div class="rg-cite-detail" id="cite-25"><p><strong>Who Authorized This?</strong> (S. Shilina, Humanode, October 2026): names the Agent Passport System draft of 28 September (draft-pidlisnyi-aps-04) as treating agent identity, principal, delegated authority, policy approval, execution and observed result as distinct things. <a href="https://blog.humanode.io/who-authorized-this/" target="_blank" rel="noopener">blog.humanode.io</a></p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-22" title="The Linked-Witness Mechanism"><span class="rg-sq-k">SPOC</span><span class="rg-sq-n">26</span><span class="rg-sq-t">The Linked-Witness Mechanism</span></button><div class="rg-cite-detail" id="cite-22"><p><strong>The Linked-Witness Mechanism</strong> (P. Le Fol du Taillis, SPOC, preprint, September 2026): cites APS among the passport proposals whose signed envelope pattern it follows. <a href="https://spoc.com/papers/spoc-linked-witness-mechanism.pdf" target="_blank" rel="noopener">spoc-linked-witness-mechanism.pdf</a></p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-23" title="Emilia Protocol interoperability survey"><span class="rg-sq-k">Emilia</span><span class="rg-sq-n">27</span><span class="rg-sq-t">Emilia Protocol</span></button><div class="rg-cite-detail" id="cite-23"><p><strong>Emilia Protocol</strong> interoperability survey: records draft-pidlisnyi-aps-03 as one of two of 25 drafts complete on fields. <a href="https://github.com/emiliaprotocol/emilia-protocol" target="_blank" rel="noopener">emilia-protocol</a></p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-27" title="SI Passport"><span class="rg-sq-k">TDCommons</span><span class="rg-sq-n">28</span><span class="rg-sq-t">SI Passport</span></button><div class="rg-cite-detail" id="cite-27"><p><strong>SI Passport</strong> (E. D. H. Wang, SI Organization, Technical Disclosure Commons, October 2026): a defensive publication that lists the Agent Passport System Internet-Draft among known prior art, with its delegation chains, narrowing scopes, cascading revocation and signed receipts. <a href="https://www.tdcommons.org/dpubs_series/12210" target="_blank" rel="noopener">tdcommons.org</a></p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-26" title="The Missing Layer: Why Your CBOM Doesn&#x27;t Know About Your AI Agents"><span class="rg-sq-k">Article</span><span class="rg-sq-n">29</span><span class="rg-sq-t">The Missing Layer</span></button><div class="rg-cite-detail" id="cite-26"><p><strong>The Missing Layer: Why Your CBOM Doesn't Know About Your AI Agents</strong> (All Things on Security, August 2026): names the Agent Passport System among the agent identity systems that sign with Ed25519, in an argument that agent signing keys belong in a cryptographic bill of materials for post-quantum migration. <a href="https://allthingsonsecurity.com/posts/2026-08-08-the-missing-layer-why-your-cbom-doesnt-know-about-your-ai-agents/" target="_blank" rel="noopener">allthingsonsecurity.com</a></p></div></li>
+    <li class="rg-cite k-web"><button class="rg-sq" type="button" aria-expanded="false" aria-controls="cite-24" title="Governance in the Medium, catalogue entry"><span class="rg-sq-k">Tramontana</span><span class="rg-sq-n">30</span><span class="rg-sq-t">Íñigo Medina</span></button><div class="rg-cite-detail" id="cite-24"><p><strong>Íñigo Medina</strong> (Instituto Tramontana, April 2026): catalogued <a href="https://inigomedina.co/library/work/pidlisnyi-governance-medium" target="_blank" rel="noopener">"Governance in the Medium"</a> with a summary and critique.</p></div></li>
   </ol>
   <div class="rg-panel" id="rg-panel" aria-live="polite"></div>
 </section>
