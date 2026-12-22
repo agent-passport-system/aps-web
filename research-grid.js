@@ -205,6 +205,58 @@
     })
   })
 
+  // ---------- both OWASP cards: draw while visible, one still frame for reduced motion ----------
+  function play(cv, draw, still) {
+    if (reduce) { draw(still); return }
+    var t0 = null, last = 0, seen = !('IntersectionObserver' in window)
+    if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting }, { rootMargin: '80px' }).observe(cv)
+    draw(0)
+    requestAnimationFrame(function tick(ms) {
+      if (t0 === null) t0 = ms
+      if (seen && ms - last > 60) { last = ms; draw((ms - t0) / 1000) }
+      requestAnimationFrame(tick)
+    })
+  }
+
+  // ---------- OWASP Agentic Skills card: a gate checks each skill file before the agent runs it ----------
+  ;(function () {
+    var cv = document.getElementById('rg-skills')
+    if (!cv) return
+    var g = cv.getContext('2d'), GATE = 38, LANES = [5, 22, 39]
+    function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h) }
+    function file(x, y, bad) {
+      var c = bad ? C.red : C.white, k = bad ? C.white : C.bg
+      rect(x, y, 8, 13, c); rect(x + 8, y + 3, 3, 10, c); rect(x + 8, y, 3, 3, bad ? '#8E1F2B' : C.light)
+      rect(x + 2, y + 4, 5, 1, k); rect(x + 2, y + 7, 7, 1, k); rect(x + 2, y + 10, 4, 1, k)
+    }
+    function draw(t) {
+      var D = 1.7, now = Math.floor(t / D), stop = false, pass = false
+      rect(0, 0, 55, 66, '#0B2A7A')
+      for (var x = 0; x < 55; x += 4) rect(x, 3 + (x * 7) % 31, 1, 1, '#12389A')
+      for (var n = now - 1; n <= now; n++) {
+        if (n < 0) continue
+        var f = (t - n * D) / D, bad = n % 3 === 1, lane = LANES[(n * 2) % 3], y = -14 + f * 44
+        if (bad) {
+          if (y + 13 > GATE) { stop = f < 1.6; y = GATE - 13; if (f > 1.6 && Math.floor(f * 14) % 2) continue }
+        } else if (y > GATE - 13 && y < GATE + 4) pass = true
+        if (!bad && y > GATE + 2) continue
+        file(lane, y, bad)
+      }
+      // what passes the gate is hidden behind the agent below
+      rect(0, GATE + 4, 55, 24, '#0B2A7A')
+      rect(1, GATE, 53, 3, stop ? C.red : C.yel); rect(1, GATE + 3, 53, 1, C.deep)
+      rect(1, GATE - 3, 2, 9, stop ? C.red : C.yel); rect(52, GATE - 3, 2, 9, stop ? C.red : C.yel)
+      // the agent
+      rect(27, 45, 1, 3, C.light); rect(26, 44, 3, 1, C.yel)
+      rect(17, 48, 21, 14, C.light); rect(18, 49, 19, 12, C.pale)
+      rect(14, 52, 3, 6, C.light); rect(38, 52, 3, 6, C.light)
+      var blink = Math.floor(t * 2) % 9 === 4
+      rect(21, blink ? 54 : 52, 4, blink ? 1 : 4, C.deep); rect(30, blink ? 54 : 52, 4, blink ? 1 : 4, C.deep)
+      rect(24, 58, 7, 1, pass ? C.bg : C.deep); if (pass) rect(23, 57, 1, 1, C.bg), rect(31, 57, 1, 1, C.bg)
+    }
+    play(cv, draw, 1.7 * 2.3)
+  })()
+
   // ---------- OWASP AIVSS card: a wasp points at one cell of the lookup table ----------
   ;(function () {
     var cv = document.getElementById('rg-aivss')
@@ -256,14 +308,6 @@
       if (f > 0.27 && f < 0.42) { var len = Math.round(((f - 0.27) / 0.09) * (rowY(now[0]) - 20)); for (var y = 0; y < Math.min(len, rowY(now[0]) - 20); y += 2) px(cx, 20 + y, C.yel) }
       for (var yy = 0; yy < spr.length; yy++) for (var xx = 0; xx < 8; xx++) { var k2 = INK[spr[yy][xx]]; if (k2) { px(cx - 7 + xx, top + yy, k2); px(cx + 7 - xx, top + yy, k2) } }
     }
-    if (reduce) { draw(3.4 * 0.7); return }
-    var t0 = null, last = 0, seen = !('IntersectionObserver' in window)
-    if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting }, { rootMargin: '80px' }).observe(cv)
-    draw(0)
-    requestAnimationFrame(function tick(ms) {
-      if (t0 === null) t0 = ms
-      if (seen && ms - last > 60) { last = ms; draw((ms - t0) / 1000) }
-      requestAnimationFrame(tick)
-    })
+    play(cv, draw, 3.4 * 0.7)
   })()
 })()

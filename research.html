@@ -214,10 +214,16 @@ html[data-theme="bright"]:has(main.page) .page-hero .dek{max-width:none}
 .rg-chips{list-style:none; margin:0 0 22px; padding:0; display:flex; flex-wrap:wrap; gap:10px}
 .rg-wrap .rg-chips li{margin:0; padding:6px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; background:#fff; color:var(--rg-blue); border:2px solid #fff; border-radius:2px}
 .rg-wrap .rg-chips li.is-key{background:var(--rg-yel); border-color:var(--rg-yel); color:var(--rg-deep,#0745d9)}
-.rg-feature + .rg-feature{margin-top:30px}
-.rg-feature-viz{align-content:center; gap:22px; padding:28px 24px}
-.rg-feature-viz img{max-width:150px}
-.rg-feature-viz canvas{display:block; width:100%; max-width:220px; height:auto; image-rendering:pixelated}
+.rg-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px}
+.rg-pair .rg-feature{grid-template-columns:1fr; grid-template-rows:auto 1fr}
+.rg-pair .rg-feature-body{display:flex; flex-direction:column; align-items:flex-start; padding:20px 26px 24px}
+.rg-wrap .rg-pair .rg-feature-body p{margin-bottom:12px}
+.rg-pair .rg-chips{margin-bottom:18px}
+.rg-pair .rg-cta{margin-top:auto}
+.rg-feature-viz{grid-template-columns:1fr minmax(0,132px); gap:24px; padding:14px 26px; border-right:0; border-bottom:3px solid var(--rg-yel)}
+.rg-feature-viz img{max-width:150px; justify-self:start}
+.rg-feature-viz canvas{display:block; width:100%; height:auto; image-rendering:pixelated}
+@media (max-width:860px){.rg-pair{grid-template-columns:1fr}}
 .rg-wrap .rg-feature-body p.rg-note{font-size:14px; line-height:1.5; color:#CFE0FF}
 .rg-cta{display:inline-block; padding:11px 18px; font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; background:var(--rg-yel); color:var(--rg-deep,#0745d9); border:3px solid #fff; box-shadow:4px 4px 0 0 #fff}
 .rg-cta:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 0 #fff}
@@ -261,7 +267,7 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
 @media (max-width:620px){.rg-js .rg-tile.is-open .rg-btn{height:auto}}
 </style>
 <script src="/nav.js?v=20260907a" defer></script>
-<script src="/research-grid.js?v=20261221a" defer></script>
+<script src="/research-grid.js?v=20261221c" defer></script>
 <meta name="theme-color" content="#0A5CFF">
 <script src="/gh-stars.js" defer></script>
 <link rel="stylesheet" href="/reading.css?v=20261114j">
@@ -422,30 +428,36 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
 </section>
 <section class="rg" aria-labelledby="rg-contrib">
   <div class="rg-head"><h2 id="rg-contrib">Credited in</h2><span class="rg-hint">Publications by other projects that credit this work.</span></div>
+  <div class="rg-pair">
   <article class="rg-feature">
     <div class="rg-feature-logo rg-feature-viz">
       <img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60">
-      <canvas id="rg-aivss" width="55" height="66" role="img" aria-label="Pixel wasp above the AIVSS lookup table. The CVSS band picks the row, the agentic effect class picks the column. A0 keeps the CVSS score. A1 gives 5.5, 7.5, 8.7 and 9.7. A2 gives 7.1, 8.9, 9.5 and 10.0."></canvas>
+      <canvas id="rg-aivss" width="55" height="66" role="img" aria-label="Pixel wasp above the AIVSS lookup table. The CVSS band picks the row, the agentic effect class picks the column. A0 keeps the CVSS score. A higher CVSS score always stays. A1 gives 5.5, 7.5, 8.7 and 9.7. A2 gives 7.1, 8.9, 9.5 and 10.0."></canvas>
     </div>
     <div class="rg-feature-body">
       <p class="rg-kicker">OWASP specification &middot; December 2026</p>
       <h3>AIVSS v1.0</h3>
-      <p>The OWASP Agentic AI Vulnerability Scoring System lists Tymofii Pidlisnyi (Agent Passport System) among its key contributors. It extends CVSS v4.0 to rate how severe a vulnerability is when it sits in an AI agent.</p>
-      <p class="rg-note">In the picture, the CVSS band (low, medium, high or critical) picks the row and the agentic effect class picks the column. The cell sets the score, unless the CVSS score is already higher. An equals sign keeps the CVSS score.</p>
-      <ul class="rg-chips"><li class="is-key">Key contributor</li><li>CVSS v4.0</li><li>Public review</li></ul>
+      <p>The OWASP Agentic AI Vulnerability Scoring System extends CVSS v4.0 to AI agents. It lists Tymofii Pidlisnyi (Agent Passport System) among its key contributors.</p>
+      <p class="rg-note">The CVSS band picks the row, the agentic effect class picks the column. The lit cell is the lowest score that pair can get.</p>
+      <ul class="rg-chips"><li class="is-key">Key contributor</li><li>CVSS v4.0</li></ul>
       <a class="rg-cta" href="https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf" target="_blank" rel="noopener">Read the specification &#8599;</a>
     </div>
   </article>
   <article class="rg-feature">
-    <div class="rg-feature-logo"><img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60"></div>
+    <div class="rg-feature-logo rg-feature-viz">
+      <img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60">
+      <canvas id="rg-skills" width="55" height="66" role="img" aria-label="Pixel skill files fall toward a gate above an agent. Most pass. A red one is stopped at the gate before it runs."></canvas>
+    </div>
     <div class="rg-feature-body">
       <p class="rg-kicker">OWASP whitepaper</p>
       <h3>Agentic Skills Top 10</h3>
       <p>The OWASP Agentic Skills Top 10 whitepaper lists Tymofii Pidlisnyi (Agent Passport System) among its reviewers and contributors, and credits pull request #45, a denied-before-dispatch example vector for AST09.</p>
+      <p class="rg-note">A gate checks each skill before the agent runs it. The red one is denied before dispatch.</p>
       <ul class="rg-chips"><li class="is-key">Reviewer</li><li class="is-key">Contributor</li><li>PR #45</li><li>AST09</li></ul>
       <a class="rg-cta" href="https://owasp.github.io/www-project-agentic-skills-top-10/assets/publications/ast10-top10-whitepaper-2.pdf" target="_blank" rel="noopener">Read the whitepaper &#8599;</a>
     </div>
   </article>
+  </div>
 </section>
 <section class="rg rg-cites" aria-labelledby="rg-cites">
   <div class="rg-head"><h2 id="rg-cites">Cited and referenced by other authors</h2><span class="rg-hint">30 referenced works.</span></div>
