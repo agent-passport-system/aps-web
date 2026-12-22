@@ -214,6 +214,11 @@ html[data-theme="bright"]:has(main.page) .page-hero .dek{max-width:none}
 .rg-chips{list-style:none; margin:0 0 22px; padding:0; display:flex; flex-wrap:wrap; gap:10px}
 .rg-wrap .rg-chips li{margin:0; padding:6px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; background:#fff; color:var(--rg-blue); border:2px solid #fff; border-radius:2px}
 .rg-wrap .rg-chips li.is-key{background:var(--rg-yel); border-color:var(--rg-yel); color:var(--rg-deep,#0745d9)}
+.rg-feature + .rg-feature{margin-top:30px}
+.rg-feature-viz{align-content:center; gap:22px; padding:28px 24px}
+.rg-feature-viz img{max-width:150px}
+.rg-feature-viz canvas{display:block; width:100%; max-width:220px; height:auto; image-rendering:pixelated}
+.rg-wrap .rg-feature-body p.rg-note{font-size:14px; line-height:1.5; color:#CFE0FF}
 .rg-cta{display:inline-block; padding:11px 18px; font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; background:var(--rg-yel); color:var(--rg-deep,#0745d9); border:3px solid #fff; box-shadow:4px 4px 0 0 #fff}
 .rg-cta:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 0 #fff}
 .rg-duo{display:grid; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -242,6 +247,7 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-legend li{font-size:1
 html[data-theme="bright"]:has(main.page) main .rg-wrap h2{font-size:clamp(30px,3.6vw,46px)!important; line-height:1!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap li strong{color:var(--rg-blue)!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-feature-body p{color:#fff!important}
+html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-feature-body p.rg-note{font-size:14px!important; color:#CFE0FF!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-feature-body p.rg-kicker{font-size:12px!important; color:var(--rg-yel)!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-chips li{font-size:12px!important; color:var(--rg-blue)!important}
 html[data-theme="bright"]:has(main.page) main .rg-wrap .rg-chips li.is-key{color:#0B2A7A!important}
@@ -255,7 +261,7 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
 @media (max-width:620px){.rg-js .rg-tile.is-open .rg-btn{height:auto}}
 </style>
 <script src="/nav.js?v=20260907a" defer></script>
-<script src="/research-grid.js?v=20261031a" defer></script>
+<script src="/research-grid.js?v=20261221a" defer></script>
 <meta name="theme-color" content="#0A5CFF">
 <script src="/gh-stars.js" defer></script>
 <link rel="stylesheet" href="/reading.css?v=20261114j">
@@ -416,6 +422,20 @@ html[data-theme="bright"]:has(main.page) main .rg-wrap a.rg-doi{border-bottom:2p
 </section>
 <section class="rg" aria-labelledby="rg-contrib">
   <div class="rg-head"><h2 id="rg-contrib">Credited in</h2><span class="rg-hint">Publications by other projects that credit this work.</span></div>
+  <article class="rg-feature">
+    <div class="rg-feature-logo rg-feature-viz">
+      <img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60">
+      <canvas id="rg-aivss" width="55" height="66" role="img" aria-label="Pixel wasp above the AIVSS lookup table. The CVSS band picks the row, the agentic effect class picks the column. A0 keeps the CVSS score. A1 gives 5.5, 7.5, 8.7 and 9.7. A2 gives 7.1, 8.9, 9.5 and 10.0."></canvas>
+    </div>
+    <div class="rg-feature-body">
+      <p class="rg-kicker">OWASP specification &middot; December 2026</p>
+      <h3>AIVSS v1.0</h3>
+      <p>The OWASP Agentic AI Vulnerability Scoring System lists Tymofii Pidlisnyi (Agent Passport System) among its key contributors. It extends CVSS v4.0 to rate how severe a vulnerability is when it sits in an AI agent.</p>
+      <p class="rg-note">In the picture, the CVSS band (low, medium, high or critical) picks the row and the agentic effect class picks the column. The cell sets the score, unless the CVSS score is already higher. An equals sign keeps the CVSS score.</p>
+      <ul class="rg-chips"><li class="is-key">Key contributor</li><li>CVSS v4.0</li><li>Public review</li></ul>
+      <a class="rg-cta" href="https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf" target="_blank" rel="noopener">Read the specification &#8599;</a>
+    </div>
+  </article>
   <article class="rg-feature">
     <div class="rg-feature-logo"><img src="assets/logos/owasp-footer.svg" alt="OWASP" width="200" height="60"></div>
     <div class="rg-feature-body">

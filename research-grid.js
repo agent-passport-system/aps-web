@@ -204,4 +204,66 @@
       panel.appendChild(card)
     })
   })
+
+  // ---------- OWASP AIVSS card: a wasp points at one cell of the lookup table ----------
+  ;(function () {
+    var cv = document.getElementById('rg-aivss')
+    if (!cv) return
+    var g = cv.getContext('2d'), NAVY = '#0B2A7A'
+    // glyphs are 3 wide and 5 tall, one octal digit per row
+    var F = { '0': '75557', '1': '26227', '2': '71747', '5': '74717', '7': '71222', '8': '75757', '9': '75717', L: '44447', H: '55755', C: '74447', A: '25755' }
+    var ROWS = [['L', '5.5', '7.1'], ['M', '7.5', '8.9'], ['H', '8.7', '9.5'], ['C', '9.7', '10.0']]
+    var PICKS = [[2, 2], [0, 1], [1, 2], [3, 2], [2, 1], [1, 0]]
+    // left half of the wasp, mirrored around the last column. k outline, y yellow, w wing, e eye
+    var W = [
+      ['..k.....', '...k....', '....k.kk', '.....kek', 'ww...kkk', 'wwwwkkyy', '.wwwwkyy', '..wwkkyy', '...k.kkk', '..k..kyy', '.....kkk', '......yy', '......kk', '.......k', '.......k'],
+      ['..k.....', '...k....', 'ww..k.kk', 'www..kek', '.wwwwkkk', '..wwkkyy', '..wwwkyy', '....kkyy', '...k.kkk', '..k..kyy', '.....kkk', '......yy', '......kk', '.......k', '.......k']
+    ]
+    var INK = { k: C.white, y: C.yel, w: C.light, e: C.red }
+    function px(x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1) }
+    function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h) }
+    function text(s, x, y, c) {
+      for (var i = 0; i < s.length; i++) {
+        if (s[i] === '.') { px(x, y + 4, c); x += 2; continue }
+        for (var r = 0; r < 5; r++) { var b = +F[s[i]][r]; for (var k = 0; k < 3; k++) if (b & (4 >> k)) px(x + k, y + r, c) }
+        x += 4
+      }
+    }
+    function width(s) { var w = 0; for (var i = 0; i < s.length; i++) w += s[i] === '.' ? 2 : 4; return w - 1 }
+    function colX(c) { return 7 + c * 16 }
+    function rowY(r) { return 30 + r * 9 }
+    function draw(t) {
+      var D = 3.4, n = Math.floor(t / D), f = (t % D) / D
+      var now = PICKS[n % PICKS.length], was = PICKS[(n + PICKS.length - 1) % PICKS.length]
+      var go = Math.min(1, f / 0.24); go = go * go * (3 - 2 * go)
+      var hit = f > 0.36, cx = Math.round(lerp(colX(was[1]), colX(now[1]), go)) + 7
+      rect(0, 0, 55, 66, NAVY)
+      for (var c = 0; c < 3; c++) {
+        text('A' + c, colX(c) + 4, 23, c === now[1] && f > 0.24 ? C.yel : C.light)
+        for (var r = 0; r < 4; r++) {
+          var on = hit && r === now[0] && c === now[1], lit = f > 0.24 && r === now[0]
+          rect(colX(c), rowY(r), 15, 8, on ? C.yel : lit ? C.deep : '#12389A')
+          var ink = on ? NAVY : lit ? C.white : C.light
+          if (c === 0) { rect(colX(0) + 5, rowY(r) + 2, 5, 1, ink); rect(colX(0) + 5, rowY(r) + 5, 5, 1, ink) } else { var s = ROWS[r][c]; text(s, colX(c) + Math.floor((15 - width(s)) / 2), rowY(r) + 2, ink) }
+        }
+      }
+      for (var q = 0; q < 4; q++) {
+        var lc = q === now[0] && f > 0.24 ? C.yel : C.light, ly = rowY(q) + 2
+        // M needs five columns, otherwise it reads as H
+        if (q === 1) { rect(0, ly, 1, 5, lc); rect(4, ly, 1, 5, lc); px(1, ly + 1, lc); px(3, ly + 1, lc); px(2, ly + 2, lc) } else text(ROWS[q][0], 1, ly, lc)
+      }
+      var bob = Math.round(Math.sin(t * 3)), top = 3 + bob, spr = W[reduce ? 0 : Math.floor(t * 9) % 2]
+      if (f > 0.27 && f < 0.42) { var len = Math.round(((f - 0.27) / 0.09) * (rowY(now[0]) - 20)); for (var y = 0; y < Math.min(len, rowY(now[0]) - 20); y += 2) px(cx, 20 + y, C.yel) }
+      for (var yy = 0; yy < spr.length; yy++) for (var xx = 0; xx < 8; xx++) { var k2 = INK[spr[yy][xx]]; if (k2) { px(cx - 7 + xx, top + yy, k2); px(cx + 7 - xx, top + yy, k2) } }
+    }
+    if (reduce) { draw(3.4 * 0.7); return }
+    var t0 = null, last = 0, seen = !('IntersectionObserver' in window)
+    if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting }, { rootMargin: '80px' }).observe(cv)
+    draw(0)
+    requestAnimationFrame(function tick(ms) {
+      if (t0 === null) t0 = ms
+      if (seen && ms - last > 60) { last = ms; draw((ms - t0) / 1000) }
+      requestAnimationFrame(tick)
+    })
+  })()
 })()
