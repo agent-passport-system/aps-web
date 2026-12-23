@@ -72,9 +72,9 @@ A `valid` chain is admissible authority at `now`. The verifier does not check th
 
 ### Rules fixed in draft -05
 
-Draft -05 fixed results that -04 left open, and -06 changes none of them. The table above is what 9.0.5 returns. These inputs were run against 9.0.5 to see whether it gives the draft's result:
+Draft -05 fixed results that -04 left open, and -06 changes none of them. The table above is what 9.0.5 returns. These inputs were run against 9.0.7 to see whether it gives the draft's result:
 
-| Rule | Draft | 9.0.5 |
+| Rule | Draft | 9.0.7 |
 | --- | --- | --- |
 | A scope grant is `*`, or non-empty ASCII segments without `:` or `*` joined by `:`, optionally ending in `:*`. `a::b`, `a:` and `:a` are invalid | Section 4.2 | The issuer refuses each one, and the verifier reports a signed record carrying one `invalid` with `NONCANONICAL_VALUE` |
 | Agent and issuer identifiers compare by their UTF-8 bytes, so `did:example:AGENT` is not `did:example:agent` | Section 4.3 | `invalid` with `CHAIN_CONTINUITY` at the child |
@@ -87,7 +87,7 @@ The program is `draft-rules.mjs` in `docs-src/examples/governed-action/`, and it
 
 ### Example
 
-This program issues a root with depth 1, narrows it for a sub-agent, has the issuer refuse a wider child, verifies the chain, then revokes the root. It is `chain.mjs` in `docs-src/examples/governed-action/`, run with Node.js against 9.0.5:
+This program issues a root with depth 1, narrows it for a sub-agent, has the issuer refuse a wider child, verifies the chain, then revokes the root. It is `chain.mjs` in `docs-src/examples/governed-action/`, run with Node.js against 9.0.7:
 
 ```js
 // Copyright (c) 2026 Tymofii Pidlisnyi
@@ -233,7 +233,7 @@ The released ledger provides accounting primitives rather than a conforming enfo
 
 ### Verification evidence
 
-`ledger-rules.mjs` in `docs-src/examples/governed-action/` makes these calls against 9.0.5 with Node.js. Its output, which is also `expected-ledger-rules.txt`:
+`ledger-rules.mjs` in `docs-src/examples/governed-action/` makes these calls against 9.0.7 with Node.js. Its output, which is also `expected-ledger-rules.txt`:
 
 ```text
 reserve 3: {"ok":true,"code":"RESERVED","state":"reserved"}

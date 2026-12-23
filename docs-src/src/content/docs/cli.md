@@ -37,7 +37,7 @@ npx agent-passport work --scope web_search --summary Searched
 npx agent-passport audit --floor node_modules/agent-passport-system/values/floor.yaml
 ```
 
-The program `run.mjs` in [`docs-src/examples/cli-verify/`](https://github.com/agent-passport-system/aps-web/tree/main/docs-src/examples/cli-verify) runs these commands with agent-passport-system 9.0.5 in a fresh directory. Every one exits 0 except the second `work`, which exits 1 because no stored delegation covers `web_search`:
+The program `run.mjs` in [`docs-src/examples/cli-verify/`](https://github.com/agent-passport-system/aps-web/tree/main/docs-src/examples/cli-verify) runs these commands with agent-passport-system 9.0.7 in a fresh directory. Every one exits 0 except the second `work`, which exits 1 because no stored delegation covers `web_search`:
 
 ```text
 $ npx agent-passport work --scope web_search --summary Searched
