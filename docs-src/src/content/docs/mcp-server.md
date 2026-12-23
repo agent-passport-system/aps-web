@@ -16,6 +16,10 @@ npm install agent-passport-system-mcp@8.1.4
 npx agent-passport-system-mcp setup
 ```
 
+A new install brings `agent-passport-system` 8.2.6, which has the fixes for [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996) and [GHSA-52cg-rhgf-f5m9](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-52cg-rhgf-f5m9). If you installed the server earlier, run `npm ls agent-passport-system` and update if it shows an older version.
+
+The tools `create_approval_request` and `add_approval_signature` still use the earlier signature format, which [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq) covers. 10.0.0 doesn't count those signatures. If your application checks approvals with 10.0.0, create and sign them with the SDK.
+
 `setup` adds an `agent-passport` entry to the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards.
 
 ## Manual config
