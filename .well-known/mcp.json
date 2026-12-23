@@ -16,7 +16,7 @@
   "sdk": {
     "npm": "agent-passport-system",
     "pypi": "agent-passport-system",
-    "version": "9.0.5",
+    "version": "10.0.0",
     "modules": 107,
     "tests": 6289,
     "python_version": "5.0.1",
