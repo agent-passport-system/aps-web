@@ -2,11 +2,11 @@
 
 > Enforcement and accountability layer for AI agents. Bring your own identity. We govern what it can do.
 
-Updated 2026-12-13 · SDK 9.0.5 · MCP 8.1.3 (154 tools) · Python 5.0.1 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 9 papers · © 2026 Tymofii Pidlisnyi
+Updated 2026-12-23 · SDK 10.0.0 · MCP 8.1.4 (154 tools) · Python 5.0.1 · Rust 0.3.2 · Go v0.7.0 · License Apache-2.0 · 9 papers · © 2026 Tymofii Pidlisnyi
 
 APS adds signed authority and evidence on top of whatever identity an agent already has. Accepts did:key, did:web, SPIFFE SVID, OAuth, and native did:aps. A decision is enforced only where the code that obeys it is the only path to the resource. Authority can only decrease at each transfer point.
 
-The SDK has two entry points. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format, and three of them (commercePreflight, revokeDelegation, cascadeRevoke) throw a migration error in 9.0.5. The root import `agent-passport-system` carries the full released surface, including the released AuthorityDelegationV1, AuthorityRevocationV1 and ReceiptV1 functions. New integrations import from the root.
+The SDK has two entry points. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format, and three of them (commercePreflight, revokeDelegation, cascadeRevoke) throw a migration error in 10.0.0. The root import `agent-passport-system` carries the full released surface, including the released AuthorityDelegationV1, AuthorityRevocationV1 and ReceiptV1 functions. New integrations import from the root.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ The SDK has two entry points. `agent-passport-system/core` is a curated set of 2
 - [Documentation](https://agent-passport.org/docs/): install, quickstart, receipts, gateway, MCP server, CLI and API reference, specifications, with samples tested against the agent-passport-system version each page names
 - [Source on GitHub](https://github.com/agent-passport-system/agent-passport-system): the main repository, with related repositories under [@agent-passport-system](https://github.com/agent-passport-system) and [@aeoess](https://github.com/aeoess)
 
-MCP server (agent-passport-system-mcp 8.1.3): 154 tools over stdio. It supports MCP 2026-07-28 and 2025-era clients through era negotiation. The remote server README at commit b0cfb7f says the hosted endpoint at mcp.aeoess.com is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
+MCP server (agent-passport-system-mcp 8.1.4): 154 tools over stdio. It supports MCP 2026-07-28 and 2025-era clients through era negotiation. The remote server README at commit b0cfb7f says the hosted endpoint at mcp.aeoess.com is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
 
 ## Documentation
 

@@ -5,18 +5,18 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
-| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 9.0.5 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@9.0.5` |
+| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.0 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.0` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.1 | Python 3.10 or later | `pip install agent-passport-system==5.0.1` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
-| [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.3 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.3` |
+| [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.4 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.4` |
 
 The four SDKs do different jobs. TypeScript and Python issue and verify the current `AuthorityDelegationV1` record and its revocation record. The Rust crate only verifies, it creates no artifacts. The Go module signs and verifies its own chain shape. Check that the SDK you pick can produce or verify the artifact your peer sends before you build on it. [Languages and artifacts](/docs/languages/) has the table by artifact and operation.
 
 ## TypeScript
 
 ```bash
-npm install agent-passport-system@9.0.5
+npm install agent-passport-system@10.0.0
 ```
 
 The package is ES modules only. Your project needs `"type": "module"` in its `package.json`, or `.mjs` files. A CommonJS `require('agent-passport-system')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
@@ -32,22 +32,39 @@ console.log(pkg.version, typeof issueAuthorityDelegation)
 
 ```text
 $ node smoke.mjs
-9.0.5 function
+10.0.0 function
 ```
+
+### Upgrading to 10.0.0
+
+10.0.0 changes how approvals are signed and checked. The grants, receipts and revocation records in these docs work the same way.
+
+If your code uses approval policies, change it before you upgrade:
+
+- `createApprovalRequest`, `addApprovalSignature` and `evaluateApprovalRequest` take the policy and the complete action. The arguments of earlier releases don't work.
+- `ApprovalPolicy` has a required `revision`.
+- Approval signatures made in the earlier format aren't counted, so collect them again.
+- One key counts once in a policy, even if it is listed in several classes.
+
+Review approval decisions made with an earlier release, because it could report an approval that nobody authorized had given.
+
+The [migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/MIGRATION.md) has the details.
+
+Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.0.0 yet, 9.0.7, 8.2.6, 7.2.2 and 6.0.2 contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
 
 ### Package name and binary name
 
 The npm package is `agent-passport-system`. The command line tool it installs is called `agent-passport`. Inside a project that has the package installed, `npx agent-passport <command>` runs it. In a directory without the package, `npx agent-passport` asks npm for a different package named `agent-passport`. Name the package explicitly instead:
 
 ```bash
-npm exec --package=agent-passport-system@9.0.5 -- agent-passport help
+npm exec --package=agent-passport-system@10.0.0 -- agent-passport help
 ```
 
 See the [CLI reference](/docs/cli/).
 
 ### Two import paths
 
-The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 9.0.5. New integrations import from the root.
+The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 10.0.0. New integrations import from the root.
 
 ## Python
 
@@ -173,11 +190,11 @@ This command was not run for this page.
 The local server runs over stdio on your machine:
 
 ```bash
-npm install agent-passport-system-mcp@8.1.3
+npm install agent-passport-system-mcp@8.1.4
 npx agent-passport-system-mcp setup
 ```
 
-For this page 8.1.3 was installed on Node.js 24.11.1 and started over stdio with a temporary home directory. It answered `initialize` as `agent-passport-mcp` 8.1.3 and listed 154 tools. `setup` itself was not run. `setup` writes an `agent-passport` entry into the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards. See [MCP server](/docs/mcp-server/) for manual configuration and for what the server reads, writes and contacts.
+For this page 8.1.4 was installed on Node.js 24.11.1 and started over stdio with a temporary home directory. It answered `initialize` as `agent-passport-mcp` 8.1.4 and listed 154 tools. `setup` itself was not run. `setup` writes an `agent-passport` entry into the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards. See [MCP server](/docs/mcp-server/) for manual configuration and for what the server reads, writes and contacts.
 
 ### Hosted endpoint
 

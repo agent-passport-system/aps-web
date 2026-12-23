@@ -7,6 +7,10 @@ Compatibility material. This page uses the social contract API, which produces t
 
 Both programs below were typechecked against the 8.1.1 declarations and run with Node.js. Their output is printed under each one.
 
+:::caution[8.1.1 has known vulnerabilities]
+Don't use 8.1.1 in a real application. It is affected by published advisories on approval signatures, including [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). This page keeps it because the programs and their output were recorded with that version. The current release is 10.0.0. In the 8.x line, 8.2.6 fixes that advisory. The programs haven't been rerun on either.
+:::
+
 ## The compatibility formats
 
 | Format | Produced by | Canonical form | Verified by | Revocation in 8.1.1 |
