@@ -3,7 +3,7 @@ title: Authority and revocation
 description: The AuthorityDelegationV1 wire record, its seven facets and how a child narrows them, chain verification and its four results, cumulative spend, and AuthorityRevocationV1.
 ---
 
-This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-06` section 4 and as implemented by `agent-passport-system` 9.0.5 and the Python SDK 5.0.1. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
+This page describes `AuthorityDelegationV1` as specified in `draft-pidlisnyi-aps-06` section 4 and as implemented by `agent-passport-system` 10.0.0 and the Python SDK 5.0.1. Every function named here is a root export of the npm package. None is in `agent-passport-system/core`.
 
 Where the draft and the released packages can differ, the page keeps three things apart. Specification is what the draft requires. Implementation status is what the released packages do. Verification evidence is the program, version or source reading that shows it, and who ran it.
 
@@ -59,7 +59,7 @@ Python 5.0.1 has the same two functions in `agent_passport.v2.authority_delegati
 
 The checks run phase by phase over the whole chain, in this order: closed schema and canonical values, `delegation_id`, key resolution and signature, duplicate identifiers, root trust, parent links, issuer to subject continuity, child issuance time, the seven facet comparisons, current validity, and revocation of every member. The first phase in which any member fails decides the result, at the lowest failing index.
 
-| Result | When | Example codes in 9.0.5 |
+| Result | When | Example codes in 10.0.0 |
 | --- | --- | --- |
 | `valid` | Every check passed | none |
 | `invalid` | A cryptographic, structural, attenuation, time or revocation failure, or a root the trust policy rejects | `SIGNATURE_INVALID`, `ID_MISMATCH`, `ROOT_UNTRUSTED`, `SCOPE_WIDENING`, `EXPIRED`, `NOT_YET_VALID`, `REVOKED` |
@@ -72,9 +72,9 @@ A `valid` chain is admissible authority at `now`. The verifier does not check th
 
 ### Rules fixed in draft -05
 
-Draft -05 fixed results that -04 left open, and -06 changes none of them. The table above is what 9.0.5 returns. These inputs were run against 9.0.7 to see whether it gives the draft's result:
+Draft -05 fixed results that -04 left open, and -06 changes none of them. The table above is what 10.0.0 returns. These inputs were run against 10.0.0 to see whether it gives the draft's result:
 
-| Rule | Draft | 9.0.7 |
+| Rule | Draft | 10.0.0 |
 | --- | --- | --- |
 | A scope grant is `*`, or non-empty ASCII segments without `:` or `*` joined by `:`, optionally ending in `:*`. `a::b`, `a:` and `:a` are invalid | Section 4.2 | The issuer refuses each one, and the verifier reports a signed record carrying one `invalid` with `NONCANONICAL_VALUE` |
 | Agent and issuer identifiers compare by their UTF-8 bytes, so `did:example:AGENT` is not `did:example:agent` | Section 4.3 | `invalid` with `CHAIN_CONTINUITY` at the child |
@@ -87,7 +87,7 @@ The program is `draft-rules.mjs` in `docs-src/examples/governed-action/`, and it
 
 ### Example
 
-This program issues a root with depth 1, narrows it for a sub-agent, has the issuer refuse a wider child, verifies the chain, then revokes the root. It is `chain.mjs` in `docs-src/examples/governed-action/`, run with Node.js against 9.0.7:
+This program issues a root with depth 1, narrows it for a sub-agent, has the issuer refuse a wider child, verifies the chain, then revokes the root. It is `chain.mjs` in `docs-src/examples/governed-action/`, run with Node.js against 10.0.0:
 
 ```js
 // Copyright (c) 2026 Tymofii Pidlisnyi
@@ -201,7 +201,7 @@ The cumulative limit bounds what the boundary counts under delegated authority. 
 
 ### Implementation status
 
-`InMemoryAuthorityBudgetLedger` in 9.0.5 and the ledger in the Python SDK 5.0.1 follow the accounting of draft -04. The draft's Appendix A reports, from the source it read at the commits it names, that no released package performs the admission step of section 5.3, applies the section 5 checks at admission, or implements the accounting rules new in draft -05 or the discrepancy accounting of section 4.4.1. The ledger is a primitive a boundary can build on. It is not the boundary.
+`InMemoryAuthorityBudgetLedger` in 10.0.0 and the ledger in the Python SDK 5.0.1 follow the accounting of draft -04. The draft's Appendix A reports, from the source it read at the commits it names, that no released package performs the admission step of section 5.3, applies the section 5 checks at admission, or implements the accounting rules new in draft -05 or the discrepancy accounting of section 4.4.1. The ledger is a primitive a boundary can build on. It is not the boundary.
 
 The ledger runs in one JavaScript process. Create one configured verifier and pass that same object to the ledger. This excerpt from `governed-action.mjs` uses the example's fixed clock:
 
@@ -233,7 +233,7 @@ The released ledger provides accounting primitives rather than a conforming enfo
 
 ### Verification evidence
 
-`ledger-rules.mjs` in `docs-src/examples/governed-action/` makes these calls against 9.0.7 with Node.js. Its output, which is also `expected-ledger-rules.txt`:
+`ledger-rules.mjs` in `docs-src/examples/governed-action/` makes these calls against 10.0.0 with Node.js. Its output, which is also `expected-ledger-rules.txt`:
 
 ```text
 reserve 3: {"ok":true,"code":"RESERVED","state":"reserved"}
