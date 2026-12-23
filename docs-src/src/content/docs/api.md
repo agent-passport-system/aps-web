@@ -18,7 +18,7 @@ The counts come from the TypeScript checker over `dist/src/index.d.ts` and `dist
 
 ## How functions fail
 
-Issuers throw on bad input. Verifiers return a coded result and do not throw. Each line below is one call with bad input, from `api-errors.mjs` in the example directory, run against 9.0.5:
+Issuers throw on bad input. Verifiers return a coded result and do not throw. Each line below is one call with bad input, from `api-errors.mjs` in the example directory, run against 9.0.7:
 
 ```text
 issueAuthorityDelegation, signed record as body  threw Error: authority delegation body must carry neither delegation_id nor signature (SCHEMA_INVALID)

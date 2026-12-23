@@ -206,7 +206,7 @@ await attempt('out of scope', request('notes_write', args, authorize('notes_writ
 console.log('tool calls:', toolCalls, 'receipts emitted:', JSON.stringify(receipts.map(r => /** @type {any} */ (r).authority)))
 ```
 
-Its output with agent-passport-system 9.0.5:
+Its output with agent-passport-system 9.0.7:
 
 ```text
 allowed                  {"outcome":"dispatched","tool_called":true,"text":"note project-x"}
