@@ -5,7 +5,42 @@
   <atom:link href="https://agent-passport.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Day-by-day record of building the Agent Passport System, by Tymofii Pidlisnyi.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Day 309: did the agent buy it or not?</title>
+    <link>https://agent-passport.org/blog.html#day-309-did-the-agent-buy-it-or-not</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-309-did-the-agent-buy-it-or-not</guid>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Imagine asking an AI agent to buy something for you. It sends the request and crashes before receiving an answer.</description>
+  </item>
+  <item>
+    <title>Day 308: an approval without a valid signature</title>
+    <link>https://agent-passport.org/blog.html#day-308-an-approval-without-a-valid-signature</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-308-an-approval-without-a-valid-signature</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Stian Skogbrott found a serious vulnerability in the Agent Passport System.</description>
+  </item>
+  <item>
+    <title>Day 307: someone finally ran my tests</title>
+    <link>https://agent-passport.org/blog.html#day-307-someone-finally-ran-my-tests</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-307-someone-finally-ran-my-tests</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>What should happen when an AI agent is refused permission to do something but finds another way to achieve the same result?</description>
+  </item>
+  <item>
+    <title>Day 306: two verifiers agreed until the twentieth test</title>
+    <link>https://agent-passport.org/blog.html#day-306-two-verifiers-agreed-until-the-twentieth-test</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-306-two-verifiers-agreed-until-the-twentieth-test</guid>
+    <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+    <description>In November I built my own implementation of a verifier for VAID, a specification for signed credentials that describe an AI agent and what it is permitted to do.</description>
+  </item>
+  <item>
+    <title>Day 305: who will maintain APS when I can't?</title>
+    <link>https://agent-passport.org/blog.html#day-305-who-will-maintain-aps-when-i-cant</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-305-who-will-maintain-aps-when-i-cant</guid>
+    <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Today I published the governance document for the Agent Passport System.</description>
+  </item>
   <item>
     <title>Day 304: a new test, the same benchmark results</title>
     <link>https://agent-passport.org/blog.html#day-304-a-new-test-the-same-benchmark-results</link>
@@ -110,40 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-290-the-security-fix-that-would-have-broken-the-build</guid>
     <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
     <description>I had been away from development for two days because I'd run out of usage with Claude. When I came back, Dependabot was showing sixteen security alerts.</description>
-  </item>
-  <item>
-    <title>Day 289: people were waiting for me, and I didn't know it</title>
-    <link>https://agent-passport.org/blog.html#day-289-people-were-waiting-for-me-and-i-didnt-know-it</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-289-people-were-waiting-for-me-and-i-didnt-know-it</guid>
-    <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
-    <description>I spend most of my day at the computer. I work with several AI agents, maintain multiple repositories and take part in discussions across different projects. Yet I was still finding out that someone needed my attention only when I asked.</description>
-  </item>
-  <item>
-    <title>Day 288: the new gateway stayed closed when two deployments overlapped</title>
-    <link>https://agent-passport.org/blog.html#day-288-the-new-gateway-stayed-closed-when-two-deployments-overlapped</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-288-the-new-gateway-stayed-closed-when-two-deployments-overlapped</guid>
-    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
-    <description>Before I went to sleep, I asked for all the checks on our gateway, the service that decides whether an agent may act, to be completed overnight. It was about to move to the new design in production. The new copy needed to know when the old one had stopped. It could not establish that by looking at its own stored state.</description>
-  </item>
-  <item>
-    <title>Day 287: I restored an old backup, and a revoked grant came back</title>
-    <link>https://agent-passport.org/blog.html#day-287-a-restored-backup-brought-back-a-revoked-grant</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-287-a-restored-backup-brought-back-a-revoked-grant</guid>
-    <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 287 I backed up the database for our gateway, the service that decides whether an agent may act. I withdrew a grant of permission, then restored the backup. The gateway treated that permission as valid again.</description>
-  </item>
-  <item>
-    <title>Day 286: an OWASP maintainer answered, and a delegation's own expiry became a test</title>
-    <link>https://agent-passport.org/blog.html#day-286-a-maintainer-answered-and-expiry-became-a-test</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-286-a-maintainer-answered-and-expiry-became-a-test</guid>
-    <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-    <description>On Day 283 I added a case to our example for an OWASP pipeline control on the strength of an answer from someone outside the project. The example's README said that the SPVS maintainers had not confirmed that reading. On Day 286 they did, and the answer changed more than that sentence.</description>
-  </item>
-  <item>
-    <title>Day 285: I shipped the fix, and half an hour later it needed its own fix</title>
-    <link>https://agent-passport.org/blog.html#day-285-the-fix-needed-its-own-fix</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-285-the-fix-needed-its-own-fix</guid>
-    <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-    <description>Day 285 was a release day I did not plan. By the evening I had published two security advisories against our own SDK and a string of releases, and one of those releases existed only because the release before it, my fix, was wrong.</description>
   </item>
 </channel></rss>

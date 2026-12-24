@@ -2,6 +2,11 @@
 
 Every post by Tymofii Pidlisnyi, newest first. Day posts are named by day and record what changed. Stories tell what happened around the work. Each link is the post as Markdown.
 
+- 2026-12-23 [Day 309: did the agent buy it or not?](https://agent-passport.org/blog/day-309-did-the-agent-buy-it-or-not.md) (devlog)
+- 2026-12-22 [Day 308: an approval without a valid signature](https://agent-passport.org/blog/day-308-an-approval-without-a-valid-signature.md) (devlog)
+- 2026-12-21 [Day 307: someone finally ran my tests](https://agent-passport.org/blog/day-307-someone-finally-ran-my-tests.md) (devlog)
+- 2026-12-20 [Day 306: two verifiers agreed until the twentieth test](https://agent-passport.org/blog/day-306-two-verifiers-agreed-until-the-twentieth-test.md) (devlog)
+- 2026-12-19 [Day 305: who will maintain APS when I can't?](https://agent-passport.org/blog/day-305-who-will-maintain-aps-when-i-cant.md) (devlog)
 - 2026-12-18 [Day 304: a new test, the same benchmark results](https://agent-passport.org/blog/day-304-a-new-test-the-same-benchmark-results.md) (devlog)
 - 2026-12-17 [Day 303: seven answers matched, and the other three were more interesting](https://agent-passport.org/blog/day-303-seven-answers-matched-and-the-other-three-were-more-interesting.md) (devlog)
 - 2026-12-16 [Day 302: testing the test](https://agent-passport.org/blog/day-302-testing-the-test.md) (devlog)
