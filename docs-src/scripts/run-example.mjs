@@ -51,9 +51,9 @@ function attempt(/** @type {string} */ label, /** @type {() => void} */ fn) {
 
 // governed-action
 const ga = join(examples, 'governed-action')
-const gaScripts = ['governed-action.mjs', 'run.mjs', 'test.mjs', 'chain.mjs', 'canonicalizers.mjs', 'receipt-axes.mjs', 'host-dispatch.mjs', 'api-errors.mjs', 'draft-rules.mjs', 'ledger-rules.mjs']
+const gaScripts = ['governed-action.mjs', 'run.mjs', 'test.mjs', 'chain.mjs', 'canonicalizers.mjs', 'receipt-axes.mjs', 'receipt-context.mjs', 'host-dispatch.mjs', 'api-errors.mjs', 'draft-rules.mjs', 'ledger-rules.mjs']
 const gaOutputs = [['run.mjs', 'expected-output.txt'], ['chain.mjs', 'expected-chain.txt'], ['canonicalizers.mjs', 'expected-canonicalizers.txt'],
-  ['receipt-axes.mjs', 'expected-receipt-axes.txt'], ['host-dispatch.mjs', 'expected-host-dispatch.txt'], ['api-errors.mjs', 'expected-api-errors.txt'],
+  ['receipt-axes.mjs', 'expected-receipt-axes.txt'], ['receipt-context.mjs', 'expected-receipt-context.txt'], ['host-dispatch.mjs', 'expected-host-dispatch.txt'], ['api-errors.mjs', 'expected-api-errors.txt'],
   ['draft-rules.mjs', 'expected-draft-rules.txt'], ['ledger-rules.mjs', 'expected-ledger-rules.txt']]
 /** @type {string | null} */
 let gaWork = null
@@ -71,7 +71,7 @@ attempt('governed-action', () => {
 
 // Every js block on these pages must appear verbatim in the governed-action source.
 const gaSource = gaScripts.map(f => readFileSync(join(ga, f), 'utf8')).join('\n')
-for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipt-verification.md', 'mcp-server.md']) {
+for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipts.md', 'receipt-verification.md', 'mcp-server.md']) {
   const js = blocks(page(name), 'js')
   const missing = js.filter(b => !gaSource.includes(b))
   console.log(`${name} js blocks: ${js.length}, not found verbatim in the example: ${missing.length}`)
@@ -80,7 +80,7 @@ for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipt
 
 // Every text block on these pages must appear verbatim in one expected output of the example.
 const gaExpectedAll = gaOutputs.map(([, f]) => readFileSync(join(ga, f), 'utf8')).join('\n')
-for (const name of ['authority.md', 'receipt-verification.md']) {
+for (const name of ['authority.md', 'receipts.md', 'receipt-verification.md']) {
   const text = blocks(page(name), 'text')
   const missing = text.filter(b => !gaExpectedAll.includes(b))
   console.log(`${name} text blocks: ${text.length}, not in an expected output: ${missing.length}`)

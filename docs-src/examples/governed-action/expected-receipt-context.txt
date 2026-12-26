@@ -1,0 +1,4 @@
+no signer, no action           {"valid":true,"coverage":"partial","unresolved":["signer","action"]}
+both supplied                  {"valid":true,"coverage":"complete","unresolved":[]}
+another signer is trusted      {"valid":false,"coverage":"partial","unresolved":["action"],"reason":"UNTRUSTED_SIGNER"}
+another action is expected     {"valid":false,"coverage":"partial","unresolved":[],"reason":"ACTION_MISMATCH"}

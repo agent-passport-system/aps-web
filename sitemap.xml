@@ -54,7 +54,7 @@
   <url><loc>https://agent-passport.org/docs/api/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://agent-passport.org/docs/authority/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://agent-passport.org/docs/cli/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://agent-passport.org/docs/compatibility/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://agent-passport.org/docs/compatibility/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://agent-passport.org/docs/concepts/</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://agent-passport.org/docs/evidence/</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://agent-passport.org/docs/federation/</loc><lastmod>2026-10-28</lastmod></url>
@@ -64,9 +64,9 @@
   <url><loc>https://agent-passport.org/docs/languages/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://agent-passport.org/docs/mcp-server/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://agent-passport.org/docs/quickstart/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://agent-passport.org/docs/receipt-verification/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://agent-passport.org/docs/receipts/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://agent-passport.org/docs/receipt-verification/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://agent-passport.org/docs/receipts/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://agent-passport.org/docs/signed-bytes/</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://agent-passport.org/docs/specs/</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://agent-passport.org/docs/status/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://agent-passport.org/docs/status/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
