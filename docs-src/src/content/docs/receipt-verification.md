@@ -10,7 +10,7 @@ Send each artifact to the verifier for its own family. A verifier for one family
 | Family | How to recognize it | Produced by | Canonical form | Verified by | What the caller supplies |
 | --- | --- | --- | --- | --- | --- |
 | Draft-native `ReceiptV1` | `"profile": "aps-receipt-v1"` and a `receipt_type` | `createReceiptV1` | RFC 8785 JCS with domain tags | `verifyReceiptV1`, `verifyReceiptV1Serialized`, `verifyReceiptWithDecisionV1` | A key resolver, the expected boundary identity, the decision evidence and optionally the predecessor receipt |
-| Accountability receipts | A `claim_type` such as `aps:action:v1`, with `scope_of_claim` | `createActionReceipt` and its siblings | RFC 8785 JCS | `verifyActionReceipt` for integrity, `verifyReceiptContext` for the context layer | Every context fact, see [Receipts](/docs/receipts/#what-a-verifier-must-reject) |
+| Accountability receipts | A `claim_type` such as `aps:action:v1`, with `scope_of_claim` | `createActionReceipt` and its siblings | RFC 8785 JCS | `verifyActionReceipt` for integrity, `verifyReceiptContext` for the context layer | Every context fact, including the trusted signers and the expected action. Read `coverage` together with `valid`, see [Receipts](/docs/receipts/#check-the-coverage-not-only-valid) |
 | Compatibility `ActionReceipt` | camelCase members such as `receiptId` and `delegationId` | `recordWork`, `createReceipt` | Legacy `canonicalize`, nulls dropped | `verifyReceipt(receipt, agentPublicKey)` | The agent's public key |
 | Evidence bundle | `"profile": "aps:evidence-bundle:v1"` in its manifest | `createEvidenceBundle` | Per member | `verifyEvidenceBundle`, CLI `verify-bundle` | The bundle file |
 
@@ -95,19 +95,19 @@ What the states mean:
 
 Collapsing these into one boolean loses the difference between a check that failed, one that was not made, and one that did not apply.
 
-### Where 10.0.0 differs from the draft
+### Where 10.0.1 differs from the draft
 
-The axes above are what `verifyReceiptWithDecisionV1` in 10.0.0 reports. They do not map one for one onto the axes of section 7.6.
+The axes above are what `verifyReceiptWithDecisionV1` in 10.0.1 reports. They do not map one for one onto the axes of section 7.6.
 
 - The predecessor check is opt-in and off by default. `predecessor_bound` is `not_checked` unless `options` has a `predecessor` property. Under the draft, a verifier that holds the predecessor checks stage continuity, so a caller that holds it should pass it.
-- When the predecessor is supplied, 10.0.0 checks the stage continuity links of section 7.6 step 9 for an action-result and for a policy-decision: the predecessor's receipt type, its recomputed `receipt_id` against `prev`, and equal `subject_agent`, `action_ref` and `delegation_ref`. For an action-result it also rejects a deny predecessor and compares `decision_ref`. 9.0.4 compared only the recomputed `receipt_id` and the `decision_ref` and did not check a policy-decision against its action-intent, as [GHSA-57qq-v96c-gwgm](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-57qq-v96c-gwgm) records.
+- When the predecessor is supplied, 10.0.1 checks the stage continuity links of section 7.6 step 9 for an action-result and for a policy-decision: the predecessor's receipt type, its recomputed `receipt_id` against `prev`, and equal `subject_agent`, `action_ref` and `delegation_ref`. For an action-result it also rejects a deny predecessor and compares `decision_ref`. 9.0.4 compared only the recomputed `receipt_id` and the `decision_ref` and did not check a policy-decision against its action-intent, as [GHSA-57qq-v96c-gwgm](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-57qq-v96c-gwgm) records.
 - It does not verify the predecessor's own signatures, so run the verifier over the predecessor as well.
 - A supplied predecessor that is not the record `prev` names is reported `invalid`. Section 7.6 can also be read as giving `not_established` in that case, and the draft does not settle it.
 - The composite takes no action input object, so it does not recompute `action_ref` or compare `agent_id` with `subject_agent`. It takes no chain, so `delegation_ref` is checked for form only.
 - The package contains no `ACTOR_RELATION_` reason code, and the composite reports no actor relation axis.
 - It does not consume a `receipt_id` and does not report approval consumption.
 
-These statements come from the 10.0.0 source. The draft's Appendix A, Table 7, describes 9.0.4: it records the opt-in check and that no source was read for the actor relation codes.
+These statements come from the 10.0.1 source. The draft's Appendix A, Table 7, describes 9.0.4: it records the opt-in check and that no source was read for the actor relation codes.
 
 ## What a valid result does not do
 
@@ -122,4 +122,4 @@ Those belong to the enforcement boundary, which under draft -06 section 5.3 does
 
 ## Where the rules come from
 
-The requirements are from `draft-pidlisnyi-aps-06` section 7, which carries the section 7.6 rules of draft -05 unchanged. The stage table and the SDK axes were read from the SDK's `src/v2/receipt-core/` at commit `f95c916`: `stage.ts` for the stage table, `composite.ts` for the axes, and `receipt.ts` for the envelope and signatures. The differences above were read from the published 10.0.0, whose `predecessor.js` documents the scope of its predecessor check.
+The requirements are from `draft-pidlisnyi-aps-06` section 7, which carries the section 7.6 rules of draft -05 unchanged. The stage table and the SDK axes were read from the SDK's `src/v2/receipt-core/` at commit `f95c916`: `stage.ts` for the stage table, `composite.ts` for the axes, and `receipt.ts` for the envelope and signatures. The differences above were read from the published 10.0.1, whose `predecessor.js` documents the scope of its predecessor check.

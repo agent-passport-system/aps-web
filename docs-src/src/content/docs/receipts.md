@@ -48,8 +48,8 @@ These are the accountability receipts identified by `claim_type`. Each one is a 
 - Does not prove: that the contest is meritorious, only that it was raised and recorded.
 
 **APSBundle** (`aps:bundle:v1`)
-- Proves: the bundled receipts were collected together and each member verifies on its own.
-- Does not prove: anything the member receipts do not already prove. A bundle is an envelope, not a new claim.
+- Proves: the holder of the signing key declared this Merkle root, receipt count and period for a set of receipts, and the bundle has not changed since signing.
+- Does not prove: that any member receipt is valid. The bundle carries a Merkle root over the members' receipt IDs and not the receipts themselves, and `verifyAPSBundle` checks only the bundle's own hash and signature. Get each member and verify it separately.
 
 **PaymentReceipt** (`aps:payment_receipt:v1`)
 - Proves: a payment instruction was authorized on the named rail for this amount, currency, and recipient, under the cited delegation.
@@ -68,4 +68,93 @@ A valid signature is not a valid claim. The cases below are receipts that are cr
 
 A verifier runs the crypto layer first (claim type, `receipt_id` match, signature) and then the context layer (delegation state, budget, principal, policy version, replay window). A receipt that fails either layer is not authoritative.
 
-For `aps:action:v1` the SDK's context layer is `verifyReceiptContext(receipt, ctx)`. It is pure and offline. Every context fact comes from the caller: the current time, the active delegation root and its expiry, the list of revoked roots, the budget and action cost, the expected principal, the active and evaluated policy versions, the receipt IDs already seen, the claim the receipt is presented as, and whether execution was attested. The function checks the receipt against those facts. It does not fetch revocation state, and a list of seen IDs held by one process does not stop two concurrent requests from both being accepted. Single use needs a consuming boundary that records each receipt ID atomically before it acts.
+For `aps:action:v1` the SDK's context layer is `verifyReceiptContext(receipt, ctx)`. It is pure and offline. Every context fact comes from the caller: the active delegation root and its expiry, the list of revoked roots, the budget and action cost, the expected principal, the active and evaluated policy versions, the receipt IDs already seen, the claim the receipt is presented as, whether execution was attested, the signer keys the caller trusts, and the action the caller is about to rely on. The function checks the receipt against those facts. It does not fetch revocation state, and a list of seen IDs held by one process does not stop two concurrent requests from both being accepted. Single use needs a consuming boundary that records each receipt ID atomically before it acts.
+
+## Check the coverage, not only `valid`
+
+`valid: true` means that no check that ran failed. It does not mean that every check ran. If you leave out the trusted signers, for example, the function cannot tell whether the signer is someone you trust, and it says so instead of rejecting the receipt.
+
+Since 10.0.1, and in 9.0.8, 8.2.7, 7.2.3 and 6.0.3, the result has these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `valid` | No check that ran failed |
+| `coverage` | `complete` when the receipt is valid and every check ran with a usable input, otherwise `partial` |
+| `checked` | The checks that ran, including one that failed |
+| `unresolved` | The checks that did not run, because an input was missing or unusable, or because an earlier check had failed |
+| `reason` | Why the receipt was rejected. Absent when it is valid |
+
+When a decision requires all context checks, require both `valid: true` and `coverage: 'complete'`. Verify that the supplied context is trustworthy and current before relying on the result. Code that reads only `valid` gets no new protection from the upgrade.
+
+Two inputs are optional, and both are needed for complete coverage:
+
+- `trusted_signers` lists the public keys you accept as receipt signers. A receipt signed by any other key is rejected with `UNTRUSTED_SIGNER`.
+- `expected_action` is the action you are about to rely on. It is compared whole, and a receipt for a different action is rejected with `ACTION_MISMATCH`.
+
+An input of the wrong type counts as missing. `budget_base_units` and `action_cost_base_units` are `bigint` values of zero or more, and the two policy versions are whole numbers of zero or more.
+
+This program checks one receipt four times. It is `receipt-context.mjs` in `docs-src/examples/governed-action/`:
+
+```js
+import { createActionReceipt, generateKeyPair, verifyReceiptContext } from 'agent-passport-system'
+
+const boundary = generateKeyPair()
+const stranger = generateKeyPair()
+const action = { kind: 'file.read', target: 'project-x/notes.md' }
+const root = 'a'.repeat(64)
+
+const receipt = createActionReceipt({
+  agent_did: 'did:example:reader',
+  delegation_chain_root: root,
+  action,
+  side_effect_classes: ['internal_only'],
+  scope_of_claim: {
+    asserts: 'The agent issued this action under the cited delegation chain.',
+    does_not_assert: ['side effect completed'],
+    capture_mode: 'gateway_observed',
+    completeness: 'complete',
+    self_attested: false,
+  },
+}, boundary.privateKey)
+
+// Your own records, not values copied from the receipt.
+const context = {
+  now: new Date().toISOString(),
+  presented_as_claim_type: 'aps:action:v1',
+  expected_principal_did: 'did:example:reader',
+  active_delegation_root: root,
+  delegation_expires_at: '2099-01-01T00:00:00Z',
+  revoked_delegation_roots: [],
+  budget_base_units: 100n,
+  action_cost_base_units: 5n,
+  active_policy_version: 3,
+  evaluated_policy_version: 3,
+  seen_receipt_ids: [],
+  execution_attested: true,
+}
+
+const show = (/** @type {string} */ label, /** @type {object} */ extra) => {
+  const { valid, coverage, unresolved, reason } = verifyReceiptContext(receipt, { ...context, ...extra })
+  console.log(label.padEnd(30), JSON.stringify({ valid, coverage, unresolved, reason }))
+}
+
+show('no signer, no action', {})
+show('both supplied', { trusted_signers: [boundary.publicKey], expected_action: action })
+show('another signer is trusted', { trusted_signers: [stranger.publicKey], expected_action: action })
+show('another action is expected', { trusted_signers: [boundary.publicKey], expected_action: { ...action, target: 'payroll.csv' } })
+```
+
+```text
+no signer, no action           {"valid":true,"coverage":"partial","unresolved":["signer","action"]}
+both supplied                  {"valid":true,"coverage":"complete","unresolved":[]}
+another signer is trusted      {"valid":false,"coverage":"partial","unresolved":["action"],"reason":"UNTRUSTED_SIGNER"}
+another action is expected     {"valid":false,"coverage":"partial","unresolved":[],"reason":"ACTION_MISMATCH"}
+```
+
+Complete coverage has limits:
+
+- The receipt carries only the root of the delegation chain, so verify the signed chain separately.
+- The expiry check compares the receipt's own timestamp with the delegation's expiry. It does not read `now`, so it does not show that the delegation is still in force.
+- The other results are only as good as the facts you supply.
+
+`verifyOffline` runs the same checks when you pass it a `context`. It reports them as `contextCoverage`, which is `complete`, `partial` or `not_run`, and `unresolvedChecks`. Its verdict `accept` has the same limit as `valid`.

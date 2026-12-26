@@ -5,8 +5,8 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
-| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.0 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.0` |
-| [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.1 | Python 3.10 or later | `pip install agent-passport-system==5.0.1` |
+| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.1 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.1` |
+| [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.2 | Python 3.10 or later | `pip install agent-passport-system==5.0.2` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
 | [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.4 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.4` |
@@ -16,7 +16,7 @@ The four SDKs do different jobs. TypeScript and Python issue and verify the curr
 ## TypeScript
 
 ```bash
-npm install agent-passport-system@10.0.0
+npm install agent-passport-system@10.0.1
 ```
 
 The package is ES modules only. Your project needs `"type": "module"` in its `package.json`, or `.mjs` files. A CommonJS `require('agent-passport-system')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
@@ -32,7 +32,7 @@ console.log(pkg.version, typeof issueAuthorityDelegation)
 
 ```text
 $ node smoke.mjs
-10.0.0 function
+10.0.1 function
 ```
 
 ### Upgrading to 10.0.0
@@ -50,26 +50,38 @@ Review approval decisions made with an earlier release, because it could report 
 
 The [migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/MIGRATION.md) has the details.
 
-Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.0.0 yet, 9.0.7, 8.2.6, 7.2.2 and 6.0.2 contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
+Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.8, 8.2.7, 7.2.3 or 6.0.3, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
+
+### Upgrading to 10.0.1
+
+10.0.1 fixes five checks that could accept statements from parties the application never chose to trust. The same fixes are in 9.0.8, 8.2.7, 7.2.3 and 6.0.3. Some of them need one more input from you, because only your application knows whom it trusts. Each advisory says what to pass:
+
+- [GHSA-26f9-4mg8-xw2x](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-26f9-4mg8-xw2x) for `validateTaskUnit`
+- [GHSA-9m29-9mx4-vw6p](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-9m29-9mx4-vw6p) for `evaluateWitnessConsensus`
+- [GHSA-9r33-2qqv-7q95](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-9r33-2qqv-7q95) for how `loadGovernanceArtifact` counts approvals
+- [GHSA-gf54-c3v5-m6m2](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-gf54-c3v5-m6m2) for `checkDataFlow`
+- [GHSA-3cr5-8cv9-94p6](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-3cr5-8cv9-94p6) for `verifyAgentIdentity` and `verifyAgentIdentitySync`
+
+`verifyReceiptContext` also reports which of its checks ran. See [Receipts](/docs/receipts/#check-the-coverage-not-only-valid).
 
 ### Package name and binary name
 
 The npm package is `agent-passport-system`. The command line tool it installs is called `agent-passport`. Inside a project that has the package installed, `npx agent-passport <command>` runs it. In a directory without the package, `npx agent-passport` asks npm for a different package named `agent-passport`. Name the package explicitly instead:
 
 ```bash
-npm exec --package=agent-passport-system@10.0.0 -- agent-passport help
+npm exec --package=agent-passport-system@10.0.1 -- agent-passport help
 ```
 
 See the [CLI reference](/docs/cli/).
 
 ### Two import paths
 
-The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 10.0.0. New integrations import from the root.
+The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 10.0.1. New integrations import from the root.
 
 ## Python
 
 ```bash
-pip install agent-passport-system==5.0.1
+pip install agent-passport-system==5.0.2
 ```
 
 The distribution is `agent-passport-system` and the import is `agent_passport`. Smoke check:
@@ -81,7 +93,7 @@ print(importlib.metadata.version("agent-passport-system"), callable(issue_author
 ```
 
 ```text
-5.0.1 True
+5.0.2 True
 ```
 
 Key pairs from `generate_key_pair()` use the keys `publicKey` and `privateKey`. The current authority record lives in `agent_passport.v2.authority_delegation`. The older `create_delegation` and `verify_delegation` produce the pre-draft compatibility format. This recipe issues a grant, verifies it with an explicit clock, key resolver, root trust policy and revocation resolver, reserves spend through a verifier bound to the budget ledger, then revokes the grant. After the revocation the verifier issues no handle, so nothing can be reserved:
@@ -165,7 +177,7 @@ The revocation store here lives in process memory. A store that has never tracke
 
 A verified handle records one verification. A handle obtained before a revocation still reserves until its validity window ends, unless the ledger is given `max_verification_age_ms`, so verify current authority again before dispatch. [Languages and artifacts](/docs/languages/) shows the run.
 
-More modules are described in the [Python SDK README](https://github.com/agent-passport-system/agent-passport-python/blob/main/README.md). If its quick start still calls `create_passport(agent_id=..., public_key=...)`, that example fails on 5.0.1 with `TypeError: create_passport() got an unexpected keyword argument 'public_key'`. Use the recipe above.
+More modules are described in the [Python SDK README](https://github.com/agent-passport-system/agent-passport-python/blob/main/README.md). If its quick start still calls `create_passport(agent_id=..., public_key=...)`, that example fails on 5.0.2 with `TypeError: create_passport() got an unexpected keyword argument 'public_key'`. Use the recipe above.
 
 ## Rust
 
