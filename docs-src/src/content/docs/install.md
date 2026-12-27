@@ -5,7 +5,7 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
-| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.1 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.1` |
+| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.2 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.2` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.2 | Python 3.10 or later | `pip install agent-passport-system==5.0.2` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
@@ -16,7 +16,7 @@ The four SDKs do different jobs. TypeScript and Python issue and verify the curr
 ## TypeScript
 
 ```bash
-npm install agent-passport-system@10.0.1
+npm install agent-passport-system@10.0.2
 ```
 
 The package is ES modules only. Your project needs `"type": "module"` in its `package.json`, or `.mjs` files. A CommonJS `require('agent-passport-system')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
@@ -32,7 +32,7 @@ console.log(pkg.version, typeof issueAuthorityDelegation)
 
 ```text
 $ node smoke.mjs
-10.0.1 function
+10.0.2 function
 ```
 
 ### Upgrading to 10.0.0
@@ -50,7 +50,7 @@ Review approval decisions made with an earlier release, because it could report 
 
 The [migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/MIGRATION.md) has the details.
 
-Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.8, 8.2.7, 7.2.3 or 6.0.3, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
+Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.9, 8.2.8, 7.2.4 or 6.0.4, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
 
 ### Upgrading to 10.0.1
 
@@ -64,12 +64,24 @@ Releases from 1.27.0 are affected by an advisory about forged approval signature
 
 `verifyReceiptContext` also reports which of its checks ran. See [Receipts](/docs/receipts/#check-the-coverage-not-only-valid).
 
+### Upgrading to 10.0.2
+
+10.0.2 changes how governance rules are approved and loaded. The same change is in 9.0.9, 8.2.8, 7.2.4 and 6.0.4. It matters only if your code calls `loadGovernanceArtifact` or `approveArtifact`, and it breaks some of those calls on purpose:
+
+- A change that needs approvals no longer loads through `loadGovernanceArtifact`. Use `authorizeGovernanceTransition`.
+- Approvals made with `approveArtifact` don't count for a change any more, so collect them again.
+- Pass `null` for the rules in force when you load the first ones.
+
+Installing the release is only the first step. Your application also has to store the current rules and write a change only if nothing moved in between. The [guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/docs/governance/transitions.md) has an example.
+
+The advisories are [GHSA-9f42-33h3-4wgq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-9f42-33h3-4wgq) and [GHSA-h84c-8qgv-3wh7](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-h84c-8qgv-3wh7).
+
 ### Package name and binary name
 
 The npm package is `agent-passport-system`. The command line tool it installs is called `agent-passport`. Inside a project that has the package installed, `npx agent-passport <command>` runs it. In a directory without the package, `npx agent-passport` asks npm for a different package named `agent-passport`. Name the package explicitly instead:
 
 ```bash
-npm exec --package=agent-passport-system@10.0.1 -- agent-passport help
+npm exec --package=agent-passport-system@10.0.2 -- agent-passport help
 ```
 
 See the [CLI reference](/docs/cli/).
