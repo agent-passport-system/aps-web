@@ -5,7 +5,7 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
-| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.2 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.2` |
+| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.3 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.3` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.2 | Python 3.10 or later | `pip install agent-passport-system==5.0.2` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
@@ -16,7 +16,7 @@ The four SDKs do different jobs. TypeScript and Python issue and verify the curr
 ## TypeScript
 
 ```bash
-npm install agent-passport-system@10.0.2
+npm install agent-passport-system@10.0.3
 ```
 
 The package is ES modules only. Your project needs `"type": "module"` in its `package.json`, or `.mjs` files. A CommonJS `require('agent-passport-system')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
@@ -32,7 +32,7 @@ console.log(pkg.version, typeof issueAuthorityDelegation)
 
 ```text
 $ node smoke.mjs
-10.0.2 function
+10.0.3 function
 ```
 
 ### Upgrading to 10.0.0
@@ -50,7 +50,7 @@ Review approval decisions made with an earlier release, because it could report 
 
 The [migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/MIGRATION.md) has the details.
 
-Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.9, 8.2.8, 7.2.4 or 6.0.4, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
+Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.10, 8.2.9, 7.3.0 or 6.1.0, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
 
 ### Upgrading to 10.0.1
 
@@ -76,12 +76,38 @@ Installing the release is only the first step. Your application also has to stor
 
 The advisories are [GHSA-9f42-33h3-4wgq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-9f42-33h3-4wgq) and [GHSA-h84c-8qgv-3wh7](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-h84c-8qgv-3wh7).
 
+### Upgrading to 10.0.3
+
+Use 10.0.3, or 9.0.10, 8.2.9, 7.3.0 or 6.1.0 on an older major version. They fix how the x402 payment rail records a settlement whose result isn't known. If you don't use the x402 rail, moving from the previous release of your line needs no code changes, unless your TypeScript code switches over every `InvoiceStatus`. Older versions can need more changes, which the sections above and `MIGRATION.md` describe.
+
+**1. Handle all four outcomes.** Read `outcome.settlement` after `submitPayment`. `!outcome.settled` is also true when the payment may have settled, so don't read it as a failure.
+
+| `outcome.settlement` | What it means | What to do |
+| --- | --- | --- |
+| `settled` | The facilitator confirmed the payment | Record the payment |
+| `refused` | The facilitator answered that it didn't settle | Treat it as a failure |
+| `unknown` | The payment may or may not have settled | Do not fulfill the order or request another payment until the settlement outcome is confirmed. Then pass the result to `resolveSettlement`, or configure a `settlementResolver` |
+| `not_attempted` | Verification failed | Treat it as a failure |
+
+An answer that says the settlement didn't succeed but names a transaction, or gives the reason `settlement_pending`, now returns `unknown`. Affected releases returned `refused` or recorded a failure.
+
+**2. Check your failed invoices before you ask for payment again.** Upgrading doesn't correct records that an earlier release wrote. Compare failed x402 invoices with your facilitator's records or the chain.
+
+**3. Coming from a version before 8.2.0, including a move to 7.3.0 or 6.1.0.** Your code may need changes to compile:
+
+- A TypeScript switch over every `InvoiceStatus` needs a case for `settlement_unknown`.
+- Code that builds an `X402SubmitOutcome`, for example in a test, needs the `settlement` field.
+
+7.3.0 and 6.1.0 keep invoices in memory only, so an unresolved settlement is lost on restart. Keep your own record of it. 8.2.0 and later can store attempts.
+
+`MIGRATION.md` in each package has the full instructions. The advisories are [GHSA-49x7-34qf-6982](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-49x7-34qf-6982) and [GHSA-q26c-4xvj-6x5q](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-q26c-4xvj-6x5q). The second concerns overlapping submissions and is fixed in 8.2.0 and later, 7.3.0 and 6.1.0.
+
 ### Package name and binary name
 
 The npm package is `agent-passport-system`. The command line tool it installs is called `agent-passport`. Inside a project that has the package installed, `npx agent-passport <command>` runs it. In a directory without the package, `npx agent-passport` asks npm for a different package named `agent-passport`. Name the package explicitly instead:
 
 ```bash
-npm exec --package=agent-passport-system@10.0.2 -- agent-passport help
+npm exec --package=agent-passport-system@10.0.3 -- agent-passport help
 ```
 
 See the [CLI reference](/docs/cli/).
