@@ -16,7 +16,7 @@ npm install agent-passport-system-mcp@8.1.4
 npx agent-passport-system-mcp setup
 ```
 
-A new install brings `agent-passport-system` 8.2.8, which has the fixes for [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996) and [GHSA-52cg-rhgf-f5m9](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-52cg-rhgf-f5m9), and for the forged task records in [GHSA-26f9-4mg8-xw2x](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-26f9-4mg8-xw2x). If you installed the server earlier, run `npm ls agent-passport-system` and update if it shows an older version.
+A new install brings `agent-passport-system` 8.2.9, which has the fixes for [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996) and [GHSA-52cg-rhgf-f5m9](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-52cg-rhgf-f5m9), and for the forged task records in [GHSA-26f9-4mg8-xw2x](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-26f9-4mg8-xw2x). If you installed the server earlier, run `npm ls agent-passport-system` and update if it shows an older version.
 
 The tools `create_approval_request` and `add_approval_signature` still use the earlier signature format, which [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq) covers. 10.0.0 doesn't count those signatures. If your application checks approvals with 10.0.0, create and sign them with the SDK.
 
@@ -96,7 +96,7 @@ What the output shows:
 
 ## Host pre-dispatch authorization
 
-The SDK's `aps-mcp-1` profile is how a host checks an APS authorization before it dispatches an MCP `tools/call`. It is specified in [`MCP-AUTHORIZATION-PROFILE.md`](https://github.com/agent-passport-system/agent-passport-system/blob/f95c9168187cbac0493099fe4a7cddaff653bf39/docs/MCP-AUTHORIZATION-PROFILE.md). The agent signs an `ApsMcpAuthorizationV1` with `issueApsMcpAuthorizationV1`, bound to the server URI, the tool name, a hash of the arguments, the required scope, a nonce and a validity window, and sends it in the request's `_meta` under `org.agent-passport/authorization`. The host wraps its dispatch in `createApsMcpToolCallMiddleware`, which in 10.0.2 runs these steps in order and throws an `ApsMcpAuthorizationError` with a `code` at the first failure:
+The SDK's `aps-mcp-1` profile is how a host checks an APS authorization before it dispatches an MCP `tools/call`. It is specified in [`MCP-AUTHORIZATION-PROFILE.md`](https://github.com/agent-passport-system/agent-passport-system/blob/f95c9168187cbac0493099fe4a7cddaff653bf39/docs/MCP-AUTHORIZATION-PROFILE.md). The agent signs an `ApsMcpAuthorizationV1` with `issueApsMcpAuthorizationV1`, bound to the server URI, the tool name, a hash of the arguments, the required scope, a nonce and a validity window, and sends it in the request's `_meta` under `org.agent-passport/authorization`. The host wraps its dispatch in `createApsMcpToolCallMiddleware`, which in 10.0.3 runs these steps in order and throws an `ApsMcpAuthorizationError` with a `code` at the first failure:
 
 1. The transport is authenticated. The host says so through `context.transport_authenticated`.
 2. The method is `tools/call`.
@@ -210,7 +210,7 @@ await attempt('out of scope', request('notes_write', args, authorize('notes_writ
 console.log('tool calls:', toolCalls, 'receipts emitted:', JSON.stringify(receipts.map(r => /** @type {any} */ (r).authority)))
 ```
 
-Its output with agent-passport-system 10.0.2:
+Its output with agent-passport-system 10.0.3:
 
 ```text
 allowed                  {"outcome":"dispatched","tool_called":true,"text":"note project-x"}
