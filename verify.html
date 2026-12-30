@@ -115,6 +115,8 @@
       <div class="vb-demos" id="vbDemos"></div>
     </div>
 
+    <p class="vb-note" style="margin:20px 0 0;font-size:14px;line-height:1.6">This page uses Agent Passport System SDK 10.0.5. Version 4.0.0 changed how the SDK computes evidence hashes. Bundles created with earlier versions may appear as INVALID here even if their contents are unchanged. Keep the original bundle and ask the issuer for a new one created with the current SDK.</p>
+
     <div class="vb-report" id="vbReport" hidden>
       <div class="vb-overall">
         <span class="vb-label">Overall</span>
@@ -212,7 +214,7 @@
 <!-- The verifier is the published SDK, bundled to run in-browser (assets/verify.js).
      The bundle you drop or paste is parsed and inspected entirely locally; it is
      never uploaded. Demo buttons fetch static same-origin example files only. -->
-<script src="/assets/verify.js"></script>
+<script src="/assets/verify.js?v=10.0.5"></script>
 <script>
 (function () {
   var DEMOS = [
@@ -257,15 +259,17 @@
   };
 
   function inspectText(text) {
-    var parsed;
-    try { parsed = JSON.parse(text); }
-    catch (e) { render(UNREADABLE); return; }
-    render(window.APSVerify.inspectBundle(parsed));
+    // The inspector throws on some malformed bundles. Without this the verdict of the
+    // bundle before it would stay on the page.
+    var result;
+    try { result = window.APSVerify.inspectBundle(JSON.parse(text)); }
+    catch (e) { result = UNREADABLE; }
+    render(result);
   }
 
   document.getElementById('vbVerify').addEventListener('click', function () {
     var t = paste.value.trim();
-    if (t) inspectText(t);
+    inspectText(t);
   });
   document.getElementById('vbClear').addEventListener('click', function () {
     paste.value = '';
