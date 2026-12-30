@@ -2,11 +2,11 @@
   "$comment": "Single source of truth for site-wide propagation. Hand-edited; consumed by scripts/propagate.mjs. Bumping any value here propagates to every target file the propagator knows about.",
   "updated": "2026-12-26",
   "versions": {
-    "sdk": "10.0.4",
+    "sdk": "10.0.5",
     "sdk_dist_tag": "latest",
     "mcp": "8.1.4",
     "mcp_dist_tag": "latest",
-    "python": "5.0.2",
+    "python": "5.0.3",
     "python_dist_tag": "latest",
     "go": "v0.7.0",
     "go_dist_tag": "latest",
