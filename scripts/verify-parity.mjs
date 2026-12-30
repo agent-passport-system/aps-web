@@ -7,7 +7,7 @@
 // verify.html, whose expected states are listed here, and three that the SDK makes during
 // the run: a good one, one changed after signing and one with another signer key. So the
 // gate fails when the page is older than a change in how the SDK hashes or judges a bundle.
-// It also runs the page's own script: a malformed bundle has to replace the verdict before it.
+// It also runs the page's own script: a malformed or empty input has to replace the verdict before it.
 //
 //   node scripts/verify-parity.mjs [directory of an installed agent-passport-system]
 //
@@ -128,12 +128,12 @@ try {
     if (!ok) console.log(`       CLI ${show(command)} exit ${command.exit_code}\n       expected ${EXPECTED[name] ?? 'nothing, this bundle is not listed'}`)
   }
   const good = fs.readFileSync(path.join(bundlesDir, 'valid.json'), 'utf8')
-  const malformed = ['{', 'null', '{"signer_public_key":"x","manifest":null,"members":[]}', '{"signer_public_key":"x","manifest":{},"members":[null]}', JSON.stringify({ ...JSON.parse(good), members: [null] })]
+  const malformed = ['', '   ', '{', 'null', '{"signer_public_key":"x","manifest":null,"members":[]}', '{"signer_public_key":"x","manifest":{},"members":[null]}', JSON.stringify({ ...JSON.parse(good), members: [null] })]
   for (const text of malformed) {
     const [first, second] = pageVerdicts([good, text])
     const ok = first === 'STALE exit_reason: ok' && /^(UNKNOWN|INVALID) exit_reason: (?!ok)/.test(second)
     if (!ok) bad++
-    console.log(`${ok ? 'MATCH ' : 'DIFF  '} page after a good bundle, then ${text.slice(0, 56)}: ${second}`)
+    console.log(`${ok ? 'MATCH ' : 'DIFF  '} page after a good bundle, then ${JSON.stringify(text.slice(0, 56))}: ${second}`)
   }
   console.log(`verify.html against agent-passport-system ${version}: ${files.length} bundles and ${malformed.length} malformed inputs, ${bad} differences`)
 } finally {

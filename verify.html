@@ -115,7 +115,7 @@
       <div class="vb-demos" id="vbDemos"></div>
     </div>
 
-    <p class="vb-note" style="margin:20px 0 0;font-size:14px;line-height:1.6">This page judges a bundle as agent-passport-system 10.0.5 does. A bundle made with a version before 4.0.0 shows as INVALID, because 4.0.0 changed how the evidence hash is computed. Ask its issuer to make it again with a current version.</p>
+    <p class="vb-note" style="margin:20px 0 0;font-size:14px;line-height:1.6">This page uses Agent Passport System SDK 10.0.5. Version 4.0.0 changed how the SDK computes evidence hashes. Bundles created with earlier versions may appear as INVALID here even if their contents are unchanged. Keep the original bundle and ask the issuer for a new one created with the current SDK.</p>
 
     <div class="vb-report" id="vbReport" hidden>
       <div class="vb-overall">
@@ -269,7 +269,7 @@
 
   document.getElementById('vbVerify').addEventListener('click', function () {
     var t = paste.value.trim();
-    if (t) inspectText(t);
+    inspectText(t);
   });
   document.getElementById('vbClear').addEventListener('click', function () {
     paste.value = '';
