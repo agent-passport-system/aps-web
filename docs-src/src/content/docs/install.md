@@ -5,7 +5,7 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 
 | Package | Version | Runtime (from the package manifest) | Install |
 | --- | --- | --- | --- |
-| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.3 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.3` |
+| [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.4 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.4` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.2 | Python 3.10 or later | `pip install agent-passport-system==5.0.2` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
 | [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
@@ -16,7 +16,7 @@ The four SDKs do different jobs. TypeScript and Python issue and verify the curr
 ## TypeScript
 
 ```bash
-npm install agent-passport-system@10.0.3
+npm install agent-passport-system@10.0.4
 ```
 
 The package is ES modules only. Your project needs `"type": "module"` in its `package.json`, or `.mjs` files. A CommonJS `require('agent-passport-system')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
@@ -32,7 +32,7 @@ console.log(pkg.version, typeof issueAuthorityDelegation)
 
 ```text
 $ node smoke.mjs
-10.0.3 function
+10.0.4 function
 ```
 
 ### Upgrading to 10.0.0
@@ -50,7 +50,7 @@ Review approval decisions made with an earlier release, because it could report 
 
 The [migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/main/MIGRATION.md) has the details.
 
-Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.10, 8.2.9, 7.3.0 or 6.1.0, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
+Releases from 1.27.0 are affected by an advisory about forged approval signatures, [GHSA-4hxq-6845-p996](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-4hxq-6845-p996). If you can't move to 10.x yet, use 9.0.11, 8.2.10, 7.3.1 or 6.1.1, which contain that fix. They don't contain the new signature format, which is the subject of [GHSA-v4g3-p4r6-m6vq](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-v4g3-p4r6-m6vq).
 
 ### Upgrading to 10.0.1
 
@@ -78,7 +78,7 @@ The advisories are [GHSA-9f42-33h3-4wgq](https://github.com/agent-passport-syste
 
 ### Upgrading to 10.0.3
 
-Use 10.0.3, or 9.0.10, 8.2.9, 7.3.0 or 6.1.0 on an older major version. They fix how the x402 payment rail records a settlement whose result isn't known. If you don't use the x402 rail, moving from the previous release of your line needs no code changes, unless your TypeScript code switches over every `InvoiceStatus`. Older versions can need more changes, which the sections above and `MIGRATION.md` describe.
+10.0.3 fixes how the x402 payment rail records a settlement whose result isn't known. The same change is in 9.0.10, 8.2.9, 7.3.0 and 6.1.0. If you don't use the x402 rail, moving from the previous release of your line needs no code changes, unless your TypeScript code switches over every `InvoiceStatus`. Older versions can need more changes, which the sections above and `MIGRATION.md` describe.
 
 **1. Handle all four outcomes.** Read `outcome.settlement` after `submitPayment`. `!outcome.settled` is also true when the payment may have settled, so don't read it as a failure.
 
@@ -93,28 +93,44 @@ An answer that says the settlement didn't succeed but names a transaction, or gi
 
 **2. Check your failed invoices before you ask for payment again.** Upgrading doesn't correct records that an earlier release wrote. Compare failed x402 invoices with your facilitator's records or the chain.
 
-**3. Coming from a version before 8.2.0, including a move to 7.3.0 or 6.1.0.** Your code may need changes to compile:
+**3. Coming from a version before 8.2.0, including a move to the current 7.x or 6.x release.** Your code may need changes to compile:
 
 - A TypeScript switch over every `InvoiceStatus` needs a case for `settlement_unknown`.
 - Code that builds an `X402SubmitOutcome`, for example in a test, needs the `settlement` field.
 
-7.3.0 and 6.1.0 keep invoices in memory only, so an unresolved settlement is lost on restart. Keep your own record of it. 8.2.0 and later can store attempts.
+The 7.x and 6.x releases keep invoices in memory only, so an unresolved settlement is lost on restart. Keep your own record of it. 8.2.0 and later can store attempts.
 
 `MIGRATION.md` in each package has the full instructions. The advisories are [GHSA-49x7-34qf-6982](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-49x7-34qf-6982) and [GHSA-q26c-4xvj-6x5q](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-q26c-4xvj-6x5q). The second concerns overlapping submissions and is fixed in 8.2.0 and later, 7.3.0 and 6.1.0.
+
+### Upgrading to 10.0.4
+
+Use 10.0.4, or 9.0.11, 8.2.10, 7.3.1 or 6.1.1 on an older major version. The change matters if your code calls `reserveSpend` on a storage backend.
+
+Spend reservations now remain counted until your application commits or releases them. Applications that relied on automatic expiration must handle each reservation explicitly:
+
+- Commit confirmed spending with `commitSpend`.
+- Call `releaseSpend` only when you know that the action did not consume the reserved amount and cannot consume it later.
+- If the outcome is uncertain, for example after a timeout, keep the reservation until it can be reconciled. Its amount stays counted.
+
+A reservation that is never ended blocks its capacity. The in-memory backend loses its records when the process restarts.
+
+Upgrading doesn't restore spend that an earlier release did not record. If `commitSpend` returned `false`, compare your records with the payments that were made.
+
+7.3.1 and 6.1.1 also change how transactions and stored records behave. `MIGRATION.md` in each package has the full instructions. The advisory is [GHSA-jrh2-4gv2-77j2](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-jrh2-4gv2-77j2).
 
 ### Package name and binary name
 
 The npm package is `agent-passport-system`. The command line tool it installs is called `agent-passport`. Inside a project that has the package installed, `npx agent-passport <command>` runs it. In a directory without the package, `npx agent-passport` asks npm for a different package named `agent-passport`. Name the package explicitly instead:
 
 ```bash
-npm exec --package=agent-passport-system@10.0.3 -- agent-passport help
+npm exec --package=agent-passport-system@10.0.4 -- agent-passport help
 ```
 
 See the [CLI reference](/docs/cli/).
 
 ### Two import paths
 
-The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 10.0.1. New integrations import from the root.
+The npm package has two entry points. The root import, `agent-passport-system`, carries the full released surface, including the released authority, revocation and receipt functions. `agent-passport-system/core` is a curated set of 25 older functions built around the compatibility `Delegation` format. Three of them, `commercePreflight`, `revokeDelegation` and `cascadeRevoke`, throw a migration error in 10.0.4. New integrations import from the root.
 
 ## Python
 
