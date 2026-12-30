@@ -7,7 +7,7 @@ This page builds one governed action with the current wire format: an `Authority
 
 This example demonstrates the authority, receipt and accounting primitives available in SDK 10.0.1. It does not implement the complete admission contract of the current Internet-Draft, so do not copy its boundary as a conforming enforcement boundary. [Authority and revocation](/docs/authority/#cumulative-spend) lists what is missing.
 
-The complete source is in `docs-src/examples/governed-action/` in the [aps-web repository](https://github.com/agent-passport-system/aps-web). Its `package.json` pins `agent-passport-system` 10.0.3, and `npm test` asserts every outcome below. Every output on this page is pasted from `npm start`.
+The complete source is in `docs-src/examples/governed-action/` in the [aps-web repository](https://github.com/agent-passport-system/aps-web). Its `package.json` pins `agent-passport-system` 10.0.4, and `npm test` asserts every outcome below. Every output on this page is pasted from `npm start`.
 
 ## Run it
 
