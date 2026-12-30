@@ -118,19 +118,29 @@ Upgrading doesn't restore spend that an earlier release did not record. If `comm
 
 7.3.1 and 6.1.1 also change how transactions and stored records behave. `MIGRATION.md` in each package has the full instructions. The advisory is [GHSA-jrh2-4gv2-77j2](https://github.com/agent-passport-system/agent-passport-system/security/advisories/GHSA-jrh2-4gv2-77j2).
 
-### Upgrading to 10.0.5
+### Upgrading to TypeScript 10.0.5 and Python 5.0.3
 
-The change matters if your code verifies a Cycles permit receipt together with its evidence envelope. The Python SDK has the same change in 5.0.3. Older major versions don't have it.
+This update affects applications that verify Cycles permit receipts against their evidence envelopes.
 
-When a Cycles reserve envelope is supplied, APS checks that the reservation supports the permit. The reservation must represent a real budget reservation, and its decision must match the permit's decision.
+Both SDKs now check that the reservation was not a dry run and that its decision matches the permit's decision.
 
-A missing reserve request, a dry run, a `dry_run` value that isn't a boolean or a missing reservation decision causes verification to fail. Leaving out `dry_run` in an otherwise valid request is permitted.
+When you supply an evidence envelope, verification fails if any of the following conditions apply.
 
-If the TypeScript SDK fetches the envelope through `resolveEvidence`, the result of this check is in `correspondence`, and `verify.valid` can still be `true`. Accept the permit only if `correspondence.status` is `matched`.
+- The reservation request is missing or is not an object.
+- `dry_run` is present but is not a boolean.
+- `dry_run` is `true`.
+- The reservation decision is missing, empty or not a string.
+- The reservation decision differs from the permit's decision.
 
-These checks do not establish that the reserved amount, action or server identity matches the permit. Denial receipts are not checked for correspondence.
+An otherwise valid request may omit `dry_run`.
 
-`MIGRATION.md` in each package lists every new refusal with its reason code.
+**If the TypeScript SDK fetches the evidence for you**, `verifyCyclesPermitReceiptWithEvidence` reports receipt verification and evidence correspondence separately. A receipt can return `verify.valid: true` even when the reservation does not match it.
+
+Check that `correspondence.status` is `matched` before relying on the reservation. Evaluate the envelope signer's authority separately.
+
+These checks do not compare the reserved amount, action or server identity. Denial receipts remain outside the correspondence check.
+
+For the complete list of changes and reason codes, see the [TypeScript migration guide](https://github.com/agent-passport-system/agent-passport-system/blob/b219e736410e86c70415d970ec6a92fdecf944d6/MIGRATION.md) and [Python migration guide](https://github.com/agent-passport-system/agent-passport-python/blob/d9fba2f472ad9c3e9594faa7f12f120386b656b3/MIGRATION.md).
 
 ### Package name and binary name
 
