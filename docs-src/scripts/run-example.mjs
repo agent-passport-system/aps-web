@@ -129,6 +129,8 @@ for (const name of ['mcp-authority', 'cli-verify']) {
   attempt(name, () => {
     const { work, run } = install(name)
     console.log(`${name} npm test: ${run('npm', ['test']).trim().split('\n').pop()}`)
+    // verify.html has to judge a bundle as the CLI of this SDK version does.
+    if (name === 'cli-verify') console.log(run('node', [join(root, 'scripts/verify-parity.mjs'), join(work, 'node_modules/agent-passport-system')]).trim().split('\n').pop())
     rmSync(work, { recursive: true, force: true })
   })
 }

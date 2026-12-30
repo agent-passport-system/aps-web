@@ -34,10 +34,10 @@
         "digest": "6d4f31083eb221923c2a2a6113318b2a6733b1787a835953a42d026d6cfa3e68"
       }
     ],
-    "merkle_root": "fbdc4f44b46a99dcb558ca20205e2ddcd7d50b92dd955a9b245de4f21d6c9c89",
-    "signature": "866884cbcf1bcabe2bcf28fcca74f333fa4d3c65341d62aa528389f5a39b9ad5884397a88277735a75d6bafa1bc978dc3c59d98158d824bd72a61e5434694f06"
+    "merkle_root": "bdf3a7b3cd94518e2b2ef0f49bd9890e2cdc8b08e2dba23ad9e6bd888d16e610",
+    "signature": "e91a2b38f1d9441b57353c155433bd1cb5c6c040b7da6628f451ecd9382f955a73afebcaa32d2e19501d303d7efd5c2fdb7c26ec42c0e36f73be2ce18ddb8500"
   },
-  "signer_public_key": "9a206331c498263b21326dc9fb3d31d0a8bc02f23b7da4ef66c63f3c0eb9096f",
+  "signer_public_key": "c353a2c1698906b4a9231db697eec081ff96f50cdd4f3eb20bd7631444311c50",
   "members": [
     {
       "member_id": "delegation-root",

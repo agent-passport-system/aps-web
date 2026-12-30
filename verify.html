@@ -115,6 +115,8 @@
       <div class="vb-demos" id="vbDemos"></div>
     </div>
 
+    <p class="vb-note">This page judges a bundle as agent-passport-system 10.0.5 does. A bundle made with a version before 4.0.0 shows as INVALID, because 4.0.0 changed how the evidence hash is computed. Ask its issuer to make it again with a current version.</p>
+
     <div class="vb-report" id="vbReport" hidden>
       <div class="vb-overall">
         <span class="vb-label">Overall</span>
@@ -212,7 +214,7 @@
 <!-- The verifier is the published SDK, bundled to run in-browser (assets/verify.js).
      The bundle you drop or paste is parsed and inspected entirely locally; it is
      never uploaded. Demo buttons fetch static same-origin example files only. -->
-<script src="/assets/verify.js"></script>
+<script src="/assets/verify.js?v=10.0.5"></script>
 <script>
 (function () {
   var DEMOS = [

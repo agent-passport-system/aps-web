@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Builds assets/verify.js: an offline, browser-side evidence-bundle inspector
-// bundled FROM the published SDK (agent-passport-system@3.3.1). The APS
+// bundled FROM the published SDK, at the version installed in node_modules. The APS
 // verification is the SDK's own verifyEvidenceBundle + computeClaimBoundaryReport,
 // unchanged; only node:crypto is aliased to a browser shim (SHA-256 + Ed25519
 // via @noble), and Buffer is injected.
@@ -10,8 +10,11 @@
 // This tooling is LOCAL-ONLY. aps-web gitignores package.json + node_modules;
 // the committed artifacts are src-verify/, this script, and assets/verify.js.
 // Reinstall before running:
-//   npm i -D esbuild@^0.28.1 @noble/ed25519@^2 @noble/hashes@^1 buffer@^6 agent-passport-system@3.3.1
+//   npm i -D esbuild@^0.28.1 @noble/ed25519@^2 @noble/hashes@^1 buffer@^6 agent-passport-system@10.0.5
 //   node scripts/build-verify.mjs
+//   node scripts/verify-parity.mjs
+// The docs check compares the page with the SDK version that project-state.json names,
+// so it fails when a release needs a new build.
 //
 // Deep-imports the SDK's evidence-bundle dist file by absolute path so we bundle
 // ONLY the verify subtree (crypto-only node deps), not the whole index graph

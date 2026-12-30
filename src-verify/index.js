@@ -3,7 +3,8 @@
 //
 // Browser entry for the offline evidence-bundle inspector. The verification is
 // the published SDK's: verifyEvidenceBundle + computeClaimBoundaryReport,
-// bundled unchanged from agent-passport-system@3.3.1 (see build-verify.mjs).
+// bundled unchanged (see build-verify.mjs, the version is in the first line of
+// assets/verify.js).
 // The only logic added here is the exit_reason classification, copied verbatim
 // from the SDK CLI's cmdVerifyBundle (src/cli/index.ts) so the report is
 // byte-identical to `agent-passport verify-bundle --json`.
