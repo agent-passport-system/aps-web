@@ -115,7 +115,7 @@
       <div class="vb-demos" id="vbDemos"></div>
     </div>
 
-    <p class="vb-note">This page judges a bundle as agent-passport-system 10.0.5 does. A bundle made with a version before 4.0.0 shows as INVALID, because 4.0.0 changed how the evidence hash is computed. Ask its issuer to make it again with a current version.</p>
+    <p class="vb-note" style="margin:20px 0 0;font-size:14px;line-height:1.6">This page judges a bundle as agent-passport-system 10.0.5 does. A bundle made with a version before 4.0.0 shows as INVALID, because 4.0.0 changed how the evidence hash is computed. Ask its issuer to make it again with a current version.</p>
 
     <div class="vb-report" id="vbReport" hidden>
       <div class="vb-overall">
@@ -259,10 +259,12 @@
   };
 
   function inspectText(text) {
-    var parsed;
-    try { parsed = JSON.parse(text); }
-    catch (e) { render(UNREADABLE); return; }
-    render(window.APSVerify.inspectBundle(parsed));
+    // The inspector throws on some malformed bundles. Without this the verdict of the
+    // bundle before it would stay on the page.
+    var result;
+    try { result = window.APSVerify.inspectBundle(JSON.parse(text)); }
+    catch (e) { result = UNREADABLE; }
+    render(result);
   }
 
   document.getElementById('vbVerify').addEventListener('click', function () {

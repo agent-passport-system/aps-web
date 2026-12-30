@@ -7,6 +7,7 @@
 // verify.html, whose expected states are listed here, and three that the SDK makes during
 // the run: a good one, one changed after signing and one with another signer key. So the
 // gate fails when the page is older than a change in how the SDK hashes or judges a bundle.
+// It also runs the page's own script: a malformed bundle has to replace the verdict before it.
 //
 //   node scripts/verify-parity.mjs [directory of an installed agent-passport-system]
 //
@@ -94,6 +95,21 @@ async function makeBundles(dir) {
   }
 }
 
+// Runs the inline script of verify.html on a few stand-in elements and returns what the
+// page shows after each text is pasted and verified.
+function pageVerdicts(texts) {
+  const script = [...fs.readFileSync(path.join(root, 'verify.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('vbVerify'))
+  const elements = {}
+  const element = () => ({ on: {}, addEventListener(type, fn) { this.on[type] = fn }, appendChild() {}, scrollIntoView() {}, classList: { add() {}, remove() {} } })
+  const document = { getElementById: id => (elements[id] ??= element()), createElement: element }
+  vm.runInNewContext(script, { document, window: { APSVerify: { inspectBundle } } })
+  return texts.map(text => {
+    elements.vbPaste.value = text
+    try { elements.vbVerify.on.click() } catch { /* what stays on the page is what counts */ }
+    return `${elements.vbOverall.textContent} ${elements.vbExit.textContent}`
+  })
+}
+
 const inspectBundle = loadBrowserVerifier()
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'aps-parity-'))
 let bad = 0
@@ -111,7 +127,15 @@ try {
     console.log(`${ok ? 'MATCH ' : 'DIFF  '} ${name}: ${show(page)}`)
     if (!ok) console.log(`       CLI ${show(command)} exit ${command.exit_code}\n       expected ${EXPECTED[name] ?? 'nothing, this bundle is not listed'}`)
   }
-  console.log(`verify.html against agent-passport-system ${version}: ${files.length} bundles, ${bad} differences`)
+  const good = fs.readFileSync(path.join(bundlesDir, 'valid.json'), 'utf8')
+  const malformed = ['{', 'null', '{"signer_public_key":"x","manifest":null,"members":[]}', '{"signer_public_key":"x","manifest":{},"members":[null]}', JSON.stringify({ ...JSON.parse(good), members: [null] })]
+  for (const text of malformed) {
+    const [first, second] = pageVerdicts([good, text])
+    const ok = first === 'STALE exit_reason: ok' && /^(UNKNOWN|INVALID) exit_reason: (?!ok)/.test(second)
+    if (!ok) bad++
+    console.log(`${ok ? 'MATCH ' : 'DIFF  '} page after a good bundle, then ${text.slice(0, 56)}: ${second}`)
+  }
+  console.log(`verify.html against agent-passport-system ${version}: ${files.length} bundles and ${malformed.length} malformed inputs, ${bad} differences`)
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })
 }
