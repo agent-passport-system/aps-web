@@ -2,6 +2,13 @@
 
 Every post by Tymofii Pidlisnyi, newest first. Day posts are named by day and record what changed. Stories tell what happened around the work. Each link is the post as Markdown.
 
+- 2026-12-30 [Day 316: the mistake that needs a longer chain](https://agent-passport.org/blog/day-316-the-mistake-that-needs-a-longer-chain.md) (devlog)
+- 2026-12-29 [Day 315: the budget that forgot after thirty seconds](https://agent-passport.org/blog/day-315-the-budget-that-forgot-after-thirty-seconds.md) (devlog)
+- 2026-12-28 [Day 314: I fixed it in November and published the advisory today](https://agent-passport.org/blog/day-314-i-fixed-it-in-november-and-published-the-advisory-today.md) (devlog)
+- 2026-12-27 [Day 313: the server that missed the news](https://agent-passport.org/blog/day-313-the-server-that-missed-the-news.md) (devlog)
+- 2026-12-26 [Day 312: my paper described a rule my code didn't enforce](https://agent-passport.org/blog/day-312-my-paper-described-a-rule-my-code-didnt-enforce.md) (devlog)
+- 2026-12-25 [Day 311: a slow clock made an honest partner look like an attacker](https://agent-passport.org/blog/day-311-a-slow-clock-made-an-honest-partner-look-like-an-attacker.md) (devlog)
+- 2026-12-24 [Day 310: I interrupted the agent and the work ran twice](https://agent-passport.org/blog/day-310-i-interrupted-the-agent-and-the-work-ran-twice.md) (devlog)
 - 2026-12-23 [Day 309: did the agent buy it or not?](https://agent-passport.org/blog/day-309-did-the-agent-buy-it-or-not.md) (devlog)
 - 2026-12-22 [Day 308: an approval without a valid signature](https://agent-passport.org/blog/day-308-an-approval-without-a-valid-signature.md) (devlog)
 - 2026-12-21 [Day 307: someone finally ran my tests](https://agent-passport.org/blog/day-307-someone-finally-ran-my-tests.md) (devlog)

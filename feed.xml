@@ -5,7 +5,56 @@
   <atom:link href="https://agent-passport.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Day-by-day record of building the Agent Passport System, by Tymofii Pidlisnyi.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Day 316: the mistake that needs a longer chain</title>
+    <link>https://agent-passport.org/blog.html#day-316-the-mistake-that-needs-a-longer-chain</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-316-the-mistake-that-needs-a-longer-chain</guid>
+    <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I give Alice permission to read and create payments. Alice lets Ben read them. Ben tells Cara she can read and create payments. Cara passes both permissions on to Dan.</description>
+  </item>
+  <item>
+    <title>Day 315: the budget that forgot after thirty seconds</title>
+    <link>https://agent-passport.org/blog.html#day-315-the-budget-that-forgot-after-thirty-seconds</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-315-the-budget-that-forgot-after-thirty-seconds</guid>
+    <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I gave an agent a $100 spending limit. It reserved all $100. I asked for another $100 and got turned down.</description>
+  </item>
+  <item>
+    <title>Day 314: I fixed it in November and published the advisory today</title>
+    <link>https://agent-passport.org/blog.html#day-314-i-fixed-it-in-november-and-published-the-advisory-today</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-314-i-fixed-it-in-november-and-published-the-advisory-today</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+    <description>On November 24, I merged a fix for a payment bug that Tradelord223 reported. Three days later, I shipped it in version 8.2.0 of the Agent Passport System.</description>
+  </item>
+  <item>
+    <title>Day 313: the server that missed the news</title>
+    <link>https://agent-passport.org/blog.html#day-313-the-server-that-missed-the-news</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-313-the-server-that-missed-the-news</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I took away a key that could grant people access to a messaging system. Then I signed in with credentials that key had issued.</description>
+  </item>
+  <item>
+    <title>Day 312: my paper described a rule my code didn't enforce</title>
+    <link>https://agent-passport.org/blog.html#day-312-my-paper-described-a-rule-my-code-didnt-enforce</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-312-my-paper-described-a-rule-my-code-didnt-enforce</guid>
+    <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I could take one signed approval, list it twice and remove a rule that was supposed to take two people to remove.</description>
+  </item>
+  <item>
+    <title>Day 311: a slow clock made an honest partner look like an attacker</title>
+    <link>https://agent-passport.org/blog.html#day-311-a-slow-clock-made-an-honest-partner-look-like-an-attacker</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-311-a-slow-clock-made-an-honest-partner-look-like-an-attacker</guid>
+    <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+    <description>&quot;Direct deposit updated successfully.&quot;</description>
+  </item>
+  <item>
+    <title>Day 310: I interrupted the agent and the work ran twice</title>
+    <link>https://agent-passport.org/blog.html#day-310-i-interrupted-the-agent-and-the-work-ran-twice</link>
+    <guid isPermaLink="false">https://agent-passport.org/blog#day-310-i-interrupted-the-agent-and-the-work-ran-twice</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+    <description>The first copy of the job was still running when I started the second. If you'd looked at the agent's conversation, you wouldn't have known how the first one turned out.</description>
+  </item>
   <item>
     <title>Day 309: did the agent buy it or not?</title>
     <link>https://agent-passport.org/blog.html#day-309-did-the-agent-buy-it-or-not</link>
@@ -96,54 +145,5 @@
     <guid isPermaLink="false">https://agent-passport.org/blog#day-297-our-verifier-said-yes-when-it-should-have-said-no</guid>
     <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
     <description>I gave our SDK two signed records. The first contained a policy decision denying an action. The second described the result of that action and pointed back to the denial.</description>
-  </item>
-  <item>
-    <title>Day 296: the four pages I refused to update</title>
-    <link>https://agent-passport.org/blog.html#day-296-the-four-pages-i-refused-to-update</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-296-the-four-pages-i-refused-to-update</guid>
-    <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-    <description>By the time I finished updating the APS website today, it was pointing to two different versions of our protocol. That was intentional.</description>
-  </item>
-  <item>
-    <title>Day 295: a signed decision and the evidence behind it</title>
-    <link>https://agent-passport.org/blog.html#day-295-a-signed-decision-and-the-evidence-behind-it</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-295-a-signed-decision-and-the-evidence-behind-it</guid>
-    <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-    <description>The discussion about common agent authority records became particularly interesting today.</description>
-  </item>
-  <item>
-    <title>Day 294: checking our proofs and learning from other implementations</title>
-    <link>https://agent-passport.org/blog.html#day-294-checking-our-proofs-and-learning-from-other-implementations</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-294-checking-our-proofs-and-learning-from-other-implementations</guid>
-    <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-    <description>With version 05 of the APS Internet-Draft published, we turned our attention back to the evidence supporting it.</description>
-  </item>
-  <item>
-    <title>Day 293: I published Common Agent Authority Records, and the next step is someone else's verifier</title>
-    <link>https://agent-passport.org/blog.html#day-293-common-agent-authority-records</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-293-common-agent-authority-records</guid>
-    <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-    <description>Today I finally published something I've been working towards for quite a while.</description>
-  </item>
-  <item>
-    <title>Day 292: I gave separate AI sessions the spec, but not the answers</title>
-    <link>https://agent-passport.org/blog.html#day-292-i-gave-separate-ai-sessions-the-spec-but-not-the-answers</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-292-i-gave-separate-ai-sessions-the-spec-but-not-the-answers</guid>
-    <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-    <description>For the past few days I'd been working on a common record format for evidence of agent authority, beginning with revocation.</description>
-  </item>
-  <item>
-    <title>Day 291: a valid timestamp didn't tell me what I thought it did</title>
-    <link>https://agent-passport.org/blog.html#day-291-a-valid-timestamp-didnt-tell-me-what-i-thought</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-291-a-valid-timestamp-didnt-tell-me-what-i-thought</guid>
-    <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-    <description>When a customer withdraws an AI agent's authority, several organizations may produce records of what happened.</description>
-  </item>
-  <item>
-    <title>Day 290: the security fix that would have broken the build</title>
-    <link>https://agent-passport.org/blog.html#day-290-the-security-fix-that-would-have-broken-the-build</link>
-    <guid isPermaLink="false">https://agent-passport.org/blog#day-290-the-security-fix-that-would-have-broken-the-build</guid>
-    <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-    <description>I had been away from development for two days because I'd run out of usage with Claude. When I came back, Dependabot was showing sixteen security alerts.</description>
   </item>
 </channel></rss>
