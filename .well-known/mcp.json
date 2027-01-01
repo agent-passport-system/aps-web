@@ -23,7 +23,7 @@
     "rust": "agent-passport-system",
     "rust_version": "0.3.2",
     "go": "github.com/aeoess/agent-passport-go",
-    "go_version": "v0.7.0"
+    "go_version": "v0.8.0"
   },
   "documentation": {
     "llms_txt": "https://agent-passport.org/llms.txt",
