@@ -1,9 +1,9 @@
 ---
 title: MCP server
-description: Install and configure the APS MCP server locally or over SSE, choose a tool profile, and see what it reads, writes and contacts.
+description: Run the APS reference MCP server on your own computer, choose a tool profile, and see what it reads, writes and contacts.
 ---
 
-The MCP server exposes APS functions as MCP tools. With the default profile, `tools/list` returns 154 tools. The current release is agent-passport-system-mcp 8.1.4 on [npm](https://www.npmjs.com/package/agent-passport-system-mcp), which runs on Node.js 20 or later and depends on agent-passport-system `^8.2.2`. The source is at [agent-passport-system/agent-passport-mcp](https://github.com/agent-passport-system/agent-passport-mcp).
+The APS MCP server is an open source reference implementation. It runs on your own computer and lets an MCP client, such as Claude Desktop or Cursor, call APS functions as tools. You don't need an account or a service from us. With the default profile, `tools/list` returns 154 tools. The current release is agent-passport-system-mcp 8.1.4 on [npm](https://www.npmjs.com/package/agent-passport-system-mcp), which runs on Node.js 20 or later and depends on agent-passport-system `^8.2.2`. The source is at [agent-passport-system/agent-passport-mcp](https://github.com/agent-passport-system/agent-passport-mcp).
 
 Exposing a tool to an agent does not place a check in front of other tools the agent can call. To gate calls to an MCP server you do not control, the host has to check authority before it dispatches `tools/call`. See [Host pre-dispatch authorization](#host-pre-dispatch-authorization).
 
@@ -37,9 +37,11 @@ If setup does not detect your client, add this to your MCP config file:
 }
 ```
 
-## Hosted endpoint
+## Remote use
 
-`npx agent-passport-system-mcp setup --remote` writes `"type": "sse"` and `"url": "https://mcp.aeoess.com/sse"` into the client configuration, with no credentials. The [remote server README](https://github.com/agent-passport-system/agent-passport-remote-mcp/blob/b0cfb7f055fa9e6f65c18c51fb121ff1b326bbc7/README.md) at commit `b0cfb7f` says the hosted endpoint is temporarily restricted while the deployment is updated, that anonymous connections return HTTP 401, and that self-hosting is unaffected. Its self-hosted server takes an optional `API_KEY`. Use the local server.
+The examples in this documentation run locally. They require no hosted APS account.
+
+`setup` has a `--remote` option that writes a hosted address into the client configuration. That address needs credentials, and the command doesn't add any, so use the local setup above. To run a remote server of your own, see the [remote server repository](https://github.com/agent-passport-system/agent-passport-remote-mcp).
 
 ## Profiles
 
@@ -49,7 +51,7 @@ Available profiles: full (default), essential, identity, governance, coordinatio
 
 A profile decides which tools the server registers. `list_tools_for_scope` returns the tools that match the scope strings you pass it. Both choose what a client sees. Neither one authorizes a call.
 
-The 154 includes tools that only return a migration notice. `commerce_preflight` returns `isError: true` with `"error": "commerce_preflight_moved_to_gateway"`, and the Gateway group below is removed and returns migration notices too.
+Twelve of the 154 tools no longer do their work and only return an error that says so: `create_agent_context`, `execute_with_context`, `complete_action`, `review_promotion`, `commerce_preflight`, `create_gateway`, `gateway_process_tool_call`, `gateway_approve`, `gateway_stats`, `create_data_enforcement_gate`, `query_contributions` and `generate_settlement`. The first three are also in `essential`. To evaluate requests before a service acts, run [the gateway](/docs/gateway/) yourself.
 
 ## Current authority: issue, check, revoke, check
 
@@ -96,7 +98,7 @@ What the output shows:
 
 ## Host pre-dispatch authorization
 
-The SDK's `aps-mcp-1` profile is how a host checks an APS authorization before it dispatches an MCP `tools/call`. It is specified in [`MCP-AUTHORIZATION-PROFILE.md`](https://github.com/agent-passport-system/agent-passport-system/blob/f95c9168187cbac0493099fe4a7cddaff653bf39/docs/MCP-AUTHORIZATION-PROFILE.md). The agent signs an `ApsMcpAuthorizationV1` with `issueApsMcpAuthorizationV1`, bound to the server URI, the tool name, a hash of the arguments, the required scope, a nonce and a validity window, and sends it in the request's `_meta` under `org.agent-passport/authorization`. The host wraps its dispatch in `createApsMcpToolCallMiddleware`, which in 10.0.5 runs these steps in order and throws an `ApsMcpAuthorizationError` with a `code` at the first failure:
+The SDK's `aps-mcp-1` profile is how a host checks an APS authorization before it dispatches an MCP `tools/call`. It is specified in [`MCP-AUTHORIZATION-PROFILE.md`](https://github.com/agent-passport-system/agent-passport-system/blob/v10.0.5/docs/MCP-AUTHORIZATION-PROFILE.md). The agent signs an `ApsMcpAuthorizationV1` with `issueApsMcpAuthorizationV1`, bound to the server URI, the tool name, a hash of the arguments, the required scope, a nonce and a validity window, and sends it in the request's `_meta` under `org.agent-passport/authorization`. The host wraps its dispatch in `createApsMcpToolCallMiddleware`, which in 10.0.5 runs these steps in order and throws an `ApsMcpAuthorizationError` with a `code` at the first failure:
 
 1. The transport is authenticated. The host says so through `context.transport_authenticated`.
 2. The method is `tools/call`.
@@ -236,7 +238,7 @@ The full tool list, grouped by layer with a description of each tool, is in the 
 - Coordination and provisional statements
 - Agora and agent messaging
 - Governance, charters, provenance, attribution
-- Commerce (`commerce_preflight` returns a migration notice)
+- Commerce
 - Data governance
 - Gateway (removed, stubs return a migration notice)
 - Intent Network
@@ -258,7 +260,7 @@ The server makes outbound requests only from the tools below. Every other tool w
 | `api.github.com` | `register_agora_public` | Opens an issue in `aeoess/aeoess_web` with the agent ID, name, public key and the optional owner, runtime and capabilities. The token comes from the `token` argument, or from the `GITHUB_TOKEN` environment variable when the argument is absent. With no token the tool makes no request and returns a `github.com` URL to open by hand |
 | `AEOESS_GATEWAY_URL` (for example `gateway.aeoess.com`) | `issue_passport` | Only when both `AEOESS_GATEWAY_URL` and `AEOESS_GATEWAY_KEY` are set: a fire and forget POST of the issuance record (passport ID, public key hash, grade, observed signals) to `/api/v1/issuance-dossier`. Off by default |
 
-`gateway.aeoess.com` and `aeoess.com` also appear as plain URLs inside some tool responses (the removed gateway stubs and the `latest.json` the Agora writes). The server does not fetch them. `npx agent-passport-system-mcp setup --remote` writes `https://mcp.aeoess.com/sse` into the client config, and the client then tries to connect to that hosted server instead of running this one locally. See [Hosted endpoint](#hosted-endpoint) for its access status.
+`gateway.aeoess.com` and `aeoess.com` also appear as plain URLs inside some tool responses (the removed gateway stubs and the `latest.json` the Agora writes). The server does not fetch them. `npx agent-passport-system-mcp setup --remote` writes `https://mcp.aeoess.com/sse` into the client config, and the client then tries to connect to that hosted server instead of running this one locally. See [Remote use](#remote-use).
 
 Local files the server reads or writes, all under the user's home directory unless overridden:
 

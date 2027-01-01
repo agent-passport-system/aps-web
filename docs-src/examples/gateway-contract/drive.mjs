@@ -1,14 +1,15 @@
 // Copyright (c) 2026 Tymofii Pidlisnyi
 // SPDX-License-Identifier: Apache-2.0
-// Drives a local agent-passport-gateway built from commit 2dad6916 through one integration:
+// Drives a local agent-passport-gateway built from release v0.5.3 through one integration:
 // signup, operator elevation, agent registration, root designation, a delegation, then
-// /evaluate for a permitted and a denied action in observe and enforce mode, the stored
-// evaluation receipts, and a check of the deny receipt's JWS against /.well-known/jwks.json.
+// /evaluate for a permitted and a denied action in observe and enforce mode, the admin key
+// that a mode change needs, the stored evaluation receipts and one admission decision record, and a check of the deny receipt's JWS against /.well-known/jwks.json.
 // The script starts the gateway as a child process on a fresh database and stops it at the end.
-// The printed API key is truncated, and the signup response's `message` text is left out.
+// The printed API keys are truncated, the account password is random and is not printed, and
+// `message` texts are left out.
 // Usage: node drive.mjs <gateway checkout with dist/ built>
 import { spawn } from 'node:child_process'
-import { createPublicKey, verify } from 'node:crypto'
+import { createPublicKey, randomBytes, verify } from 'node:crypto'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -31,15 +32,16 @@ async function start() {
 async function stop() { server.kill('SIGTERM'); await new Promise(r => server.once('exit', r)) }
 
 let apiKey = ''
-async function call(method, path, body, auth = true) {
+async function call(method, path, body, auth = true, key = apiKey) {
   const headers = { 'content-type': 'application/json' }
-  if (auth) headers.authorization = `Bearer ${apiKey}`
+  if (auth) headers.authorization = `Bearer ${key}`
   const res = await fetch(base + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   return { status: res.status, body: await res.json() }
 }
+const hidden = k => k === 'password'
 const show = (label, req, res) => {
   console.log(`## ${label}`)
-  if (req) console.log('request:', JSON.stringify(req))
+  if (req) console.log('request:', JSON.stringify(req, (k, v) => hidden(k) ? '(not printed)' : v))
   console.log(`response ${res.status}:`, JSON.stringify(res.body, (k, v) => k === 'api_key' ? `${String(v).slice(0, 8)}...(redacted)` : k === 'message' ? undefined : v))
   console.log('')
 }
@@ -48,10 +50,12 @@ await start()
 const health = await call('GET', '/healthz', null, false)
 show('GET /healthz', null, health)
 
-const signupReq = { name: 'Docs operator', email: 'operator@example.com' }
-const signup = await call('POST', '/api/v1/signup', signupReq, false)
+// An account with a password, because only the password can issue a tenant_admin key.
+const password = randomBytes(24).toString('base64url') + 'aA1'
+const signupReq = { name: 'Docs operator', email: 'operator@example.com', password }
+const signup = await call('POST', '/auth/email/signup', signupReq, false)
 apiKey = signup.body.api_key
-show('POST /api/v1/signup', signupReq, signup)
+show('POST /auth/email/signup', signupReq, signup)
 
 // The operator role is applied by a startup migration, so restart once after signup.
 await stop(); await start()
@@ -75,8 +79,15 @@ show('POST /api/v1/evaluate, in scope', evalReq, await call('POST', '/api/v1/eva
 const denyReq = { ...evalReq, scope_required: 'notes:write' }
 show('POST /api/v1/evaluate, out of scope, observe mode', denyReq, await call('POST', '/api/v1/evaluate', denyReq))
 const modeReq = { mode: 'enforce' }
-show('PUT /api/v1/modes', modeReq, await call('PUT', '/api/v1/modes', modeReq))
-show('POST /api/v1/evaluate, out of scope, enforce mode', denyReq, await call('POST', '/api/v1/evaluate', denyReq))
+show('PUT /api/v1/modes with the runtime key', modeReq, await call('PUT', '/api/v1/modes', modeReq))
+const issueReq = { email: 'operator@example.com', password }
+const admin = await call('POST', '/auth/tenant-admin/issue', issueReq, false)
+show('POST /auth/tenant-admin/issue', issueReq, admin)
+show('PUT /api/v1/modes with the tenant_admin key', modeReq, await call('PUT', '/api/v1/modes', modeReq, true, admin.body.api_key))
+show('POST /api/v1/evaluate with the tenant_admin key', evalReq, await call('POST', '/api/v1/evaluate', evalReq, true, admin.body.api_key))
+const enforced = await call('POST', '/api/v1/evaluate', denyReq)
+show('POST /api/v1/evaluate, out of scope, enforce mode', denyReq, enforced)
+show('GET /api/v1/admission-decisions/:evaluationId, for that request', null, await call('GET', `/api/v1/admission-decisions/${enforced.body.evaluation_id}`))
 
 const receipts = await call('GET', '/api/v1/receipts/recent')
 console.log('## GET /api/v1/receipts/recent, one line per receipt, in the order returned')

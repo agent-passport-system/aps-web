@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Commands, options, exit codes and local state of the agent-passport command line tool in agent-passport-system 10.0.1.
+description: Commands, options, exit codes and local state of the agent-passport command line tool in agent-passport-system 10.0.5.
 ---
 
 The command line tool is the `agent-passport` binary of the npm package `agent-passport-system`. In a project with the package installed, run it as `npx agent-passport <command>`. Without a local install, name the package so npm does not resolve a different package called `agent-passport`:
@@ -144,7 +144,7 @@ Synopsis. Audits the stored receipts against a Values Floor file and prints a pe
 
 ### prove
 
-`prove --beneficiary <id>` calls `proveContributions`, which throws a migration error in 10.0.1. The command exits 1.
+`prove --beneficiary <id>` calls `proveContributions`, which throws a migration error in 10.0.5. The command exits 1.
 
 ## Verification commands
 
@@ -214,7 +214,7 @@ agent-passport verify-regulated --receipt <receipt.json> --context <context.json
 
 Synopsis. Runs the stateless disposition verifier over a `RegulatedActionReceiptV0` and a caller supplied verification context, and prints the result as JSON. The context comes from the relying party. The verifier reads nothing else.
 
-Two runs on vectors V06 and V01 of the SDK's `aps-regulated-action-v0` conformance set ([`vectors.json`](https://github.com/agent-passport-system/agent-passport-system/blob/f95c9168187cbac0493099fe4a7cddaff653bf39/conformance/regulated-action/v0/vectors.json)), output reduced to three fields of the JSON result:
+Two runs on vectors V06 and V01 of the SDK's `aps-regulated-action-v0` conformance set ([`vectors.json`](https://github.com/agent-passport-system/agent-passport-system/blob/v10.0.5/conformance/regulated-action/v0/vectors.json)), output reduced to three fields of the JSON result:
 
 ```text
 $ npx agent-passport verify-regulated --receipt regulated/v06-receipt.json --context regulated/v06-context.json

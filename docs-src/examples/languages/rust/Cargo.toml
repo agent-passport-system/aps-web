@@ -1,0 +1,9 @@
+[package]
+name = "languages"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+agent-passport-system = "=0.3.2"
+serde_json = "1"

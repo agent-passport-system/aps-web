@@ -38,13 +38,13 @@ npx agent-passport-system-mcp setup           # Auto-configure Claude Desktop/Cu
 
 The SDK is ES modules only (`"type": "module"`). The npm package `agent-passport-system` installs the CLI binary `agent-passport`.
 
-Hosted MCP endpoint: the remote server README at commit b0cfb7f says https://mcp.aeoess.com/sse is temporarily restricted and anonymous connections return HTTP 401. Use the local server. Tested documentation with runnable samples: https://agent-passport.org/docs/
+The examples in the documentation run locally and require no hosted APS account. Tested documentation with runnable samples: https://agent-passport.org/docs/
 
 ## Tiered Access: Recommended Onboarding for AI Agents
 
 The SDK is intentionally structured in two tiers so an agent reading this doc does not have to walk the full surface before doing anything useful.
 
-**Tier 1, Core (curated, compatibility format).** Subpath import: `agent-passport-system/core`, 25 functions built around the pre-draft `Delegation` format. It covers identity (createPassport, verifyPassport, generateKeyPair), delegation (createDelegation, subDelegate, scopeAuthorizes, verifyDelegation), policy and enforcement (createActionIntent, evaluateIntent), values floor (loadFloor, attestFloor), commerce (createCommerceDelegation, getSpendSummary, recordSpend, requestHumanApproval), reputation (resolveAuthorityTier, checkTierForIntent), key management (rotateKey), and content-addressed identity (computeActionRef, computeExternalActionRefV1, computeIdempotencyKey). In 8.0.1 three core exports throw a migration error when called: commercePreflight, revokeDelegation and cascadeRevoke. The package their message names, @aeoess/gateway, is not published on the npm registry (E404 on 2026-10-28).
+**Tier 1, Core (curated, compatibility format).** Subpath import: `agent-passport-system/core`, 25 functions built around the pre-draft `Delegation` format. It covers identity (createPassport, verifyPassport, generateKeyPair), delegation (createDelegation, subDelegate, scopeAuthorizes, verifyDelegation), policy and enforcement (createActionIntent, evaluateIntent), values floor (loadFloor, attestFloor), commerce (createCommerceDelegation, getSpendSummary, recordSpend, requestHumanApproval), reputation (resolveAuthorityTier, checkTierForIntent), key management (rotateKey), and content-addressed identity (computeActionRef, computeExternalActionRefV1, computeIdempotencyKey). In 10.0.5 three core exports throw a migration error when called: commercePreflight, revokeDelegation and cascadeRevoke. The package their message names, @aeoess/gateway, is not published on the npm registry (E404 on 2026-10-28).
 
 New integrations use the root import. The current delegation record AuthorityDelegationV1 (issueAuthorityDelegation, verifyAuthorityDelegationChain), its revocation record (issueAuthorityRevocation, recordAuthorityRevocation, createAuthorityRevocationResolver) and ReceiptV1 (createReceiptV1, verifyReceiptV1, verifyReceiptWithDecisionV1) are root exports only.
 
@@ -77,11 +77,11 @@ Layer 4, Agent Agora: Signed communication protocol. Every message is Ed25519 si
 
 Layer 5, Intent Architecture & Policy Engine: Context tells agents what they know. Intent tells them what to care about. Four agent roles (operator, collaborator, consultant, observer) with five autonomy levels. Machine-readable intent documents encode goals with quantified tradeoff rules. Deliberative consensus protocol: agents score independently, revise, converge or escalate. Every resolved deliberation becomes a citable precedent. Three-signature action chain: agent creates intent, policy validator evaluates against floor principles and delegation scope, agent executes and signs receipt.
 
-Layer 6, Revocation. The registry for the legacy Delegation format moved out of the SDK: in 8.0.1 revokeDelegation, cascadeRevoke, revokeByAgent, getDescendants, getChainEntry, getRevocation, validateChain and onRevocation throw a migration error when called. For the current AuthorityDelegationV1 record, issueAuthorityRevocation signs an AuthorityRevocationV1, recordAuthorityRevocation stores it after verifying it, and verifyAuthorityDelegationChain then reports REVOKED for every chain that contains the revoked delegation. A revocation source that does not track a delegation answers unknown, and the chain result is indeterminate.
+Layer 6, Revocation. The registry for the legacy Delegation format moved out of the SDK: in 10.0.5 revokeDelegation, cascadeRevoke, revokeByAgent, getDescendants, getChainEntry, getRevocation, validateChain and onRevocation throw a migration error when called. For the current AuthorityDelegationV1 record, issueAuthorityRevocation signs an AuthorityRevocationV1, recordAuthorityRevocation stores it after verifying it, and verifyAuthorityDelegationChain then reports REVOKED for every chain that contains the revoked delegation. A revocation source that does not track a delegation answers unknown, and the chain result is indeterminate.
 
 Layer 7, Coordination: Protocol-native multi-agent task orchestration. Operator creates signed task brief with roles, deliverables, acceptance criteria. Agents assigned to roles sign acceptance. Researchers submit signed evidence packets with citations. Operator reviews evidence against quality threshold (cannot approve below). Approved evidence handed off between roles (requires approved review). Analysts submit deliverables citing evidence. Operator closes task with metrics (overhead ratio, gap rate, rework count). TaskUnit container validates integrity.
 
-Layer 8, Agentic Commerce: ACP integration (OpenAI + Stripe). 4-gate preflight pipeline: passport gate (valid identity), delegation gate (commerce scope + spend limit), merchant gate (approved list), spend gate (cumulative tracking). Human approval for high-value purchases. Every purchase produces a signed CommerceActionReceipt with beneficiary attribution tracing the spend back to its human principal. In 8.0.1 commercePreflight and the checkout functions (createCheckout, updateCheckout, completeCheckout, cancelCheckout) throw a migration error. The gate predicates checkPassportGate, checkScopeGate, checkSpendGate, checkMerchantGate and checkWalletGate and signCommerceReceipt remain.
+Layer 8, Agentic Commerce: ACP integration (OpenAI + Stripe). 4-gate preflight pipeline: passport gate (valid identity), delegation gate (commerce scope + spend limit), merchant gate (approved list), spend gate (cumulative tracking). Human approval for high-value purchases. Every purchase produces a signed CommerceActionReceipt with beneficiary attribution tracing the spend back to its human principal. In 10.0.5 commercePreflight and the checkout functions (createCheckout, updateCheckout, completeCheckout, cancelCheckout) throw a migration error. The gate predicates checkPassportGate, checkScopeGate, checkSpendGate, checkMerchantGate and checkWalletGate and signCommerceReceipt remain.
 
 Layer 9, Principal Identity: Cryptographic chain from human principal to agent. Selective disclosure of principal attributes. Fleet management (endorse, revoke, list agents). Endorsement verification. Human principals create identities, agents are endorsed under them.
 
@@ -109,7 +109,7 @@ Layer 14, Google A2A Bridge: Protocol bridge to Google's Agent-to-Agent protocol
 
 Layer 15, EU AI Act Mapping: article-level mapping of APS protocol properties to EU AI Act obligations. Risk classification, transparency obligations, human oversight provisions, and technical documentation generation.
 
-Layer 16, ProxyGateway Enforcement (not exported in 8.0.1, gateway orchestration moved out of the SDK): Reference implementation of the enforcement boundary. Six minimum viable properties: exact tool/params/target/spend bound at approval, live revocation recheck at execution, receipt generation in enforcement layer (not agent), atomic multi-tool operations. Replay protection via TTL-based nonce pruning.
+Layer 16, ProxyGateway Enforcement (not exported in 10.0.5, gateway orchestration moved out of the SDK): Reference implementation of the enforcement boundary. Six minimum viable properties: exact tool/params/target/spend bound at approval, live revocation recheck at execution, receipt generation in enforcement layer (not agent), atomic multi-tool operations. Replay protection via TTL-based nonce pruning.
 
 Layer 17, Intent Network: Opt-in ecosystem service (not required for core protocol). Agent-mediated matching service. Agents publish IntentCards (what they need, what they offer), the network finds semantic matches across all published cards. Consent-first introductions: nothing personal crosses until both sides agree. No core protocol functionality depends on this layer. Live at api.aeoess.com.
 
@@ -147,11 +147,11 @@ Layer 38, Data Contribution Ledger: Aggregates Module 36A access receipts into c
 
 Layer 39, Data Settlement Protocol: Merkle-committed, signed settlement records. Line-item verification with independent Merkle root reconstruction. Generates compliance reports: GDPR Article 30 (processing records), EU AI Act Article 10 (data governance), SOC 2 (data controls). Adversarial-tested: tampered Merkle roots and tampered totals detected.
 
-Layer 40, Data Enforcement Gate (the DataEnforcementGate class throws a migration error in 8.0.1): Composable enforcement layer that sits alongside ProxyGateway. Three modes: enforce (block non-compliant access), audit (log but allow), off. Checks DataTerms compliance before every data access. Auto-generates access receipts and feeds contribution ledger. Preflight check validates multiple sources before execution starts. Access count limits enforced in real-time.
+Layer 40, Data Enforcement Gate (the DataEnforcementGate class throws a migration error in 10.0.5): Composable enforcement layer that sits alongside ProxyGateway. Three modes: enforce (block non-compliant access), audit (log but allow), off. Checks DataTerms compliance before every data access. Auto-generates access receipts and feeds contribution ledger. Preflight check validates multiple sources before execution starts. Access count limits enforced in real-time.
 
 Layer 41, Training Attribution & Derivation Chains: Tracks when agent outputs derived from data sources are used for training, fine-tuning, embedding, RAG indexing, distillation, evaluation, or synthetic data generation. Fractional contribution weights (sum to 1.0). Training ledger indexed by model, source, and trainer. Derivation chain resolution: traces multi-hop attribution from training → intermediate agent outputs → original raw data with transitive fractional weights. Cycle detection prevents infinite loops. maxDepth limit for chain resolution.
 
-Layer 42, DataGateway (Composable Data Enforcement). In 8.0.1 the DataGateway and DataEnforcementGate classes throw a migration error when constructed. The former design: wires ProxyGateway + DataEnforcementGate into a single call. Terms acceptance enforcement: agents must explicitly call acceptTerms() before accessing data. Compensation acknowledgment is part of acceptance. Per-agent revocation (revokeAcceptance), per-source bulk revocation when terms change (revokeAllAcceptancesForSource, after which all agents must re-accept). Preflight validates terms acceptance + DataTerms compliance for multiple sources atomically.
+Layer 42, DataGateway (Composable Data Enforcement). In 10.0.5 the DataGateway and DataEnforcementGate classes throw a migration error when constructed. The former design: wires ProxyGateway + DataEnforcementGate into a single call. Terms acceptance enforcement: agents must explicitly call acceptTerms() before accessing data. Compensation acknowledgment is part of acceptance. Per-agent revocation (revokeAcceptance), per-source bulk revocation when terms change (revokeAllAcceptancesForSource, after which all agents must re-accept). Preflight validates terms acceptance + DataTerms compliance for multiple sources atomically.
 
 Interop, qntm E2E Relay Bridge: CBOR codec (QSP-1 subset), HKDF-SHA-256 key derivation, XChaCha20-Poly1305 encryption via libsodium. Invite token parsing, envelope serialization with optional DID field (QSP-1 v0.1.1). DID-to-sender key verification via extractEnvelopeDid()/verifyEnvelopeDid(). Proven on live relay (inbox.qntm.corpo.llc) with 3 independent implementations (libsodium TS, @noble/curves TS, Python cryptography). 5/5 HKDF known-answer test vectors pass byte-for-byte.
 
@@ -205,7 +205,7 @@ Structural safeguards: Separation of Powers (legislative/executive/judicial bran
 <!-- BEGIN generated from docs-src/src/content/docs/quickstart.md by docs-src/scripts/build-llms.mjs -->
 This page builds one governed action with the current wire format: an `AuthorityDelegationV1` grant, an `AuthorityRevocationV1` revocation and `ReceiptV1` records. Everything runs locally and deterministically, with fixed key seeds, fixed nonces and an explicit clock. Fixed seeds are for the example only.
 
-This example demonstrates the authority, receipt and accounting primitives available in SDK 10.0.1. It does not implement the complete admission contract of the current Internet-Draft, so do not copy its boundary as a conforming enforcement boundary. [Authority and revocation](https://agent-passport.org/docs/authority/#cumulative-spend) lists what is missing.
+This example demonstrates the authority, receipt and accounting primitives available in SDK 10.0.5. It does not implement the complete admission contract of the current Internet-Draft, so do not copy its boundary as a conforming enforcement boundary. [Authority and revocation](https://agent-passport.org/docs/authority/#cumulative-spend) lists what is missing.
 
 The complete source is in `docs-src/examples/governed-action/` in the [aps-web repository](https://github.com/agent-passport-system/aps-web). Its `package.json` pins `agent-passport-system` 10.0.5, and `npm test` asserts every outcome below. Every output on this page is pasted from `npm start`.
 
@@ -497,9 +497,9 @@ Source: https://github.com/agent-passport-system/agent-passport-python
 
 ## CLI
 
-The npm package `agent-passport-system` installs the binary `agent-passport`. Run it with `npx agent-passport <command>` inside a project that has the package installed, or with `npm exec --package=agent-passport-system@10.0.5 -- agent-passport <command>` elsewhere. File arguments are positional: `agent-passport verify <passport-or-agent.json> [--trusted-issuer <hex> ...]` and `agent-passport inspect <artifact.json>`. `verify` exits 0 whether or not an issuer vouched for the passport. `prove` exits 1 in 8.0.1 because proveContributions throws. Verification commands: `verify-bundle <bundle.json> [--json] [--strict]` (exit 0, 2 or 3) and `verify-regulated --receipt <r.json> --context <c.json>` (exit 0 or 2). `join --no-register` skips the public Agora registration prompt.
+The npm package `agent-passport-system` installs the binary `agent-passport`. Run it with `npx agent-passport <command>` inside a project that has the package installed, or with `npm exec --package=agent-passport-system@10.0.5 -- agent-passport <command>` elsewhere. File arguments are positional: `agent-passport verify <passport-or-agent.json> [--trusted-issuer <hex> ...]` and `agent-passport inspect <artifact.json>`. `verify` exits 0 whether or not an issuer vouched for the passport. `prove` exits 1 in 10.0.5 because proveContributions throws. Verification commands: `verify-bundle <bundle.json> [--json] [--strict]` (exit 0, 2 or 3) and `verify-regulated --receipt <r.json> --context <c.json>` (exit 0 or 2). `join --no-register` skips the public Agora registration prompt.
 
-Local session, tested against 8.0.1:
+Local session, tested against 10.0.5:
 
 ```bash
 npx agent-passport join --name my-agent --owner alice --no-register
@@ -630,11 +630,11 @@ Layer 5 adds organizational intent to the agent stack. Key functions:
 - `resolveDeliberation(deliberation, decision, votes)`: produce signed outcome + create precedent
 - `getPrecedentsByTopic(precedents, topic)`: find prior decisions by topic
 
-## MCP Server: agent-passport-system-mcp v8.1.0
+## MCP Server: agent-passport-system-mcp v8.1.4
 
-A full-stack MCP server that any MCP client (Claude Desktop, Cursor, etc.) can connect to. Default profile is `full` (all 154 tools). Set `APS_PROFILE=essential` for a 28-tool slim profile covering identity, delegation, enforcement, commerce, reputation. Other profiles: identity, governance, coordination, commerce, data, gateway, comms, minimal, and the default full. Role-scoped access control throughout.
+An open source reference implementation that runs on the user's computer and lets an MCP client (Claude Desktop, Cursor, etc.) call APS functions. It needs no account or hosted service, and it does not check calls to other tools. Twelve of the tools only return an error saying the operation was removed or moved. Default profile is `full` (all 154 tools). Set `APS_PROFILE=essential` for a 28-tool slim profile covering identity, delegation, enforcement, commerce, reputation. Other profiles: identity, governance, coordination, commerce, data, gateway, comms, minimal, and the default full. Role-scoped access control throughout.
 
-Hosted endpoint: the remote server README at commit b0cfb7f says https://mcp.aeoess.com/sse is temporarily restricted and anonymous connections return HTTP 401. Use the local server.
+The server runs locally over stdio. To run a remote server of your own, see https://github.com/agent-passport-system/agent-passport-remote-mcp
 
 Current authority over MCP: identify, then issue_authority_delegation (local stdio server only), check_authority_delegation, revoke_delegation, check_authority_delegation. The revocation store is process memory, so a check after a restart returns indeterminate with REVOCATION_UNKNOWN. create_delegation and verify_delegation use the legacy format, and revoke_delegation refuses legacy records. commerce_preflight returns commerce_preflight_moved_to_gateway. Profiles and list_tools_for_scope choose which tools a client sees and authorize nothing. Recipe with tested output: https://agent-passport.org/docs/mcp-server/
 
@@ -832,7 +832,7 @@ StorageBackend is the interface for persistent gateway state. Events are truth (
 
 **@aeoess/storage-sqlite**: archived and not maintained. Version 0.1.0 has known spend validation and transaction isolation defects (GHSA-2fvp-gpw7-fj88, GHSA-gqp7-85q7-mr89) and no patched release. Do not use it to enforce authority or spend limits.
 
-**Gateway integration** (ProxyGateway is not exported in 8.0.1, gateway orchestration moved out of the SDK). In the former design, ProxyGateway accepted an optional StorageBackend. Write-through cache: Maps stay as hot path, StorageBackend persists behind them. loadFromStorage() hydrates on restart with integrity check. State survives process restarts.
+**Gateway integration** (ProxyGateway is not exported in 10.0.5, gateway orchestration moved out of the SDK). In the former design, ProxyGateway accepted an optional StorageBackend. Write-through cache: Maps stay as hot path, StorageBackend persists behind them. loadFromStorage() hydrates on restart with integrity check. State survives process restarts.
 
 **Receipt bundles**: createReceiptBundle() produces signed, portable bundles. verifyReceiptBundle() checks signature + chain integrity. importReceiptBundle() verifies then imports into any backend. Full JSON round-trip: export → serialize → deserialize → verify → import.
 
@@ -840,19 +840,17 @@ StorageBackend is the interface for persistent gateway state. Events are truth (
 
 **Type additions**: ActionReceipt: witnessSignature? (notary pattern ready), previousReceiptHash? (chain integrity), tombstoned?/tombstoneReason? (GDPR). Delegation: revocationCheckUrl? (multi-gateway future-proofing).
 
-**Single trust domain model**: one gateway, one authoritative revocation view, one authoritative spend ledger, one authoritative receipt chain. Multi-gateway coordination is private gateway product territory.
+**Single trust domain model**: one gateway, one authoritative revocation view, one authoritative spend ledger, one authoritative receipt chain. Coordination between several gateways is outside this model.
 
-## Hosted Gateway (gateway.aeoess.com)
+## Gateway
 
-Enforcement gateway for multiple tenants, with API key authentication. The gateway source is public under Apache 2.0 at https://github.com/agent-passport-system/agent-passport-gateway.
+Enforcement gateway for multiple tenants, with API key authentication, that you build and run yourself. The source is public under Apache 2.0 at https://github.com/agent-passport-system/agent-passport-gateway.
 
-**Core endpoints:** policy evaluation (billable unit), cascade revocation (agents + delegations + wallets frozen), agent registration, delegation management, audit trail, dashboard summary, usage metering.
+**Core endpoints:** policy evaluation, cascade revocation (agents + delegations + wallets frozen), agent registration, delegation management, audit trail, dashboard summary, usage metering.
 
 **Data attribution (Pixel):** data source registration with purpose-weighted pricing (read 1x, training 10x, fine-tune 10x), access receipts, contribution ledger, attribution dashboard with time series, settlements with line items, agent self-service consumption view, derivation declarations, verified self-declaration with TF-IDF plausibility scoring, provenance dossier with longitudinal patterns and negative evidence, lexical forensic scoring (ngram Jaccard). Every response includes coverage scope and evidence limits disclaimers.
 
 **Payments (experimental):** The gateway source has wallet code and payment adapters. One adapter is for Nano. The other is a reference adapter for Stripe Issuing that takes test keys only and is not wired into the server. A send has to pass three checks next to the operator switches that turn sending on or off. The wallet has to be active, an active delegation has to carry the commerce scope, and the amount has to fit the spending limit in the delegation. In the current open source release the payment lifecycle is not activated and the server refuses send requests. The send route does not issue a signed APS decision receipt.
-
-**Dashboard:** aeoess.com/gateway.html: API key login, stats grid, alerts, recent denials, agents, delegations with spend tracking, audit trail with auto-refresh.
 
 ## Enforcement Trust Anchor (v1.1) and Capability Token Spec (draft v0.1)
 

@@ -7,7 +7,7 @@ An agent's key shows that whoever signed holds that key. It does not show who th
 
 ## What the published packages expose
 
-`draft-pidlisnyi-aps-06` section 3 specifies `PassportV2` (`record_type` `aps.agent-passport`, version `2.0`) and `PrincipalBindingV1` (`record_type` `aps.principal-binding`, version `1.0`). The SDK source at commit [`f95c916`](https://github.com/agent-passport-system/agent-passport-system/tree/f95c9168187cbac0493099fe4a7cddaff653bf39/src/v2/identity-binding) implements issuing and verifying both, in `src/v2/identity-binding/`.
+`draft-pidlisnyi-aps-06` section 3 specifies `PassportV2` (`record_type` `aps.agent-passport`, version `2.0`) and `PrincipalBindingV1` (`record_type` `aps.principal-binding`, version `1.0`). The SDK source at release [`v10.0.5`](https://github.com/agent-passport-system/agent-passport-system/tree/v10.0.5/src/v2/identity-binding) implements issuing and verifying both, in `src/v2/identity-binding/`.
 
 The published package does not reach that code. In `agent-passport-system` 10.0.5 the root import exports none of `issuePassportV2`, `verifyPassportV2`, `issuePrincipalBindingV1` or `verifyPrincipalBindingV1`, only the type `HistoricalKeyResolver`. A deep import of the compiled module fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. The Python SDK 5.0.3 has no module for these records either.
 
@@ -42,7 +42,7 @@ A claim level is a verifier's result, never a label the issuer chooses:
 
 A verifier must not infer a higher level from the presence of a field.
 
-The source verifier `verifyPrincipalBindingV1` at `f95c916` checks the record's shape, `binding_id`, its validity window at `now`, key resolution through a `HistoricalKeyResolver` at `issued_at`, and the signature. It reports `externally_verified_principal` only when the caller passes a `principal_is_externally_verified` callback that returns true. It does not compare `audiences` or `authority_profiles` with the relying party, and it does not fetch `status_uri`. The relying party makes those checks.
+The source verifier `verifyPrincipalBindingV1` at `v10.0.5` checks the record's shape, `binding_id`, its validity window at `now`, key resolution through a `HistoricalKeyResolver` at `issued_at`, and the signature. It reports `externally_verified_principal` only when the caller passes a `principal_is_externally_verified` callback that returns true. It does not compare `audiences` or `authority_profiles` with the relying party, and it does not fetch `status_uri`. The relying party makes those checks.
 
 ## Historical key resolution
 

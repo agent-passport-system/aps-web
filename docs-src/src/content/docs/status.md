@@ -45,13 +45,13 @@ These are document requirements on a claim. No released package emits a per-vect
 
 ## Verify your implementation
 
-The APS corpus in the Agent Authority Conformance lab holds byte-level vectors, verifier adapters and run reports. At commit `f6890d99`:
+The APS corpus in the Agent Authority Conformance lab holds byte-level vectors, verifier adapters and run reports. At commit `db8af3c`:
 
 ```bash
 npm ci --include=dev && npm test
 ```
 
-That run, on a copy of the corpus at that commit with Node.js 24, exited 0 for both commands and ended with:
+That run, on a clone of the corpus at that commit with Node.js 24 on 1 January 2027, exited 0 for both commands and ended with:
 
 ```text
 PASSED: reference-boundary matched every presentation, every defective policy matched its declared categories

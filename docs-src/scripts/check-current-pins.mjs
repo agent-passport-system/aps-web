@@ -6,7 +6,7 @@
 // one of them names a different release than project-state.json, so a release that
 // was not carried into the docs is caught at build time instead of by a reader.
 // Dated statements about an older release ("tested against 8.0.1") are not install
-// commands and are not checked.
+// commands and are checked by check-prose-versions.mjs instead.
 // Usage: node docs-src/scripts/check-current-pins.mjs
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -38,9 +38,7 @@ const rules = [
 // Pins that deliberately name an older release, each with its reason. A page listed
 // here is a dated snapshot whose programs were tested against that release, so moving
 // the pin means rerunning them.
-const snapshots = [
-  { file: 'docs-src/src/content/docs/compatibility.md', pin: 'npm install agent-passport-system@8.1.1', reason: 'tested snapshot of the older social contract API' },
-]
+const snapshots = []
 
 const problems = []
 let checked = 0
