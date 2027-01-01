@@ -12,6 +12,8 @@ The four SDKs do not share one feature set. Pick the SDK by the artifact you hav
 | Go | `github.com/aeoess/agent-passport-go` v0.7.0 | `d3722ca` |
 | Rust | crates.io `agent-passport-system` 0.3.0, library `agent_passport` | `7e0eb82` |
 
+The Go column describes v0.7.0, the release that was checked. The current Go release is [v0.8.0](https://github.com/agent-passport-system/agent-passport-go/releases/tag/v0.8.0). It changes no exported functions or types and needs Go 1.25 or later. The checks below were not repeated for it.
+
 The Go module path is `github.com/aeoess/agent-passport-go`, as `go.mod` declares. The repository now lives under the `agent-passport-system` GitHub organization, and the import path is unchanged.
 
 ## Artifact support
@@ -51,7 +53,7 @@ Shared names across languages do not prove the same bytes or the same results. N
 | --- | --- | --- |
 | TypeScript | `"node": ">=18.0.0"`, ES modules | Run on Node.js 24.11.1, see [Install](/docs/install/#typescript) |
 | Python | `requires-python = ">=3.10"` | Run on Python 3.14.6, see [Install](/docs/install/#python) |
-| Go | `go 1.22` | Built offline on go1.26.3 against the published v0.7.0 files. `go get` itself was not run for this page |
+| Go | `go 1.22` in v0.7.0, `go 1.25.0` in v0.8.0 | v0.7.0 was built offline on go1.26.3 against its published files. v0.8.0 was installed with `go get` and run, see [Install](/docs/install/#go) |
 | Rust | `edition = "2021"`, no `rust-version` field | Built offline on rustc 1.95.0 against the published 0.3.0 files. `cargo add` itself was not run for this page |
 
 The Rust crate declares no minimum compiler version, so none is given here. The minimum versions in the manifests were not run.

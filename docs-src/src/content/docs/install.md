@@ -8,7 +8,7 @@ description: Install commands, runtime requirements and a smoke check for the Ty
 | [TypeScript SDK on npm](https://www.npmjs.com/package/agent-passport-system) | 10.0.5 | Node.js 18 or later, ES modules only | `npm install agent-passport-system@10.0.5` |
 | [Python SDK on PyPI](https://pypi.org/project/agent-passport-system/) | 5.0.3 | Python 3.10 or later | `pip install agent-passport-system==5.0.3` |
 | [Rust SDK on crates.io](https://crates.io/crates/agent-passport-system) | 0.3.2 | No minimum compiler version is declared | `cargo add agent-passport-system@0.3.2` |
-| [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.7.0 | `go 1.22` in `go.mod` | `go get github.com/aeoess/agent-passport-go@v0.7.0` |
+| [Go SDK on pkg.go.dev](https://pkg.go.dev/github.com/aeoess/agent-passport-go) | v0.8.0 | Go 1.25 or later | `go get github.com/aeoess/agent-passport-go@v0.8.0` |
 | [MCP server on npm](https://www.npmjs.com/package/agent-passport-system-mcp) | 8.1.4 | Node.js 20 or later | `npm install agent-passport-system-mcp@8.1.4` |
 
 The four SDKs do different jobs. TypeScript and Python issue and verify the current `AuthorityDelegationV1` record and its revocation record. The Rust crate only verifies, it creates no artifacts. The Go module signs and verifies its own chain shape. Check that the SDK you pick can produce or verify the artifact your peer sends before you build on it. [Languages and artifacts](/docs/languages/) has the table by artifact and operation.
@@ -270,10 +270,12 @@ The library crate is `agent_passport`. It verifies artifacts and creates none. F
 Go has no registry publish step. The module is fetched by its declared module path, which stays `github.com/aeoess/agent-passport-go` even though the repository now lives under another GitHub organization:
 
 ```bash
-go get github.com/aeoess/agent-passport-go@v0.7.0
+go get github.com/aeoess/agent-passport-go@v0.8.0
 ```
 
-This command was not run for this page.
+For this page the command was run in new modules with an empty module cache, on go1.25.0 and go1.26.3. The module came from the public Go proxy. In both, a small program that imports `actionref` and calls `CanonicalizeScopes` built and ran.
+
+v0.8.0 raises the minimum Go version from 1.22 to 1.25 and updates two dependencies with published security advisories. No exported functions or types changed. See the [release notes](https://github.com/agent-passport-system/agent-passport-go/releases/tag/v0.8.0).
 
 ## MCP server
 
