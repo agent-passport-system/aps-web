@@ -17,46 +17,48 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/agent-passport-system/agent-passport-system' },
       ],
       sidebar: [
+        { label: 'Build with APS', slug: 'index' },
         {
-          label: 'Start',
+          label: 'Start here',
           items: [
-            { label: 'Build with APS', slug: 'index' },
+            { label: 'How APS works', slug: 'how-aps-works' },
             { label: 'Install', slug: 'install' },
             { label: 'Quickstart', slug: 'quickstart' },
-            { label: 'Core concepts', slug: 'concepts' },
           ],
         },
         {
-          label: 'Use APS',
+          label: 'Integrate',
           items: [
-            { label: 'The gateway', slug: 'gateway' },
-            { label: 'MCP server', slug: 'mcp-server' },
-            { label: 'Authority and revocation', slug: 'authority' },
-            { label: 'Identity and principal binding', slug: 'identity' },
-            { label: 'Receipt families and verification', slug: 'receipt-verification' },
-            { label: 'Receipts: what they prove', slug: 'receipts' },
+            { label: 'Protect an HTTP API', slug: 'gateway' },
+            { label: 'Check MCP tool calls', slug: 'mcp-tool-calls' },
+            { label: 'Use the MCP server', slug: 'mcp-server' },
+            { label: 'Verify records', slug: 'receipt-verification' },
           ],
         },
         {
-          label: 'Implement the protocol',
+          label: 'Understand',
+          items: [
+            { label: 'Core concepts', slug: 'concepts' },
+            { label: 'Identity', slug: 'identity' },
+            { label: 'Authority and revocation', slug: 'authority' },
+            { label: 'Receipts', slug: 'receipts' },
+          ],
+        },
+        {
+          label: 'Implement and test',
           items: [
             { label: 'Specifications', slug: 'specs' },
-            { label: 'Signed bytes and references', slug: 'signed-bytes' },
-            { label: 'Status and conformance', slug: 'status' },
-            { label: 'Languages and artifacts', slug: 'languages' },
+            { label: 'Signed bytes', slug: 'signed-bytes' },
+            { label: 'Language support', slug: 'languages' },
+            { label: 'Conformance', slug: 'status' },
           ],
         },
         {
           label: 'Reference',
           items: [
-            { label: 'API reference', slug: 'api' },
-            { label: 'CLI reference', slug: 'cli' },
-            { label: 'Compatibility: social contract API', slug: 'compatibility' },
-          ],
-        },
-        {
-          label: 'More',
-          items: [
+            { label: 'API', slug: 'api' },
+            { label: 'CLI', slug: 'cli' },
+            { label: 'Older formats', slug: 'compatibility' },
             { label: 'Compliance evidence', slug: 'evidence' },
             { label: 'Related work', slug: 'federation' },
           ],

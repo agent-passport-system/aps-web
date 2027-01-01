@@ -1,0 +1,4 @@
+withdrawal signed by the owner: valid
+order-1001: permit | permission in force | decision valid | result valid
+order-1002: deny | permission not in force (REVOKED) | decision valid | result none
+altered copy: invalid

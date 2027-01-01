@@ -160,7 +160,7 @@ createApsMcpToolCallMiddleware(options: { mcp_server: string; resolve_key: Histo
 computeMcpArgumentsHashV1(argumentsValue: Record<string, unknown>): string
 ```
 
-`APS_MCP_AUTHORIZATION_META` is `org.agent-passport/authorization`, the `_meta` key the authorization travels under. `verifyApsMcpAuthorizationV1` takes an optional `now`. The middleware takes none and checks the window against the system clock. The middleware throws `ApsMcpAuthorizationError` with a `code` at the first failed step and calls `dispatch` only when every step passes. The steps and a tested host are on [MCP server](https://agent-passport.org/docs/mcp-server/#host-pre-dispatch-authorization).
+`APS_MCP_AUTHORIZATION_META` is `org.agent-passport/authorization`, the `_meta` key the authorization travels under. `verifyApsMcpAuthorizationV1` takes an optional `now`. The middleware takes none and checks the window against the system clock. The middleware throws `ApsMcpAuthorizationError` with a `code` at the first failed step and calls `dispatch` only when every step passes. The steps and a tested host are on [MCP server](https://agent-passport.org/docs/mcp-tool-calls/).
 
 ## Canonicalization
 

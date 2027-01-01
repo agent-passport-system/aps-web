@@ -1,0 +1,4 @@
+1. permission signed: refunds up to 50, 200 in total, until 17:00
+2. refund of 20 on order-1001: permit | payment provider calls: 1
+3. permission withdrawn at 10:05, recorded by the service: true
+4. refund of 15 on order-1002: deny REVOKED | payment provider calls: 1

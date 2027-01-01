@@ -109,6 +109,7 @@ __pycache__/
 # Docs site source (Astro + Starlight). Build output lands in docs/ and is committed.
 docs-src/node_modules/
 docs-src/.astro/
+docs-src/examples/governed-action/refund-evidence/
 !docs-src/package.json
 !docs-src/package-lock.json
 !docs-src/examples/governed-action/package.json
