@@ -7,17 +7,28 @@ The SDK gives you the primitives. The open source gateway runs them as an authen
 
 A decision is only a gate when the gateway, or code that obeys its decision, is the only path to the resource. The gateway refuses nothing that never reaches it. An agent that holds its own credentials for the resource can bypass it. Keeping resource credentials behind the boundary is part of the deployment.
 
-The hosted gateway is a separate product. Nothing on this page describes what a hosted deployment does. For that, contact [signal@aeoess.com](mailto:signal@aeoess.com).
+This page describes the gateway you run yourself. It requires no hosted APS account.
 
-## Integration contract at commit 2dad6916
+:::caution[Run 0.5.3 or later]
+Version 0.4.1, which this page described before, is affected by published security advisories, and so is every release before 0.5.3. Two of the fixes in 0.5.3 change what an integration has to do:
 
-Everything in this section describes the public source at commit [`2dad6916`](https://github.com/agent-passport-system/agent-passport-gateway/tree/2dad6916765d3fbaeb805b3b3894892803e47986), version 0.4.1. The responses are from one run of [`drive.mjs`](https://github.com/agent-passport-system/aps-web/blob/main/docs-src/examples/gateway-contract/drive.mjs) against a local build of that commit with a fresh SQLite database, on 28 October 2026. Identifiers and timestamps change on every run. The full output is in `run-output.txt` beside the script.
+- A runtime key can no longer change the enforcement mode ([GHSA-927v-pr99-f6w3](https://github.com/agent-passport-system/agent-passport-gateway/security/advisories/GHSA-927v-pr99-f6w3)).
+- A runtime key can no longer replace an agent's signing key ([GHSA-4p2j-hph3-vwrq](https://github.com/agent-passport-system/agent-passport-gateway/security/advisories/GHSA-4p2j-hph3-vwrq)).
 
-The gateway's lockfile resolves `agent-passport-system` 3.3.1, not 8.0.1. Its delegations are rows in its own database, and the current `AuthorityDelegationV1` record is not among the formats it reads.
+The [advisory list](https://github.com/agent-passport-system/agent-passport-gateway/security/advisories) has the rest. Read the upgrade notes in the [changelog](https://github.com/agent-passport-system/agent-passport-gateway/blob/v0.5.3/CHANGELOG.md) before you move an existing deployment.
+
+These notes cover the advisories published so far. They are not a security review of the release, so do your own before you use it in production.
+:::
+
+## Integration contract in 0.5.3
+
+Everything in this section describes release [`v0.5.3`](https://github.com/agent-passport-system/agent-passport-gateway/tree/v0.5.3), commit `89f4421`. The responses are from one run of [`drive.mjs`](https://github.com/agent-passport-system/aps-web/blob/main/docs-src/examples/gateway-contract/drive.mjs) against a local build of that release with a fresh SQLite database, on 1 January 2027. Identifiers and timestamps change on every run. The full output is in `run-output.txt` beside the script.
+
+The gateway's lockfile resolves `agent-passport-system` 3.3.1, an older release line than the 10.0.5 these docs teach. Its delegations are rows in its own database, and the current `AuthorityDelegationV1` record is not among the formats it reads.
 
 ### Authentication and tenant bootstrap
 
-Every `/api/v1` route except signup sits behind an API key. Without one, `POST /api/v1/evaluate` answers HTTP 401:
+The `/api/v1` routes used on this page need an API key. Without one, `POST /api/v1/evaluate` answers HTTP 401:
 
 ```json
 {
@@ -25,7 +36,20 @@ Every `/api/v1` route except signup sits behind an API key. Without one, `POST /
 }
 ```
 
-`POST /api/v1/signup` with `{"name": ..., "email": ...}` creates a tenant on the free plan and returns its `api_key` once. Send it as `Authorization: Bearer <api_key>`. A tenant whose email matches `GATEWAY_OPERATOR_EMAIL` is given the `admin` role by a migration that runs at startup, so the run restarts the gateway once after signup.
+`POST /auth/email/signup` with `{"name": ..., "email": ..., "password": ...}` creates a tenant on the free plan and returns its `api_key` once. This is a runtime key. Send it as `Authorization: Bearer <api_key>`. `POST /api/v1/signup` creates a tenant without a password, and a tenant without one cannot issue the admin key described below.
+
+The free plan allows three active agents and 1,000 evaluations a month, on a gateway you run yourself too. Past the limits, 0.5.3 answers HTTP 403 for a new agent and HTTP 429 for an evaluation. The release has no route or setting that raises them, because only its Stripe integration changes a tenant's plan. Plan for this before you put real traffic on it.
+
+There are two kinds of key, and a tenant needs both:
+
+| Key | How you get it | What it is for |
+| --- | --- | --- |
+| Runtime key | Returned at signup | Registering agents, granting delegations, evaluating requests |
+| `tenant_admin` key | `POST /auth/tenant-admin/issue` with the account's email and password. It expires after 15 minutes | Changing the enforcement mode, managing approvers, emergency key rotation |
+
+In the run, `/evaluate` refused the `tenant_admin` key with HTTP 403 and `tenant_admin_scope`. Keep the account password away from the agents and services that hold the runtime key.
+
+The operator role is separate from both. A tenant whose email matches `GATEWAY_OPERATOR_EMAIL` is given the `admin` role by a migration that runs at startup, so the run restarts the gateway once after signup.
 
 The gateway signs deny receipts with its own Ed25519 key. It generates that key on first start and stores the private key as hex in the `gateway_identity` table of its database. The public key is served at `/.well-known/jwks.json` with `kid` `gateway-v1`.
 
@@ -39,7 +63,7 @@ The gateway signs deny receipts with its own Ed25519 key. It generates that key 
 }
 ```
 
-`POST /api/v1/root-designations` with `{"agent_id": "docs-principal"}` requires the admin role. Then `POST /api/v1/delegations` with
+`POST /api/v1/root-designations` with `{"agent_id": "docs-principal"}` requires the operator's `admin` role. Then `POST /api/v1/delegations` with
 
 ```json
 {
@@ -53,7 +77,7 @@ The gateway signs deny receipts with its own Ed25519 key. It generates that key 
 }
 ```
 
-returns `{"id": ..., "status": "active"}`. Any holder of the tenant's API key can make these calls. The gateway does not ask the principal or the agent to sign the delegation or the evaluation request. The registered public keys are not used on these routes.
+returns `{"id": ..., "status": "active"}`. Any holder of the tenant's runtime key can register agents and grant delegations. The gateway does not ask the principal or the agent to sign the delegation or the evaluation request. The registered public keys are not used on these routes.
 
 ### Evaluate
 
@@ -61,7 +85,8 @@ returns `{"id": ..., "status": "active"}`. Any holder of the tenant's API key ca
 
 ```json
 {
-  "evaluation_id": "3acf5b66-3fc5-427b-b19e-c0aecab84331",
+  "evaluation_id": "c9ab772d-a48c-4930-aed3-da34cf37679f",
+  "admission_digest": "33e29671e404c89113ef3ff3cdcf966a763e076f2cc7fe30bacf60ae0f8e52b2",
   "verdict": "permit",
   "reason": "Permitted: scope \"notes:read\" authorized",
   "recovery": null,
@@ -81,6 +106,7 @@ returns `{"id": ..., "status": "active"}`. Any holder of the tenant's API key ca
     "scope_required": "notes:read"
   },
   "mode": "observe",
+  "mode_source": "default",
   "effective_verdict": "permit",
   "enforced": false,
   "mode_effect": "permit",
@@ -91,8 +117,27 @@ returns `{"id": ..., "status": "active"}`. Any holder of the tenant's API key ca
 
 Two fields decide what the caller does:
 
-- `verdict` is the policy result. `effective_verdict` is what the mode lets through. A new tenant runs in `observe` mode, and in `observe` an out of scope request comes back with `"verdict": "deny"` and `"effective_verdict": "permit"`, `"would_have_been_denied": true`. Only `PUT /api/v1/modes` with `{"mode": "enforce"}` (or `emergency`, or `approval` for high risk actions) makes `effective_verdict` a `deny`. After that call the same request returned `"effective_verdict": "deny"`, `"enforced": true`, `"mode_effect": "block"`. In `emergency` mode a high risk permit is blocked as well.
+- `verdict` is the policy result. `effective_verdict` is what the mode lets through. A new tenant runs in `observe` mode, and in `observe` an out of scope request comes back with `"verdict": "deny"` and `"effective_verdict": "permit"`, `"would_have_been_denied": true`. To have such a request refused, set the mode to `enforce`, as described below. After that the same request returned `"effective_verdict": "deny"`, `"enforced": true`, `"mode_effect": "block"`. In `emergency` mode a high risk permit is blocked as well.
 - The freshness tier comes from the part of `action_type` before the first colon. `read:note` is tier 0. An unrecognized class is tier 2, which denies when no freshness evidence is supplied. An `action_type` of `notes.read` has no colon, so it is unrecognized, and without freshness evidence it is denied with `freshness_tier2_no_evidence` even inside the delegation.
+
+- `admission_digest` identifies the admission decision record that the gateway stored for this request. `GET /api/v1/admission-decisions/:evaluationId` returns the record and whether it still matches its digest. The digest shows a changed record. It doesn't show who wrote it.
+
+Some refusals hold in every mode, `observe` included, for example when the acting agent is suspended or its entity status can't be established.
+
+### Turn on enforcement
+
+A new tenant starts in `observe`, which blocks almost nothing. Move to `enforce` with a `tenant_admin` key. In the run, the runtime key was refused:
+
+```json
+{
+  "error": "Changing an enforcement mode requires a tenant_admin key. Runtime keys can read the mode but not change it.",
+  "code": "tenant_admin_required"
+}
+```
+
+The same request with the `tenant_admin` key returned `"ok": true` and `"mode": "enforce"`. The other modes are `warn`, `approval`, which holds high risk violations for a person, and `emergency`, which also blocks high risk requests the policy would permit.
+
+The tenant mode is a minimum. A request that names a `workflow_id` can be held to a stricter mode, never a looser one. If the mode configuration can't be read, the gateway blocks the request.
 
 ### What the route signs
 
@@ -123,7 +168,11 @@ Other routes may produce different evidence. Check the route you call.
 
 ## Agent Passport Gateway
 
-The source is at [agent-passport-system/agent-passport-gateway](https://github.com/agent-passport-system/agent-passport-gateway).
+The source is at [agent-passport-system/agent-passport-gateway](https://github.com/agent-passport-system/agent-passport-gateway). Check out the release:
+
+```sh
+git clone --branch v0.5.3 https://github.com/agent-passport-system/agent-passport-gateway
+```
 
 Agent Passport Gateway is a runtime enforcement service for the Agent Passport System (APS). It evaluates requested actions against the presented delegation chain, revocation state and configured policy, then returns a permit or deny decision.
 
@@ -170,7 +219,7 @@ Compiles TypeScript with `tsc` and copies the regulated action runtime assets in
 npm run dev
 ```
 
-Runs the server directly from TypeScript source with `tsx`, listening on the `PORT` from `.env` (default `3200`). `GET /healthz` returns the health check, for example `{"status":"ok","service":"aeoess-gateway","version":"0.4.1"}` at commit `2dad6916`.
+Runs the server directly from TypeScript source with `tsx`, listening on the `PORT` from `.env` (default `3200`). `GET /healthz` returns the health check, for example `{"status":"ok","service":"aeoess-gateway","version":"0.5.3"}`.
 
 To run the compiled build:
 
@@ -194,7 +243,7 @@ Runs the suite with the Node.js test runner.
 
 Install with `npm ci --include=dev`. If your shell sets `NODE_ENV=production`, npm skips devDependencies and tests that need them, such as `test/trust-profile-jws.test.ts`, fail to import.
 
-The build, start, type check and test commands on this page were run against a `git archive` export of commit `2dad6916` with Node.js 24, and each exited 0. The container build and the `deploy/` variants were not run.
+For this page the install, build and type check commands were run on `v0.5.3` with Node.js 24, and each exited 0. The compiled server was started by `drive.mjs`. `npm test` on `v0.5.3` fails 10 tests from 1 January 2027, because their test data ends with 2026. The fix is on `main` at commit `670a2b9`, where the suite passes. The container build and the `deploy/` variants were not run.
 
 ### Container build
 

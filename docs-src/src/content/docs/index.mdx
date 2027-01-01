@@ -11,10 +11,12 @@ A principal signs a delegation that defines what an agent may do. The agent can 
 
 Only calls that go through an enforcement boundary are checked. The boundary has to hold the credentials the resource needs, so that a call it refuses cannot reach the resource another way.
 
+New to APS? [How APS works](/docs/how-aps-works/) follows one refund from permission to a record someone else can check.
+
 ## Choose where to start
 
 <CardGrid>
-  <LinkCard title="Protect a tool or API" description="Check an agent's authority before an operation runs, with the gateway in front of an API or the MCP server in front of tools." href="/docs/gateway/" />
+  <LinkCard title="Protect a tool or API" description="Check an agent's authority before an operation runs. Integrate APS into your MCP host or place the gateway in front of an HTTP API." href="/docs/gateway/" />
   <LinkCard title="Give an agent limited authority" description="Create a delegation, pass a narrower part to another agent, and revoke it." href="/docs/authority/" />
   <LinkCard title="Verify authority and evidence" description="Check delegation chains, policy decisions and receipts, and see what each result does and does not establish." href="/docs/receipt-verification/" />
   <LinkCard title="Implement the protocol" description="Record formats, signed bytes, verification rules and conformance tests, for an implementation that does not depend on these SDKs." href="/docs/specs/" />
@@ -23,6 +25,7 @@ Only calls that go through an enforcement boundary are checked. The boundary has
 ### Protect a tool or API
 
 - [The gateway](/docs/gateway/): put a boundary in front of an HTTP API.
+- [Check MCP tool calls](/docs/mcp-tool-calls/): refuse a tool call the agent has no permission for.
 - [MCP server](/docs/mcp-server/): issue, check and revoke authority from an MCP client.
 - [Quickstart](/docs/quickstart/): one governed action end to end, with refusals.
 

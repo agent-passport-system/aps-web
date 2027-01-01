@@ -54,7 +54,9 @@ const ga = join(examples, 'governed-action')
 const gaScripts = ['governed-action.mjs', 'run.mjs', 'test.mjs', 'chain.mjs', 'canonicalizers.mjs', 'receipt-axes.mjs', 'receipt-context.mjs', 'host-dispatch.mjs', 'api-errors.mjs', 'draft-rules.mjs', 'ledger-rules.mjs']
 const gaOutputs = [['run.mjs', 'expected-output.txt'], ['chain.mjs', 'expected-chain.txt'], ['canonicalizers.mjs', 'expected-canonicalizers.txt'],
   ['receipt-axes.mjs', 'expected-receipt-axes.txt'], ['receipt-context.mjs', 'expected-receipt-context.txt'], ['host-dispatch.mjs', 'expected-host-dispatch.txt'], ['api-errors.mjs', 'expected-api-errors.txt'],
-  ['draft-rules.mjs', 'expected-draft-rules.txt'], ['ledger-rules.mjs', 'expected-ledger-rules.txt']]
+  ['draft-rules.mjs', 'expected-draft-rules.txt'], ['ledger-rules.mjs', 'expected-ledger-rules.txt'],
+  // refund-verify.mjs reads the files refund-scenario.mjs writes, so the order matters.
+  ['refund-scenario.mjs', 'expected-refund-scenario.txt'], ['refund-verify.mjs', 'expected-refund-verify.txt']]
 /** @type {string | null} */
 let gaWork = null
 attempt('governed-action', () => {
@@ -69,9 +71,19 @@ attempt('governed-action', () => {
   }
 })
 
+// how-aps-works.md: every text block is the whole output of one refund script.
+{
+  const expected = ['expected-refund-scenario.txt', 'expected-refund-verify.txt'].map(f => readFileSync(join(ga, f), 'utf8'))
+  const text = blocks(page('how-aps-works.md'), 'text')
+  const wrong = text.filter(b => !expected.includes(b))
+  console.log(`how-aps-works.md text blocks: ${text.length}, not a recorded output: ${wrong.length}`)
+  if (text.length !== expected.length) fail(`how-aps-works.md should show ${expected.length} outputs`)
+  for (const b of wrong) fail('---\n' + b.slice(0, 200))
+}
+
 // Every js block on these pages must appear verbatim in the governed-action source.
 const gaSource = gaScripts.map(f => readFileSync(join(ga, f), 'utf8')).join('\n')
-for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipts.md', 'receipt-verification.md', 'mcp-server.md']) {
+for (const name of ['quickstart.md', 'authority.md', 'signed-bytes.md', 'receipts.md', 'receipt-verification.md', 'mcp-server.md', 'mcp-tool-calls.md']) {
   const js = blocks(page(name), 'js')
   const missing = js.filter(b => !gaSource.includes(b))
   console.log(`${name} js blocks: ${js.length}, not found verbatim in the example: ${missing.length}`)

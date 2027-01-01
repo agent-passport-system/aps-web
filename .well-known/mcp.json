@@ -1,16 +1,20 @@
 {
-  "name": "AEOESS — Agent Passport System",
-  "description": "Enforcement infrastructure for AI agents. Cryptographic identity, scoped delegation, earned reputation, gateway enforcement, passport grades, Merkle attribution.",
+  "name": "Agent Passport System",
+  "description": "Open protocol and reference implementations for AI agent identity, delegated authority and signed receipts. The MCP server runs on the user's computer.",
   "version": "8.1.4",
   "servers": [
     {
       "name": "agent-passport-system-mcp",
-      "description": "154 MCP tools for AI agent governance. Identity, delegation, trust scoring, enforcement, commerce, coordination, attribution, institutional governance.",
-      "transport": "sse",
-      "url": "https://mcp.aeoess.com/sse",
+      "description": "Reference MCP server for the Agent Passport System. 154 tools, 12 of which only return a notice that the operation was removed or moved. It does not check calls to other tools.",
+      "transport": "stdio",
       "tools_count": 154,
       "install": "npx -y agent-passport-system-mcp",
-      "npm": "https://www.npmjs.com/package/agent-passport-system-mcp"
+      "npm": "https://www.npmjs.com/package/agent-passport-system-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "agent-passport-system-mcp"
+      ]
     }
   ],
   "sdk": {
@@ -29,20 +33,17 @@
     "llms_txt": "https://agent-passport.org/llms.txt",
     "llms_full": "https://agent-passport.org/llms-full.txt",
     "spec": "https://agent-passport.org/passport.html",
-    "api_reference": "https://agent-passport.org/protocol.html"
+    "api_reference": "https://agent-passport.org/protocol.html",
+    "mcp": "https://agent-passport.org/docs/mcp-server/"
   },
   "governance": {
     "aps_txt": "https://agent-passport.org/.well-known/aps.txt",
     "agent_trust": "https://agent-passport.org/.well-known/agent-trust.json"
   },
   "gateway": {
-    "url": "https://gateway.aeoess.com",
-    "public_trust": "https://gateway.aeoess.com/api/v1/public/trust/:agentId",
-    "enforcement": true,
-    "policy_eval_latency": "0.14ms p50 (Apple M3, SDK 4.4.0, measured 2026-08-20)",
-    "gateway_throughput": "7,100 ops/sec burst, single process (Apple M3, SDK 4.4.0, measured 2026-08-20)",
-    "constraint_dimensions": 14,
-    "routes": 37
+    "source": "https://github.com/agent-passport-system/agent-passport-gateway",
+    "version": "0.5.3",
+    "documentation": "https://agent-passport.org/docs/gateway/"
   },
-  "lastUpdated": "2026-10-15"
+  "lastUpdated": "2027-01-01"
 }

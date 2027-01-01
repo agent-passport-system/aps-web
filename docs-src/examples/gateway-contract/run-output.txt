@@ -1,9 +1,9 @@
 ## GET /healthz
-response 200: {"status":"ok","service":"aeoess-gateway","version":"0.4.1"}
+response 200: {"status":"ok","service":"aeoess-gateway","version":"0.5.3"}
 
-## POST /api/v1/signup
-request: {"name":"Docs operator","email":"operator@example.com"}
-response 201: {"tenant_id":"de86f323-c0e6-4671-a5e3-2e6d8a76b3e4","plan":"free","api_key":"aps_live...(redacted)"}
+## POST /auth/email/signup
+request: {"name":"Docs operator","email":"operator@example.com","password":"(not printed)"}
+response 201: {"tenant_id":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","plan":"free","api_key":"aps_live...(redacted)","email_verified":false}
 
 ## POST /api/v1/evaluate without an API key
 request: {"agent_id":"docs-agent","action_type":"read:note","action_target":"project-x","scope_required":"notes:read"}
@@ -11,11 +11,11 @@ response 401: {"error":"Missing API key. Use: Authorization: Bearer aps_live_...
 
 ## POST /api/v1/agents (principal)
 request: {"agent_id":"docs-principal","public_key":"1111111111111111111111111111111111111111111111111111111111111111","name":"Principal"}
-response 201: {"id":"dcd331ee-1047-4e68-9547-d913ae5568a9","agent_id":"docs-principal","status":"active"}
+response 201: {"id":"bcb0980e-3e05-45f6-877d-0ced17093123","agent_id":"docs-principal","status":"active"}
 
 ## POST /api/v1/agents (agent)
 request: {"agent_id":"docs-agent","public_key":"2222222222222222222222222222222222222222222222222222222222222222","name":"Agent"}
-response 201: {"id":"ad582b16-b005-43cb-b6ff-2058e10eb66c","agent_id":"docs-agent","status":"active"}
+response 201: {"id":"8520ab00-7b53-48bc-bce6-eea39dabbbf6","agent_id":"docs-agent","status":"active"}
 
 ## POST /api/v1/delegations from an agent that is not a root
 request: {"parent_agent_id":"docs-agent","child_agent_id":"docs-principal","scope":["notes:read"]}
@@ -23,30 +23,45 @@ response 403: {"error":"Delegation rejected: the parent has no inbound delegatio
 
 ## POST /api/v1/root-designations
 request: {"agent_id":"docs-principal"}
-response 200: {"tenant_id":"de86f323-c0e6-4671-a5e3-2e6d8a76b3e4","agent_id":"docs-principal","is_root":true,"designated_by":"de86f323-c0e6-4671-a5e3-2e6d8a76b3e4","designated_at":"2026-10-29T06:40:28.643Z","re_root":false,"reason":null}
+response 200: {"tenant_id":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","agent_id":"docs-principal","is_root":true,"designated_by":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","designated_at":"2027-01-01T19:49:07.636Z","re_root":false,"reason":null}
 
 ## POST /api/v1/delegations
 request: {"parent_agent_id":"docs-principal","child_agent_id":"docs-agent","scope":["notes:read"],"spend_limit":10,"max_depth":1}
-response 201: {"id":"f59b89f5-fe56-49ef-8bcd-7b8c67a899fb","status":"active"}
+response 201: {"id":"a6f16890-7740-4a85-af18-e7278b172b78","status":"active"}
 
 ## GET /api/v1/modes
-response 200: {"active_mode":"observe","configured":[],"workflow_id":null}
+response 200: {"active_mode":"observe","status":"default","tenant_mode":{"mode":"observe","source":"default"},"workflow_mode":null,"configured":[],"workflow_id":null}
 
 ## POST /api/v1/evaluate, in scope
 request: {"agent_id":"docs-agent","action_type":"read:note","action_target":"project-x","scope_required":"notes:read"}
-response 200: {"evaluation_id":"3acf5b66-3fc5-427b-b19e-c0aecab84331","verdict":"permit","reason":"Permitted: scope \"notes:read\" authorized","recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":1,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:read"},"mode":"observe","effective_verdict":"permit","enforced":false,"mode_effect":"permit","would_have_been_denied":false,"risk":"low"}
+response 200: {"evaluation_id":"c9ab772d-a48c-4930-aed3-da34cf37679f","admission_digest":"33e29671e404c89113ef3ff3cdcf966a763e076f2cc7fe30bacf60ae0f8e52b2","verdict":"permit","reason":"Permitted: scope \"notes:read\" authorized","recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":1,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:read"},"mode":"observe","mode_source":"default","effective_verdict":"permit","enforced":false,"mode_effect":"permit","would_have_been_denied":false,"risk":"low"}
 
 ## POST /api/v1/evaluate, out of scope, observe mode
 request: {"agent_id":"docs-agent","action_type":"read:note","action_target":"project-x","scope_required":"notes:write"}
-response 200: {"evaluation_id":"3a69ea6a-f82d-46fb-a4ad-d46be716d99f","verdict":"deny","reason":"Denied: Scope \"notes:write\" not in [notes:read]","violations":["Scope \"notes:write\" not in [notes:read]"],"recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":0,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:write"},"mode":"observe","effective_verdict":"permit","enforced":false,"mode_effect":"warn","would_have_been_denied":true,"risk":"medium"}
+response 200: {"evaluation_id":"01cbaa7a-9f11-4c36-9a78-2aca273be0c9","admission_digest":"b8db893b4411dc04834685f464f5f0f5c99a7f90cfb3f6073e11d043fb446d1a","verdict":"deny","reason":"Denied: Scope \"notes:write\" not in [notes:read]","violations":["Scope \"notes:write\" not in [notes:read]"],"recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":0,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:write"},"mode":"observe","mode_source":"default","effective_verdict":"permit","enforced":false,"mode_effect":"warn","would_have_been_denied":true,"risk":"medium"}
 
-## PUT /api/v1/modes
+## PUT /api/v1/modes with the runtime key
 request: {"mode":"enforce"}
-response 200: {"ok":true,"tenantId":"de86f323-c0e6-4671-a5e3-2e6d8a76b3e4","workflowId":"","mode":"enforce"}
+response 403: {"error":"Changing an enforcement mode requires a tenant_admin key. Runtime keys can read the mode but not change it.","code":"tenant_admin_required"}
+
+## POST /auth/tenant-admin/issue
+request: {"email":"operator@example.com","password":"(not printed)"}
+response 201: {"tenant_id":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","api_key":"aps_live...(redacted)","key_class":"tenant_admin","expires_at":"2027-01-01T20:04:07.869Z","ttl_seconds":900}
+
+## PUT /api/v1/modes with the tenant_admin key
+request: {"mode":"enforce"}
+response 200: {"ok":true,"tenantId":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","workflowId":"","mode":"enforce"}
+
+## POST /api/v1/evaluate with the tenant_admin key
+request: {"agent_id":"docs-agent","action_type":"read:note","action_target":"project-x","scope_required":"notes:read"}
+response 403: {"error":"A tenant_admin key is limited to approver management and account read. Use a runtime key for this endpoint.","code":"tenant_admin_scope"}
 
 ## POST /api/v1/evaluate, out of scope, enforce mode
 request: {"agent_id":"docs-agent","action_type":"read:note","action_target":"project-x","scope_required":"notes:write"}
-response 200: {"evaluation_id":"9a10a6a4-b878-43ad-a73c-8da7af8eedc8","verdict":"deny","reason":"Denied: Scope \"notes:write\" not in [notes:read]","violations":["Scope \"notes:write\" not in [notes:read]"],"recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":0,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:write"},"mode":"enforce","effective_verdict":"deny","enforced":true,"mode_effect":"block","would_have_been_denied":false,"risk":"medium"}
+response 200: {"evaluation_id":"69cf6c7e-37e2-46e8-b2e8-3291a5b2cca1","admission_digest":"bf8e3585093964fc93e846fe66a55aa53a4bef32f33662886bd28f62c31e68a2","verdict":"deny","reason":"Denied: Scope \"notes:write\" not in [notes:read]","violations":["Scope \"notes:write\" not in [notes:read]"],"recovery":null,"freshness":{"risk_tier":0,"outcome":"allow","fresh":null,"observed_age_seconds":null,"reason_code":"freshness_tier0_no_evidence","revocation_mode":"on-accept"},"duration_ms":0,"agent_id":"docs-agent","action":{"type":"read:note","target":"project-x","scope_required":"notes:write"},"mode":"enforce","mode_source":"tenant","effective_verdict":"deny","enforced":true,"mode_effect":"block","would_have_been_denied":false,"risk":"medium"}
+
+## GET /api/v1/admission-decisions/:evaluationId, for that request
+response 200: {"evaluation_id":"69cf6c7e-37e2-46e8-b2e8-3291a5b2cca1","tenant_id":"56f83ec0-f78f-4c5d-93e7-f9c4ae3f4d24","agent_id":"docs-agent","action_commitment":"c67fb840d91c705645fc9b913dd9c29b4946ba540466730845c564df4d86ec48","action_type":"read:note","action_target":"project-x","scope_required":"notes:write","raw_verdict":"deny","workflow_id":null,"tenant_mode":"enforce","tenant_mode_source":"tenant","workflow_mode":null,"mode":"enforce","mode_source":"tenant","mode_error":null,"risk":"medium","effect":"block","effective_verdict":"deny","policy_reason":"Denied: Scope \"notes:write\" not in [notes:read]","mode_reason":"enforce_block_violation","delegation_id":"a6f16890-7740-4a85-af18-e7278b172b78","debit_amount":0,"debit_cents":0,"decided_at":"2027-01-01T19:49:07.873Z","record_digest":"bf8e3585093964fc93e846fe66a55aa53a4bef32f33662886bd28f62c31e68a2","digest_matches":true}
 
 ## GET /api/v1/receipts/recent, one line per receipt, in the order returned
 {"verdict":"permit","event_type":"authorization_permit","reason_code":null,"delegation_id":"set","receipt_hash":"set","gateway_signature":null}

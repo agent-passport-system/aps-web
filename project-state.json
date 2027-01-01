@@ -12,6 +12,7 @@
     "go_dist_tag": "latest",
     "rust": "0.3.2",
     "rust_dist_tag": "latest",
+    "gateway": "0.5.3",
     "sdk_stable": "6.0.0",
     "mcp_stable": "5.0.2"
   },

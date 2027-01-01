@@ -1,6 +1,6 @@
 # Agent Passport System: CLI reference
 
-> Commands, options, exit codes and local state of the agent-passport command line tool in agent-passport-system 10.0.1.
+> Commands, options, exit codes and local state of the agent-passport command line tool in agent-passport-system 10.0.5.
 
 Generated from https://agent-passport.org/docs/cli/ by docs-src/scripts/build-llms.mjs. Edit the page, not this file.
 
@@ -145,7 +145,7 @@ Synopsis. Audits the stored receipts against a Values Floor file and prints a pe
 
 ### prove
 
-`prove --beneficiary <id>` calls `proveContributions`, which throws a migration error in 10.0.1. The command exits 1.
+`prove --beneficiary <id>` calls `proveContributions`, which throws a migration error in 10.0.5. The command exits 1.
 
 ## Verification commands
 
@@ -215,7 +215,7 @@ agent-passport verify-regulated --receipt <receipt.json> --context <context.json
 
 Synopsis. Runs the stateless disposition verifier over a `RegulatedActionReceiptV0` and a caller supplied verification context, and prints the result as JSON. The context comes from the relying party. The verifier reads nothing else.
 
-Two runs on vectors V06 and V01 of the SDK's `aps-regulated-action-v0` conformance set ([`vectors.json`](https://github.com/agent-passport-system/agent-passport-system/blob/f95c9168187cbac0493099fe4a7cddaff653bf39/conformance/regulated-action/v0/vectors.json)), output reduced to three fields of the JSON result:
+Two runs on vectors V06 and V01 of the SDK's `aps-regulated-action-v0` conformance set ([`vectors.json`](https://github.com/agent-passport-system/agent-passport-system/blob/v10.0.5/conformance/regulated-action/v0/vectors.json)), output reduced to three fields of the JSON result:
 
 ```text
 $ npx agent-passport verify-regulated --receipt regulated/v06-receipt.json --context regulated/v06-context.json

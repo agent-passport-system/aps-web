@@ -11,7 +11,7 @@ This page is the reference for npm `agent-passport-system` 10.0.5. The package d
 | Import | What it carries |
 | --- | --- |
 | `agent-passport-system` | The full surface, 2790 export names in 10.0.5, values and types together. Everything on this page except the `/core` list below comes from here. |
-| `agent-passport-system/core` | A curated set of 34 names for the legacy formats: `createPassport`, `verifyPassport`, `createDelegation`, `verifyDelegation`, `subDelegate`, `scopeAuthorizes`, `evaluateIntent`, `createActionIntent`, `computeActionRef`, `computeExternalActionRefV1`, `parseExternalActionRefV1Preimage`, `computeIdempotencyKey`, `attestFloor`, `loadFloor`, `generateKeyPair`, `rotateKey`, `recordSpend`, `getSpendSummary`, `checkTierForIntent`, `resolveAuthorityTier`, `requestHumanApproval`, `createCommerceDelegation`, `commercePreflight`, `revokeDelegation`, `cascadeRevoke`, plus types. The last three throw in 10.0.1. |
+| `agent-passport-system/core` | A curated set of 34 names for the legacy formats: `createPassport`, `verifyPassport`, `createDelegation`, `verifyDelegation`, `subDelegate`, `scopeAuthorizes`, `evaluateIntent`, `createActionIntent`, `computeActionRef`, `computeExternalActionRefV1`, `parseExternalActionRefV1Preimage`, `computeIdempotencyKey`, `attestFloor`, `loadFloor`, `generateKeyPair`, `rotateKey`, `recordSpend`, `getSpendSummary`, `checkTierForIntent`, `resolveAuthorityTier`, `requestHumanApproval`, `createCommerceDelegation`, `commercePreflight`, `revokeDelegation`, `cascadeRevoke`, plus types. The last three throw in 10.0.5. |
 
 `/core` is a packaging choice. It is not the draft's Core conformance class, and it does not contain `AuthorityDelegationV1`, `ReceiptV1` or the MCP profile. See [Status and conformance](https://agent-passport.org/docs/status/).
 
@@ -160,7 +160,7 @@ createApsMcpToolCallMiddleware(options: { mcp_server: string; resolve_key: Histo
 computeMcpArgumentsHashV1(argumentsValue: Record<string, unknown>): string
 ```
 
-`APS_MCP_AUTHORIZATION_META` is `org.agent-passport/authorization`, the `_meta` key the authorization travels under. `verifyApsMcpAuthorizationV1` takes an optional `now`. The middleware takes none and checks the window against the system clock. The middleware throws `ApsMcpAuthorizationError` with a `code` at the first failed step and calls `dispatch` only when every step passes. The steps and a tested host are on [MCP server](https://agent-passport.org/docs/mcp-server/#host-pre-dispatch-authorization).
+`APS_MCP_AUTHORIZATION_META` is `org.agent-passport/authorization`, the `_meta` key the authorization travels under. `verifyApsMcpAuthorizationV1` takes an optional `now`. The middleware takes none and checks the window against the system clock. The middleware throws `ApsMcpAuthorizationError` with a `code` at the first failed step and calls `dispatch` only when every step passes. The steps and a tested host are on [MCP server](https://agent-passport.org/docs/mcp-tool-calls/).
 
 ## Canonicalization
 
@@ -238,7 +238,7 @@ countersignPassport(signedPassport: SignedPassport, issuerPrivateKey: string, is
 proveContributions(_agent: SocialContractAgent, _receipts: ActionReceipt[], _delegations: Delegation[], _beneficiary: string, _beneficiaryMap?: Map<string, BeneficiaryInfo> | undefined): ContributionProof
 ```
 
-`proveContributions` throws in 10.0.1.
+`proveContributions` throws in 10.0.5.
 
 ### joinSocialContract
 

@@ -1,0 +1,137 @@
+{
+  "$comment": "Old or foreign version numbers that belong in the text. Read by scripts/check-prose-versions.mjs. Current releases are in project-state.json. Every entry names the exact versions it allows and a reason, and an entry or version that no longer matches anything fails the check.",
+  "exceptions": [
+    {
+      "file": "authority.md",
+      "contains": "Appendix A of the draft",
+      "versions": ["9.0.4", "5.0.0"],
+      "reason": "the versions the draft's Appendix A read"
+    },
+    {
+      "file": "gateway.md",
+      "contains": "Version 0.4.1, which this page described before",
+      "versions": ["0.4.1"],
+      "reason": "warns readers of the earlier page"
+    },
+    {
+      "file": "gateway.md",
+      "contains": "lockfile resolves `agent-passport-system` 3.3.1",
+      "versions": ["3.3.1"],
+      "reason": "the SDK version the gateway pins"
+    },
+    {
+      "file": "install.md",
+      "section": "Upgrading to",
+      "versions": ["10.0.0", "1.27.0", "9.0.11", "8.2.10", "7.3.1", "6.1.1", "10.0.1", "9.0.8", "8.2.7", "7.2.3", "6.0.3", "10.0.2", "9.0.9", "8.2.8", "7.2.4", "6.0.4", "10.0.3", "9.0.10", "8.2.9", "7.3.0", "6.1.0", "8.2.0", "10.0.4"],
+      "reason": "migration guide"
+    },
+    {
+      "file": "languages.md",
+      "contains": "- Budget ledgers.",
+      "versions": ["9.0.0", "5.0.0"],
+      "reason": "says when the behavior changed and which release an earlier run used"
+    },
+    {
+      "file": "mcp-server.md",
+      "contains": "depends on agent-passport-system `^8.2.2`",
+      "versions": ["8.2.2"],
+      "reason": "the MCP server's own dependency range"
+    },
+    {
+      "file": "mcp-server.md",
+      "contains": "A new install brings `agent-passport-system` 8.2.10",
+      "versions": ["8.2.10"],
+      "reason": "the SDK release the MCP server installs"
+    },
+    {
+      "file": "mcp-server.md",
+      "contains": "10.0.0 doesn't count those signatures",
+      "versions": ["10.0.0"],
+      "reason": "says when the signature format changed"
+    },
+    {
+      "file": "receipt-verification.md",
+      "contains": "9.0.4 compared only",
+      "versions": ["9.0.4"],
+      "reason": "says when the check changed"
+    },
+    {
+      "file": "receipt-verification.md",
+      "contains": "Appendix A, Table 7, describes 9.0.4",
+      "versions": ["9.0.4"],
+      "reason": "the version the draft's Appendix A read"
+    },
+    {
+      "file": "receipts.md",
+      "contains": "Since 10.0.1, and in 9.0.8",
+      "versions": ["10.0.1", "9.0.8", "8.2.7", "7.2.3", "6.0.3"],
+      "reason": "says when the fields were added"
+    },
+    {
+      "file": "llms.txt",
+      "contains": "Evidence and benchmarks",
+      "versions": ["9.0.5", "5.0.1"],
+      "reason": "dated benchmark"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "Gateway policy evaluation p50",
+      "versions": ["4.4.0"],
+      "reason": "dated benchmark"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "SDK verification benchmark, 2026-12-13",
+      "versions": ["9.0.5", "5.0.1"],
+      "reason": "dated benchmark"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "qntm E2E Relay Bridge",
+      "versions": ["0.1.1"],
+      "reason": "version of another project's specification"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "V2, Constitutional Framework. In 8.0.1",
+      "versions": ["8.0.1"],
+      "reason": "module list last compared with 8.0.1"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "AMCS, AI-Native Media Credentialing Standard",
+      "versions": ["0.1.0"],
+      "reason": "version of the AMCS specification"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "**v8.1.1, 6,312 tests",
+      "versions": ["8.1.1"],
+      "reason": "dated test count"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "Feb 23-24: MCP server",
+      "versions": ["1.0.0"],
+      "reason": "project history"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "Mar 1: Layer 8 Agentic Commerce",
+      "versions": ["3.1.1"],
+      "reason": "project history"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "## Persistence Layer (v2.0.0)",
+      "versions": ["2.0.0"],
+      "reason": "says when the feature was added"
+    },
+    {
+      "file": "llms-full.txt",
+      "contains": "**@aeoess/storage-sqlite**",
+      "versions": ["0.1.0"],
+      "reason": "archived package"
+    }
+  ]
+}

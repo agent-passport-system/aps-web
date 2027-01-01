@@ -288,6 +288,4 @@ npx agent-passport-system-mcp setup
 
 For this page 8.1.4 was installed on Node.js 24.11.1 and started over stdio with a temporary home directory. It answered `initialize` as `agent-passport-mcp` 8.1.4 and listed 154 tools. `setup` itself was not run. `setup` writes an `agent-passport` entry into the Claude Desktop and Cursor configuration files in your home directory. Restart the client afterwards. See [MCP server](/docs/mcp-server/) for manual configuration and for what the server reads, writes and contacts.
 
-### Hosted endpoint
-
-`setup --remote` writes the hosted endpoint `https://mcp.aeoess.com/sse` into the client configuration instead. The [remote server README](https://github.com/agent-passport-system/agent-passport-remote-mcp/blob/b0cfb7f055fa9e6f65c18c51fb121ff1b326bbc7/README.md) at commit `b0cfb7f` says the hosted endpoint is temporarily restricted and anonymous connections return HTTP 401, while self-hosting is unaffected. Use the local server.
+The examples in this documentation run locally. They require no hosted APS account.
